@@ -5,6 +5,10 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 SCHUL_FAKTOR = 3
 
 LOKAL = {
+    '2603081': '2603081.jpg',
+    '2599411': '2599411.jpg',
+    '2595462': '2595462.jpg',
+    '2601420': '2601420.jpg',
     '2602950': '2602950.jpg',
     '2599371': '2599371.jpg',
     '2603964': '2603964.jpg',
@@ -31,6 +35,10 @@ STUFE_FIX = {
 }
 # Neu 16.11.: Fach, Stufe und Art fest zugeordnet (Titel allein reichen nicht)
 FIX = {
+    '2603081': ('Kunst & Basteln', '1–3', 'Basteln & Deko'),
+    '2599411': ('Rätsel & Spiele', '3/4', 'Rätsel'),
+    '2595462': ('Weltkunde & Geschichte', '5/6', 'Arbeitsheft'),
+    '2601420': ('Weltkunde & Geschichte', '5/6', 'Arbeitsheft'),
     '2602950': ('Kunst & Basteln', '2–5', 'Basteln & Deko'),
     '2599371': ('Kunst & Basteln', '2–5', 'Basteln & Deko'),
     '2603964': ('Weltkunde & Geschichte', '5/6', 'Arbeitsheft'),
