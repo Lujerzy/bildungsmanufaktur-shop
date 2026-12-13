@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Erzeugt die statische Shop-Seite der Bildungsmanufaktur nach /home/claude/site."""
-import html, json, os, re
+import html, json, os, re, shutil
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
+shutil.copytree(os.path.join(os.path.dirname(__file__), 'vorschau'),
+                os.path.join(OUT, 'assets', 'vorschau'), dirs_exist_ok=True)
 PREIS_FEHLT = 'Preis folgt'
 import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', p), 'rb').read() for p in ('css/site.css', 'js/site.js'))).hexdigest()[:8]
@@ -68,29 +70,105 @@ FAECHER = [('Deutsch', 'feder_tinte.webp', '#FBE1DF'), ('Mathematik', 'geodreiec
 FANZ = {}
 for _m in P: FANZ[_m['fach']] = FANZ.get(_m['fach'], 0) + 1
 
-NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/materialien.html?art=Sparpaket', 'Sparpakete'),
+NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/sparpakete.html', 'Sparpakete'),
        ('/gratis.html', 'Gratis'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
 
 
-def head(title, desc, active=''):
+BASE = 'https://bildungsmanufaktur.shop'  # Hauptadresse ohne www
+INDEXIEREN = True  # False = Seite für Suchmaschinen sperren (z. B. während einer Umbauphase)
+OG_BILD = '/assets/img/og-bild.jpg'  # Teilen-Bild 1200x630, erzeugt mit og_bild.py
+# Seiten ohne Nutzen für Suchmaschinen (persönlich oder nur nach einer Aktion)
+NICHT_INDEXIEREN = {'warenkorb.html', 'danke.html', 'meine-materialien.html', 'newsletter-bestaetigt.html', '404.html', 'widerruf.html'}
+SITEMAP = []
+
+# ---------------- Fach- und Klassenseiten: Adressen ----------------
+from katalog import slugify
+
+
+def fach_url(f):
+    return f'/fach/{slugify(f)}.html'
+
+
+def klassen_von(m):
+    """Alle Klassen, für die ein Material gedacht ist (z. B. „Kl. 5/6“ → 5, 6; „Grundschule“ → 1–4)."""
+    if m['stufe'] == 'Grundschule':
+        return list(range(1, 5))
+    z = [int(x) for x in re.findall(r'\d+', m['stufe'])]
+    return list(range(z[0], z[-1] + 1))
+
+
+def stufe_lang(m):
+    return 'Grundschule, Klasse 1–4' if m['stufe'] == 'Grundschule' else m['stufe'].replace('Kl. ', 'Klasse ')
+
+
+KLASSEN = [n for n in range(1, 14) if sum(n in klassen_von(m) for m in P) >= 3]
+STUFEN = [('gs', 'grundschule', 'Grundschule', 'Klasse 1 bis 4'), ('sek', 'sekundarstufe-1', 'Sekundarstufe I', 'Klasse 5 bis 10'),
+          ('ober', 'oberstufe', 'Oberstufe', 'Klasse 11 bis 13')]
+STUFEN = [s for s in STUFEN if any(s[0] in m['st'].split() for m in P)]
+
+
+def klasse_url(n):
+    return f'/klasse/{n}.html'
+
+
+def stufe_url(kurz):
+    return next((f'/klasse/{slug}.html' for k, slug, _, _ in STUFEN if k == kurz), f'/materialien.html?stufe={kurz}')
+
+
+def adresse(path):
+    """Kanonische Adresse: Cloudflare leitet /x.html auf /x weiter, /index.html auf /."""
+    path = path[:-len('index.html')] if path.endswith('index.html') else path
+    return BASE + '/' + (path[:-5] if path.endswith('.html') else path)
+
+
+def absolut(u):
+    return u if u.startswith('http') else BASE + u
+
+
+def kurztext(t, n=155):
+    """Beschreibung für Google und Teilen-Vorschau: höchstens n Zeichen, an Wortgrenze gekürzt."""
+    t = ' '.join(t.split())
+    return t if len(t) <= n else t[:n - 2].rsplit(' ', 1)[0].rstrip(',;:–-') + ' …'
+
+
+def jsonld(daten):
+    return '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+
+
+def head(title, desc, active='', path='', bild=None, og_typ='website', daten=''):
     nav = '\n'.join(
         f'<a href="{h}"{" class=gratis" if l == "Gratis" else ""}{" aria-current=page" if l == active else ""}>{l}</a>'
         for h, l in NAV)
+    # Google zeigt etwa 60 Zeichen: bei langen Titeln den Namen weglassen, damit der Inhalt sichtbar bleibt
+    voll = title if ('Bildungsmanufaktur' in title or len(title) > 46) else f'{title} | Bildungsmanufaktur'
+    if INDEXIEREN and path not in NICHT_INDEXIEREN:
+        url = adresse(path)
+        meta = '\n'.join([
+            f'<link rel="canonical" href="{E(url)}">',
+            '<meta property="og:site_name" content="Bildungsmanufaktur">', '<meta property="og:locale" content="de_DE">',
+            f'<meta property="og:type" content="{og_typ}">', f'<meta property="og:url" content="{E(url)}">',
+            f'<meta property="og:title" content="{E(title if path != "index.html" else voll)}">',
+            f'<meta property="og:description" content="{E(desc)}">',
+            f'<meta property="og:image" content="{E(absolut(bild or OG_BILD))}">',
+            *([] if bild else ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                               '<meta property="og:image:alt" content="Bildungsmanufaktur – Unterrichtsmaterial mit Köpfchen">']),
+            '<meta name="twitter:card" content="summary_large_image">']) + ('\n' + daten.rstrip('\n') if daten else '')
+    else:
+        meta = '<meta name="robots" content="noindex, nofollow">'
     return f'''<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)} | Bildungsmanufaktur</title>
+<title>{E(voll)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="robots" content="noindex, nofollow">
+{meta}
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={VER}">
 </head>
 <body>
-<div class="preview">Vorschau: Der Shop öffnet in Kürze – Bestellungen sind noch nicht möglich.</div>
 <header class="site-head">
 <div class="wrap">
 <a class="logo" href="/"><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur – zur Startseite" width="900" height="339"></a>
@@ -113,7 +191,7 @@ FOOT = '''</main>
 <footer class="site-foot">
 <div class="wrap cols">
 <div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 13.</p></div>
-<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/materialien.html?art=Sparpaket">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/#ueber">Über mich</a></nav>
+<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/#ueber">Über mich</a></nav>
 <nav aria-label="Rechtliches"><b>Rechtliches</b><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB &amp; Nutzungsrechte</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a class="widerruf-link" href="/widerruf.html">Vertrag widerrufen</a></nav>
 <nav aria-label="Hilfe"><b>Hilfe</b><a href="/meine-materialien.html">Meine Materialien</a><a href="/agb.html#lizenzen">Einzel- &amp; Schullizenz</a><a href="/kontakt.html">Kontakt &amp; Schulbestellung</a><a href="https://www.instagram.com/diebildungsmanufaktur">Instagram</a></nav>
 </div>
@@ -126,7 +204,7 @@ FOOT = '''</main>
 FOOT = FOOT.replace('{VER}', VER)
 
 
-NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Du erhältst zuerst eine Bestätigungs-Mail (Double-Opt-in). Versand über Brevo, Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
+NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Versand über Brevo, Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
 def nl_form(btn='Anmelden'):
     return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
@@ -134,10 +212,12 @@ def nl_box(titel='Lust auf mehr Gratis-Material?', text='Neue Freebies, Saisonma
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
-def page(path, title, desc, body, active='', extra=''):
+def page(path, title, desc, body, active='', extra='', **kw):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, 'w').write(head(title, desc, active) + body + extra + FOOT)
+    open(full, 'w').write(head(title, desc, active, path, **kw) + body + extra + FOOT)
+    if INDEXIEREN and path not in NICHT_INDEXIEREN:
+        SITEMAP.append(adresse(path))
 
 
 PAKETE = json.load(open(os.path.join(os.path.dirname(OUT), 'cloudflare', 'pakete.json'), encoding='utf-8'))
@@ -174,7 +254,7 @@ def card(m):
 # ---------------- Startseite ----------------
 home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
 faecher_html = '\n'.join(
-    f'<a class="fach" href="/materialien.html?fach={E(n)}"><span class="i" style="background:{bg}"><img src="/assets/img/{i}" alt="" width="64" height="64"></span><span>{E(n)}<small>{FANZ.get(n, 0)} {"Material" if FANZ.get(n, 0) == 1 else "Materialien"}</small></span></a>'
+    f'<a class="fach" href="{fach_url(n)}"><span class="i" style="background:{bg}"><img src="/assets/img/{i}" alt="" width="64" height="64"></span><span>{E(n)}<small>{FANZ.get(n, 0)} {"Material" if FANZ.get(n, 0) == 1 else "Materialien"}</small></span></a>'
     for n, i, bg in FAECHER if n != 'Saison & Feste')
 body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
@@ -196,9 +276,9 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
 <div class="grid3">
-<a class="stufe" href="/materialien.html?stufe=gs" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
-<a class="stufe" href="/materialien.html?stufe=sek" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
-<a class="stufe" href="/materialien.html?stufe=ober" style="background:var(--lila)"><span class="soon">im Aufbau</span><span class="big-num" style="color:#8A63C7">11–13</span><b>Oberstufe</b><span>Vertiefende Materialien für die Sekundarstufe II und berufliche Schulen.</span></a>
+<a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
+<a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
+<a class="stufe" href="{stufe_url('ober')}" style="background:var(--lila)"><span class="soon">im Aufbau</span><span class="big-num" style="color:#8A63C7">11–13</span><b>Oberstufe</b><span>Vertiefende Materialien für die Sekundarstufe II und berufliche Schulen.</span></a>
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
@@ -220,7 +300,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="txt"><span class="badge-tag" style="background:#D1497A;color:#fff">Sparpakete</span>
 <h2>Ganze Reihen im Paket – günstiger als einzeln</h2>
 <p class="lead">Alle Module einer Reihe zusammen, dazu die Gesamtklassenarbeit und das Abschlussprojekt. Einmal kaufen, ein Halbjahr planen.</p>
-<a class="btn petrol" style="align-self:flex-start" href="/materialien.html?art=Sparpaket">Zu den Paketen</a></div>
+<a class="btn petrol" style="align-self:flex-start" href="/sparpakete.html">Zu den Paketen</a></div>
 <div class="covers"><img src="/assets/img/wissenspaket.jpg" alt="Deckblatt Wissenspaket Dezember" style="transform:rotate(-4deg)" loading="lazy"><img src="/assets/img/weihnachtspaket.jpg" alt="Deckblatt Großes Weihnachtspaket" style="transform:rotate(4deg)" loading="lazy"></div>
 </div></div></section>
 
@@ -233,6 +313,23 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="step" style="background:var(--lila)"><span class="big-num" style="color:#8A63C7">4</span><h3>Sofort im Postfach</h3><p>Nach dem Kauf kommt der Download-Link direkt per E-Mail – samt Rechnung.</p></div>
 </div></div></section>
 
+<section class="sec" id="stimmen"><div class="wrap">
+<h2>Stimmen von eduki</h2>
+<div class="steps">
+<figure class="step" style="background:var(--cream);margin:0"><h3>Erste eigene Wohnung · Modul 1</h3>
+<blockquote>„Die Materialien sind richtig gut aufbereitet.“</blockquote>
+<figcaption>Verifizierter Kauf, 15. April 2026<br><a href="https://eduki.com/de/material/1897069/erste-eigene-wohnung---ausziehen-lebensplanung-modul-1">5 von 5 Sternen · 1 Bewertung auf eduki</a></figcaption></figure>
+<figure class="step" style="background:var(--tuerkis);margin:0"><h3>Vatertag · zwei kostenlose Ausmalbilder</h3>
+<blockquote>„ansprechend gestaltet“</blockquote>
+<figcaption>conny1901, 4. Juli 2026 · kostenlos erworben<br><a href="https://eduki.com/de/material/1991509/vatertag-zwei-kostenlose-ausmalbilder">5 von 5 Sternen · 3 Bewertungen auf eduki</a></figcaption></figure>
+</div></div></section>
+
+<section class="sec" id="schullizenz"><div class="wrap"><div class="box banner" style="background:var(--tuerkis)">
+<div class="txt"><h2>Ein Material für das ganze Kollegium</h2>
+<p class="lead">Mit der Schullizenz dürfen alle Lehrkräfte deiner Schule das Material in ihren Klassen einsetzen. Sie kostet das {SCHUL_FAKTOR}-Fache der Einzellizenz. Bei einem Einzelpreis von {euro(5.99)} zahlt die Schule einmalig {euro(5.99 * SCHUL_FAKTOR)}.</p>
+<p>Wähle beim Material „Schullizenz“. Für eine Bestellung auf Rechnung kannst du mir direkt schreiben.</p>
+<a class="btn light" href="/kontakt.html">Schulbestellung anfragen</a></div></div></div></section>
+
 <section class="sec" id="newsletter"><div class="wrap">
 <div class="box banner dots" style="background-color:var(--tuerkis)">
 <img src="/assets/img/daumen.webp" alt="" width="170" style="flex:0 0 auto">
@@ -240,6 +337,14 @@ body = f'''<section class="hero dots"><div class="wrap">
 <p class="lead">Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat, jederzeit abbestellbar.</p>
 {nl_form()}
 </div></div></div></section>
+
+<section class="sec" id="ueberblick"><div class="wrap">
+<h2>Unterrichtsmaterial zum Herunterladen – für Grundschule und Sekundarstufe</h2>
+<p>In der Bildungsmanufaktur findest du fertige Arbeitsblätter, Arbeitshefte, Rätsel, Spiele, Ausmalbilder und Sparpakete für den Unterricht von Klasse 1 bis 10. Für die <a href="{stufe_url('gs')}">Grundschule</a> gibt es Sachunterricht zu Tieren und Jahreszeiten, Deutsch mit Silbenrätseln, Lückentexten und Elfchen, dazu Material für Mathe, Kunst und das Klassenleben. Für die <a href="{stufe_url('sek')}">Sekundarstufe I</a> gibt es Arbeitshefte zur Verbraucherbildung wie „Erste eigene Wohnung“, „Versicherungen“ und „Endlich 18“, dazu Ernährung, Sport, Geschichte und Religion – passend für ESA und MSA.</p>
+<p>Jedes Material ist ein PDF zum Ausdrucken, oft in drei Niveaus differenziert und mit Lösungen. Nach dem Kauf kommt der Download sofort per E-Mail. Für Fachschaften gibt es eine Schullizenz für das ganze Kollegium.</p>
+<p style="margin-top:18px"><b>Nach Klasse:</b> {' · '.join(f'<a href="{klasse_url(n)}">Klasse {n}</a>' for n in KLASSEN)}</p>
+<p><b>Nach Fach:</b> {' · '.join(f'<a href="{fach_url(f)}">{E(f)}</a>' for f, _, _ in FAECHER if f in FANZ)}</p>
+</div></section>
 
 <section class="sec" id="ueber"><div class="wrap about">
 <div class="portrait"><div><img src="/assets/img/liest.webp" alt="Glühbirnen-Maskottchen liest ein Buch"></div></div>
@@ -249,7 +354,13 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn small light" href="https://www.instagram.com/diebildungsmanufaktur">@diebildungsmanufaktur</a></div>
 </div></div></section>
 '''
-page('index.html', 'Unterrichtsmaterial mit Köpfchen', 'Durchdachte, differenzierte Unterrichtsmaterialien für Klasse 1 bis 13 – sofort als PDF.', body, 'Start')
+ORG = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Bildungsmanufaktur', 'url': BASE + '/',
+       'logo': BASE + '/apple-touch-icon.png', 'email': 'kontakt@bildungsmanufaktur.shop',
+       'founder': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'sameAs': ['https://www.instagram.com/diebildungsmanufaktur']}
+page('index.html', 'Bildungsmanufaktur – Unterrichtsmaterial für Klasse 1 bis 10 als PDF',
+     'Arbeitsblätter, Arbeitshefte, Rätsel und Sparpakete für Grundschule und Sekundarstufe I – differenziert, mit Lösungen, sofort als PDF zum Download. Von einem Lehrer.', body, 'Start',
+     daten=jsonld({'@context': 'https://schema.org', '@graph': [ORG, {'@type': 'WebSite', 'name': 'Bildungsmanufaktur', 'url': BASE + '/', 'inLanguage': 'de',
+                   'publisher': {'@id': BASE + '/#org'}}]}))
 
 # ---------------- Materialien ----------------
 # Reihenfolge „Empfohlen“: Highlights, Pakete, Arbeitshefte, aktuelle Saison, Rest nach Preis, Gratis zuletzt
@@ -271,6 +382,18 @@ def opts(g, items):
     return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{E(l)}</button>' for v, l in items)
 
 fach_opts = [(f, f'{f} ({FANZ[f]})') for f, _, _ in FAECHER if f in FANZ]
+
+
+def stoebern(ohne=''):
+    """Linkliste zu allen Fach- und Klassenseiten (hilft Google und Besuchern beim Weiterklicken)."""
+    f = ''.join(f'<a class="btn small light" href="{fach_url(n)}">{E(n)}</a>' for n, _, _ in FAECHER if n in FANZ and fach_url(n) != ohne)
+    k = ''.join(f'<a class="btn small light" href="{u}">{E(t)}</a>' for u, t in
+                [(f'/klasse/{slug}.html', name) for _, slug, name, _ in STUFEN] + [(klasse_url(n), f'Klasse {n}') for n in KLASSEN] if u != ohne)
+    return f'''<section class="sec"><div class="wrap">
+<h2>Nach Fach stöbern</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px">{f}</div>
+<h2>Nach Klasse stöbern</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">{k}</div>
+</div></section>
+'''
 body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Alle Materialien</span></nav>
 <h1>Alle Materialien</h1><p class="lead">Filtere nach Klasse, Fach und Materialart – jedes Material mit Vorschau.</p></div>
@@ -290,8 +413,10 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <div class="empty" data-empty hidden><img src="/assets/img/liest.webp" alt=""><div><h2 style="font-size:26px">Hier wird gerade gebaut</h2><p style="margin:0">Für diese Auswahl gibt es noch kein Material – das Angebot wächst jede Woche.</p></div></div>
 <div class="cards" data-grid>{''.join(card(m) for m in EMPFOHLEN)}</div>
 </div></div>
+{stoebern()}
 '''
-page('materialien.html', 'Alle Materialien', 'Alle Unterrichtsmaterialien der Bildungsmanufaktur nach Klasse, Fach und Materialart.', body, 'Materialien')
+page('materialien.html', 'Alle Unterrichtsmaterialien – nach Klasse und Fach',
+     f'Über {len(P) // 10 * 10} Unterrichtsmaterialien als PDF: Arbeitsblätter, Arbeitshefte, Rätsel, Ausmalbilder und Sparpakete für Klasse 1 bis 10. Nach Klasse, Fach und Materialart filtern.', body, 'Materialien')
 
 # ---------------- Produktseiten ----------------
 VS_EXTRA = {
@@ -310,6 +435,28 @@ FAQ = [('Wie bekomme ich das Material?', 'Direkt nach der Bezahlung erscheint de
        ('Was ist der Unterschied zwischen Einzel- und Schullizenz?', 'Mit der Einzellizenz nutzt du das Material für deine eigenen Klassen. Die Schullizenz gilt für alle Lehrkräfte einer Schule – ideal für Fachschaften.'),
        ('Kann meine Schule auf Rechnung kaufen?', 'Ja. Schreib mir kurz mit Schulname und Rechnungsadresse, dann bekommst du eine Rechnung zum Überweisen.')]
 
+ART_TXT = {'Arbeitsheft': 'Arbeitsheft', 'Arbeitsblätter': 'Arbeitsblätter', 'Sparpaket': 'Sparpaket', 'Rätsel': 'Rätsel',
+           'Spiele': 'Spiel', 'Ausmalbilder': 'Ausmalbilder', 'Basteln & Deko': 'Bastelvorlage', 'Bewegung & Spiele': 'Bewegungsspiel'}
+
+
+FACH_IM_SATZ = {'Rätsel & Spiele': '', 'Saison & Feste': '', 'Kunst & Basteln': 'Kunst', 'Klassenleben': 'das Klassenleben'}
+
+
+def seitentitel(m):
+    """Titel für Google: Materialname, dazu Klasse und Fach, wenn der Name sie nicht schon nennt."""
+    t = m['titel']
+    if not re.search(r'Kl\.|Klasse|Grundschule|\b\d{1,2}\s*/\s*\d{1,2}\b', t):
+        t += ' – ' + ('Grundschule' if m['stufe'] == 'Grundschule' else m['stufe'].replace('Kl. ', 'Klasse '))
+    return t
+
+
+def stufe_link(m):
+    kl = [n for n in klassen_von(m) if n in KLASSEN]
+    if m['stufe'] == 'Grundschule' or len(kl) > 2:
+        return stufe_url(m['st'].split()[0]) if m['st'] else '/materialien.html'
+    return klasse_url(kl[0]) if kl else '/materialien.html'
+
+
 for m in P:
     x = VS_EXTRA if m['eduki'] == '2425910' else None
     bilder = [(m['src'], 'Deckblatt')]
@@ -326,11 +473,21 @@ for m in P:
     lazy = ' loading="lazy"'
     slides = ''.join(f'<figure class="slide"><img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}></figure>' for i, (f, l) in enumerate(bilder))
     nav = '<button type="button" class="nav l" data-prev aria-label="Vorheriges Bild">‹</button><button type="button" class="nav r" data-next aria-label="Nächstes Bild">›</button><span class="zaehler" data-zaehler></span><div class="dots" data-dots></div>' if len(bilder) > 1 else ''
-    probe = ''
     if vor:
-        probe = f'<div class="vorschau-hinweis"><span class="muted">Vorschauseiten mit Wasserzeichen – im gekauften Material natürlich ohne.</span><button type="button" class="btn small" data-probe="/assets/vorschau/{m["eduki"]}/{vor[0]}" data-name="{E(m["id"])}">Probeseite als PDF</button></div>'
-    elif m['eduki'] in PAKETE:
-        probe = '<div class="vorschau-hinweis"><span class="muted">Wische durch die Deckblätter aller enthaltenen Materialien.</span></div>'
+        probebild = bilder[1][0]
+        hinweis = 'Vorschauseiten mit Wasserzeichen – im gekauften Material natürlich ohne.'
+    else:
+        probebild = ''
+        hinweis = 'Hier siehst du das Deckblatt. Eine Probeseite ist noch nicht verfügbar.'
+        for kind in PAKETE.get(m['eduki'], []):
+            if kind in BY:
+                seiten = [url for url in vorschau(BY[kind]) if url.startswith('/assets/vorschau/')]
+                if seiten:
+                    probebild = seiten[0]
+                    hinweis = 'Probeseite aus dem enthaltenen Material „' + E(BY[kind]['titel']) + '“.'
+                    break
+    knopf = f'<button type="button" class="btn small" data-probe="{probebild}" data-name="{E(m["id"])}">Probeseite als PDF</button>' if probebild else ''
+    probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span>{knopf}</div>'
     if m['gratis']:
         kauf = f'<div class="info-box"><b>Kostenlos</b>Einfach herunterladen und loslegen – ohne Anmeldung.</div><p><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/{m["eduki"]}" rel="nofollow">Gratis herunterladen</a></p><div class="info-box" style="margin-top:14px"><b>Mehr davon?</b>Hol dir neue Freebies direkt ins Postfach.{nl_form()}</div>'
     else:
@@ -349,12 +506,16 @@ for m in P:
 <div class="bausteine"><h2>Das steckt drin</h2>{bs}<p class="small" style="margin:0">Dazu: Lernkontrolle, Lernweg, Wortbank, Leistungsnachweise zur Wahl, Klassenarbeit A/B sowie Lösungen, Handreichung und Korrekturbögen.</p></div>
 <div class="facts"><h2>Auf einen Blick</h2><dl>{facts}</dl></div></div></section>'''
     passend = [p for p in P if p['id'] != m['id'] and p['fach'] == m['fach'] and set(p['st'].split()) & set(m['st'].split())][:4]
+    kl = klassen_von(m)
+    mehr = ''.join([f'<a class="btn small light" href="{fach_url(m["fach"])}">Alles für {E(m["fach"])}</a>']
+                   + [f'<a class="btn small light" href="{klasse_url(n)}">Material für Klasse {n}</a>' for n in kl if n in KLASSEN][:4]
+                   + ([f'<a class="btn small light" href="/sparpakete.html">Sparpakete</a>'] if m['art'] != 'Sparpaket' else []))
     faq = ''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
-    body = f'''<div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <a href="/materialien.html?fach={E(m['fach'])}">{E(m['fach'])}</a> › <span>{E(m['titel'])}</span></nav></div>
+    body = f'''<div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <a href="{fach_url(m['fach'])}">{E(m['fach'])}</a> › <span>{E(m['titel'])}</span></nav></div>
 <div class="wrap product">
 <div class="gallery"><div class="box main slider" style="background:{m['tint']}"><div class="track" data-track>{slides}</div>{nav}</div>{thumbs}{probe}</div>
 <div class="info">
-<div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span> <span class="chip l">{m['art']}</span> <span class="chip">{m['umfang']}</span></div>
+<div><a class="chip" href="{stufe_link(m)}">{m['stufe']}</a> <a class="chip t" href="{fach_url(m['fach'])}">{E(m['fach'])}</a> <span class="chip l">{m['art']}</span> <span class="chip">{m['umfang']}</span></div>
 <h1>{E(m['titel'])}</h1>
 {f'<p class="sub">{E(x["sub"] if x else m["sub"])}</p>' if (x or m['sub']) else ''}
 <p style="margin:0;font-size:18px;line-height:1.6">{E(x['text'] if x else (m['lead'] or m['info']))}</p>
@@ -365,8 +526,101 @@ for m in P:
 {f'<section class="sec"><div class="wrap desc"><h2>Beschreibung</h2>{m["desc"]}</div></section>' if (m['desc'] and not x) else ''}
 <section class="sec"><div class="wrap"><h2>Häufige Fragen</h2>{faq}</div></section>
 {f'<section class="sec"><div class="wrap"><h2>Passt dazu</h2><div class="cards">{"".join(card(p) for p in passend)}</div></div></section>' if passend else ''}
+<section class="sec"><div class="wrap"><h2>Mehr entdecken</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">{mehr}</div></div></section>
 '''
-    page(f"material/{m['id']}.html", m['titel'], m['info'], body, 'Materialien')
+    pfad = f"material/{m['id']}.html"
+    beschr = _re.sub(_EMO, '', x['text'] if x else (m['lead'] or m['info'])).strip()
+    # Bild zum Teilen: Deckblatt als JPG/PNG (WhatsApp & Co. zeigen kein WebP zuverlässig)
+    angebot = {'@type': 'Offer', 'url': adresse(pfad), 'priceCurrency': 'EUR', 'price': f"{m['preis']:.2f}",
+               'availability': 'https://schema.org/InStock', 'seller': {'@id': BASE + '/#org'}}
+    produkt = {'@type': 'Product', 'name': m['titel'], 'description': beschr, 'sku': m['eduki'], 'url': adresse(pfad),
+               'image': [absolut(b) for b, _ in bilder[:3]], 'brand': {'@type': 'Brand', 'name': 'Bildungsmanufaktur'},
+               'category': f"Unterrichtsmaterial › {m['fach']}", 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher'},
+               'offers': angebot}
+    krumen = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Materialien', 'item': adresse('materialien.html')},
+        {'@type': 'ListItem', 'position': 3, 'name': m['fach'], 'item': adresse(fach_url(m['fach'])[1:])},
+        {'@type': 'ListItem', 'position': 4, 'name': m['titel'], 'item': adresse(pfad)}]}
+    fs = FACH_IM_SATZ.get(m['fach'], m['fach'])
+    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['src'], og_typ='product',
+         daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
+
+# ---------------- Fach-, Klassen- und Paketseiten ----------------
+# Eigene Seiten mit festen Adressen, damit Google z. B. „Arbeitsblätter Sachunterricht Grundschule“ einer Seite zuordnen kann.
+FACH_TEXT = {
+    'Deutsch': 'Deutsch-Material für die Grundschule und Klasse 5 bis 8: Silbenrätsel, Buchstabensalat, Lückentexte, Elfchen, Geheimschriften und Schreibanlässe – zum Lesen üben, Wortschatz trainieren und Schreiben lernen.',
+    'Mathematik': 'Mathe-Arbeitsblätter und Rätsel für Klasse 1 bis 6: Einmaleins, Zahlenrätsel, Sachaufgaben zum Umrechnen und Rechnen mit Bezug zum Alltag.',
+    'Sachunterricht': 'Arbeitsblätter für den Sachunterricht in der Grundschule: Insekten und Waldtiere mit Körperbau und Steckbriefen, Jahreszeiten, Advent und Wissensquiz – mit Bildern, Lückentexten und Lösungen.',
+    'Verbraucherbildung': 'Arbeitshefte zur Verbraucherbildung für Klasse 5 bis 10: Erste eigene Wohnung, Versicherungen, Endlich 18, Werbung, Führerschein und Ausbildung. Differenziert für ESA und MSA, mit Klassenarbeit, Lösungen und Präsentation – auch passend für Wirtschaft/Politik und Arbeitslehre.',
+    'Sport': 'Material für den Sportunterricht: Fitnesskarten für die Sporthalle, Badminton-Technikkarten, Sportspiele, Escape-Spiel und Rätsel zu Fußball und Fitness für Klasse 5 bis 10 – dazu Bewegungspausen für die Grundschule.',
+    'Ernährung & Gesundheit': 'Arbeitshefte zu Ernährung, Fitness, Schlaf und Stress für Klasse 7 bis 10: Was braucht mein Körper, gesund essen im Alltag, Stress verstehen und gelassen bleiben – differenziert und mit Lösungen.',
+    'Weltkunde & Geschichte': 'Arbeitsblätter für Weltkunde und Geschichte in Klasse 3 bis 8: Quellenarbeit, Bräuche weltweit, Kalenderreform, Migration und die Geschichte unserer Feste – mit Rätseln und Lösungen.',
+    'Englisch': 'Englisch-Arbeitsblätter für Klasse 5 und 6: Vokabeln mit Bildern und Grammatik wie das Present Progressive – zum Üben und Wiederholen.',
+    'Ethik & Religion': 'Arbeitsblätter für Religion und Ethik in Klasse 3 bis 8: Nikolaus, Weihnachten, Sternsinger, Chanukka, Luciafest und Lichterfeste der Welt – Feste verstehen und vergleichen.',
+    'Klassenleben': 'Material für das Klassenleben: Kennenlernen zum Schulstart, Geburtstagskalender, Steckbriefe, Wichteln, Urkunden, Jahresrückblick und Material zum Schuljahresende – für Klassenlehrkräfte von Klasse 1 bis 10.',
+    'Kunst & Basteln': 'Ausmalbilder, Mandalas und Bastelvorlagen für die Grundschule: zu Herbst, Halloween, Weihnachten, Silvester, Muttertag und Vatertag – oft in mehreren Schwierigkeitsstufen.',
+    'Rätsel & Spiele': 'Rätsel und Spiele für den Unterricht: Suchsel, Kreuzworträtsel, Labyrinthe, Bingo, Merkspiele, Logicals und Escape-Spiele – für Vertretungsstunden, Freiarbeit und die letzte Stunde vor den Ferien.',
+    'Saison & Feste': 'Große Pakete für Advent und Weihnachten: Adventskalender mit Mini-Spielen und Weihnachtspakete mit vielen Ideen für die Grundschule und Klasse 5 bis 8.',
+}
+FACH_KURZ = {'Mathematik': 'Mathe'}
+
+
+def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', filter_link=None):
+    liste = sorted(liste, key=_rang)
+    fl = f'<p style="margin-top:6px"><a href="{filter_link}">Im Shop weiter filtern und durchsuchen</a></p>' if filter_link else ''
+    kr = ''.join(f'<a href="{u}">{E(t)}</a> › ' for t, u in krumen)
+    body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › {kr}<span>{E(titel)}</span></nav>
+<h1>{h1}</h1><p class="lead">{intro}</p>{fl}</div>
+<img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
+<section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
+<div class="cards">{''.join(card(m) for m in liste)}</div></div></section>
+{stoebern(ohne='/' + pfad)}'''
+    liste_ld = {'@type': 'ItemList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i, 'url': adresse(f"material/{m['id']}.html"), 'name': m['titel']} for i, m in enumerate(liste[:30], 1)]}
+    kr_ld = {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'}] + [
+        {'@type': 'ListItem', 'position': i, 'name': t, 'item': adresse(u[1:])} for i, (t, u) in enumerate(krumen, 2)] + [
+        {'@type': 'ListItem', 'position': len(krumen) + 2, 'name': titel, 'item': adresse(pfad)}]}
+    page(pfad, h1_text(h1), kurztext(desc), body, aktiv,
+         daten=jsonld({'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': h1_text(h1), 'url': adresse(pfad), 'mainEntity': liste_ld}, kr_ld]}))
+
+
+def h1_text(h):
+    return html.unescape(re.sub(r'<[^>]+>|&shy;', '', h))
+
+
+for f, _, _ in FAECHER:
+    liste = [m for m in P if m['fach'] == f]
+    if not liste: continue
+    stufen = ' und '.join(n for k, _, n, _ in STUFEN if any(k in m['st'].split() for m in liste))
+    kurz = FACH_KURZ.get(f, f)
+    landing(fach_url(f)[1:], f, f'{E(kurz)}: Unterrichtsmaterial &amp; Arbeitsblätter', E(FACH_TEXT.get(f, '')), liste,
+            [('Materialien', '/materialien.html')], FACH_TEXT.get(f, f'{kurz}-Unterrichtsmaterial für {stufen} als PDF.'),
+            filter_link=f'/materialien.html?fach={E(f)}')
+
+for k, slug, name, spanne in STUFEN:
+    liste = [m for m in P if k in m['st'].split()]
+    faecher = [f for f, _, _ in FAECHER if any(m['fach'] == f for m in liste) and f != 'Saison & Feste'][:6]
+    intro = (f'Unterrichtsmaterial für die {name} ({spanne}): Arbeitsblätter, Arbeitshefte, Rätsel, Spiele und Sparpakete '
+             f'für {", ".join(faecher[:-1])} und {faecher[-1]}. Alles als PDF zum Ausdrucken, viele Materialien differenziert und mit Lösungen.')
+    landing(f'klasse/{slug}.html', name, f'Unterrichtsmaterial für die {name}', E(intro), liste,
+            [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?stufe={k}')
+
+for n in KLASSEN:
+    liste = [m for m in P if n in klassen_von(m)]
+    faecher = [f for f, _, _ in FAECHER if any(m['fach'] == f for m in liste) and f != 'Saison & Feste'][:6]
+    stufe = 'Grundschule' if n <= 4 else ('Sekundarstufe I' if n <= 10 else 'Oberstufe')
+    intro = (f'Arbeitsblätter und Unterrichtsmaterial für Klasse {n} ({stufe}): {", ".join(faecher[:-1])} und {faecher[-1]}. '
+             f'Sofort als PDF herunterladen, ausdrucken und einsetzen.')
+    landing(klasse_url(n)[1:], f'Klasse {n}', f'Arbeitsblätter &amp; Unterrichtsmaterial Klasse {n}', E(intro), liste,
+            [('Materialien', '/materialien.html')] + [(name, f'/klasse/{slug}.html') for k, slug, name, _ in STUFEN if name == stufe], intro)
+
+landing('sparpakete.html', 'Sparpakete', 'Sparpakete: ganze Reihen günstiger',
+        'Alle Module einer Reihe zusammen – günstiger als einzeln. Für Verbraucherbildung, Ernährung, Sport, Sachunterricht, Klassenleben und die Weihnachtszeit.',
+        [m for m in P if m['art'] == 'Sparpaket'], [('Materialien', '/materialien.html')],
+        'Sparpakete mit Unterrichtsmaterial als PDF: ganze Reihen zu Verbraucherbildung, Ernährung, Sport, Sachunterricht und Weihnachten – günstiger als einzeln.',
+        aktiv='Sparpakete', filter_link='/materialien.html?art=Sparpaket')
 
 # ---------------- Warenkorb ----------------
 katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis']}
@@ -399,7 +653,8 @@ body = f'''<section class="page-head dots" style="background-color:var(--gruen)"
 <img src="/assets/img/winkt.webp" alt="" width="130"></div></section>
 <section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div></div></section>
 '''
-page('gratis.html', 'Gratis-Material', 'Kostenlose Unterrichtsmaterialien: Suchsel, Ausmalbilder und Spiele.', body, 'Gratis')
+page('gratis.html', 'Kostenloses Unterrichtsmaterial – gratis als PDF',
+     'Kostenloses Unterrichtsmaterial zum Ausdrucken: Suchsel, Ausmalbilder, Rätsel und kleine Spiele für die Grundschule und Klasse 5 bis 10 – ohne Anmeldung als PDF.', body, 'Gratis')
 
 # ---------------- Rechtliches ----------------
 def legal(path, title, inner):
@@ -511,7 +766,7 @@ page('newsletter.html', 'Newsletter', 'Newsletter der Bildungsmanufaktur', body)
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
 <p class="lead">Danke! Ab jetzt bekommst du neue Freebies, Saisonmaterial und Rabatte zuerst ins Postfach.</p>
-<p style="margin-top:20px"><a class="btn green" href="/gratis.html">Zu den Gratis-Materialien</a> <a class="btn" href="/materialien.html">Alle Materialien</a></p></div>'''
+<p style="margin-top:20px"><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/1965098">Vier Waldtier-Arbeitsblätter herunterladen</a> <a class="btn" href="/materialien.html">Alle Materialien</a></p></div>'''
 page('newsletter-bestaetigt.html', 'Anmeldung bestätigt', 'Newsletter-Anmeldung bestätigt', body)
 fk = {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in P if not m['gratis']}
 _fd = os.path.join(os.path.dirname(OUT), 'netlify', 'functions')
@@ -521,7 +776,17 @@ open(os.path.join(_fd, 'katalog.json'), 'w').write(json.dumps(fk, ensure_ascii=F
 page('404.html', 'Seite nicht gefunden', 'Seite nicht gefunden',
      '<div class="wrap legal" style="text-align:center"><img src="/assets/img/zeigt.webp" alt="" width="140"><h1>Hoppla – diese Seite gibt es nicht.</h1><p style="margin-top:16px"><a class="btn" href="/">Zur Startseite</a></p></div>')
 
-open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+if INDEXIEREN:
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(
+        'User-agent: *\n' + ''.join(f'Disallow: {p}\n' for p in ('/api/', '/d/', '/f/', '/k/', '/kf/', '/gratis/'))
+        + f'\nSitemap: {BASE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'<url><loc>{E(u)}</loc></url>\n' for u in sorted(set(SITEMAP), key=lambda u: (u.count('/'), u)))
+        + '</urlset>\n')
+else:
+    open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+    if os.path.exists(os.path.join(OUT, 'sitemap.xml')): os.remove(os.path.join(OUT, 'sitemap.xml'))
 open(os.path.join(os.path.dirname(OUT), 'netlify.toml'), 'w').write('''[build]
   publish = "site"
 
@@ -537,8 +802,7 @@ open(os.path.join(os.path.dirname(OUT), 'netlify.toml'), 'w').write('''[build]
   [headers.values]
     Cache-Control = "public, max-age=604800"
 ''')
-open(os.path.join(OUT, '_headers'), 'w').write('''/*
-  X-Robots-Tag: noindex, nofollow
+open(os.path.join(OUT, '_headers'), 'w').write(('' if INDEXIEREN else '/*\n  X-Robots-Tag: noindex, nofollow\n\n') + '''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
