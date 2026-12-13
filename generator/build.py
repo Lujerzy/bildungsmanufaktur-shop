@@ -408,7 +408,7 @@ def legal(path, title, inner):
     page(path, title, title + ' – Bildungsmanufaktur', body)
 
 legal('impressum.html', 'Impressum', '''<h3>Angaben gemäß § 5 DDG</h3><p>Lukas Jaskolka<br>Bildungsmanufaktur<br>Paul-Klee-Straße 72<br>24539 Neumünster</p>
-<h3>Kontakt</h3><p>E-Mail: <a href="mailto:kontakt@bildungsmanufaktur.shop">kontakt@bildungsmanufaktur.shop</a></p>
+<h3>Kontakt</h3><p>E-Mail: <a href="mailto:kontakt@bildungsmanufaktur.shop">kontakt@bildungsmanufaktur.shop</a><br>Telefon: <a href="tel:+491733004942">0173 300 49 42</a></p>
 <h3>Umsatzsteuer</h3><p>Kleinunternehmer gemäß § 19 UStG – es wird keine Umsatzsteuer ausgewiesen.</p>
 <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3><p>Lukas Jaskolka, Anschrift wie oben</p>
 <h3>Verbraucherstreitbeilegung</h3><p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>''')
