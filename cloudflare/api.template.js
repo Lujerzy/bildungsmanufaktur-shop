@@ -98,15 +98,17 @@ async function apiWebhook(req, env) {
     const t = (MANIFEST.preise[id] && MANIFEST.preise[id].titel) || MANIFEST.titel[MANIFEST.slug[id]] || id;
     return `<li>${esc(t)} (${l === 'S' ? 'Schullizenz' : 'Einzellizenz'})</li>`;
   }).join('');
-  const inhalt = `<h2 style="margin-top:0">Danke für deine Bestellung!</h2>
-<p>Deine Zahlung ist eingegangen. Hier sind deine Materialien:</p><ul>${pos}</ul>
-${knopf(DL_BASIS + '/d/' + s.id, 'Zu deinen Downloads')}
-<p>Der Link bleibt gültig. Alle deine Käufe findest du außerdem jederzeit unter <a href="${SHOP_URL}/meine-materialien.html">Meine Materialien</a> – dort gibt es auch die aktualisierten Versionen, und ich sage dir per E-Mail Bescheid, wenn ein Material ein Update bekommt. Die Rechnung kommt in einer separaten E-Mail von Stripe.</p>
-<p style="font-size:14px;color:#555">Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Diese E-Mail ist zugleich deine Vertragsbestätigung.</p>
-<p>Viel Freude im Unterricht!<br>Lukas von der Bildungsmanufaktur</p>
-<p style="font-size:14px;background:#E3F4F1;padding:12px;border-radius:10px"><b>Lust auf Gratis-Material?</b> Neue Freebies und Rabatte zuerst: <a href="${SHOP_URL}/newsletter.html?email=${encodeURIComponent(email)}">Hier zum Newsletter anmelden</a> (mit Bestätigungs-Mail, jederzeit abbestellbar).</p>`;
+  const inhalt = `<p>Hallo${name ? ' ' + esc(name) : ''},</p>
+<p>danke für deine Bestellung. Deine Zahlung ist angekommen und diese Materialien liegen für dich bereit:</p>
+<ul>${pos}</ul>
+<p><a href="${DL_BASIS}/d/${encodeURIComponent(s.id)}">Deine Materialien herunterladen</a></p>
+<p>Du kannst den Link auch später wieder öffnen. Die Rechnung bekommst du separat von Stripe.
+Wenn beim Download etwas hakt, antworte einfach auf diese Mail.</p>
+<p>Viel Freude im Unterricht!<br>Lukas</p>
+<p>Diese E-Mail bestätigt deinen Vertrag. Du hast vor dem Kauf dem sofortigen Download zugestimmt und bestätigt, dass damit dein Widerrufsrecht erlischt.</p>
+<p>Bildungsmanufaktur · Lukas Jaskolka · Paul-Klee-Straße 72 · 24539 Neumünster</p>`;
   try {
-    await sendeMail(env, { an: email, name, betreff: 'Deine Downloads von der Bildungsmanufaktur', html: rahmen(inhalt), kopieAnShop: true });
+    await sendeMail(env, { an: email, name, betreff: 'Deine Downloads von der Bildungsmanufaktur', html: inhalt, kopieAnShop: true });
   } catch (e) {
     console.error(e.message);
     return new Response('Mail fehlgeschlagen', { status: 500 }); // Stripe versucht es später erneut
