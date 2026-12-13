@@ -172,7 +172,7 @@ def card(m):
 
 
 # ---------------- Startseite ----------------
-home_ids = ['2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
+home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
 faecher_html = '\n'.join(
     f'<a class="fach" href="/materialien.html?fach={E(n)}"><span class="i" style="background:{bg}"><img src="/assets/img/{i}" alt="" width="64" height="64"></span><span>{E(n)}<small>{FANZ.get(n, 0)} {"Material" if FANZ.get(n, 0) == 1 else "Materialien"}</small></span></a>'
     for n, i, bg in FAECHER if n != 'Saison & Feste')
@@ -186,9 +186,9 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 <div class="collage" aria-hidden="true">
 <span class="blob"></span>
-<img class="c1" src="/assets/img/versicherungen.jpg" alt="">
-<img class="c2" src="/assets/img/weihnachtspaket.jpg" alt="">
-<img class="c3" src="/assets/img/kreuzwort.jpg" alt="">
+<img class="c1" src="{BY['2604178']['thumb']}" alt="">
+<img class="c2" src="{BY['2602954']['thumb']}" alt="">
+<img class="c3" src="{BY['2603964']['thumb']}" alt="">
 <img class="fig" src="/assets/img/winkt.webp" alt="">
 </div>
 </div></section>
@@ -202,7 +202,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
-<h2>Fächer</h2><p class="lead" style="margin-bottom:28px">Von Deutsch bis Verbraucherbildung – über 190 Materialien, und das Angebot wächst jede Woche.</p>
+<h2>Fächer</h2><p class="lead" style="margin-bottom:28px">Von Deutsch bis Verbraucherbildung – {len(P)} Materialien im Shop.</p>
 <div class="faecher">{faecher_html}</div>
 </div></section>
 

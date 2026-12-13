@@ -4,7 +4,12 @@ import re, unicodedata, os
 HIER = os.path.dirname(os.path.abspath(__file__))
 SCHUL_FAKTOR = 3
 
-LOKAL = {  # eigene, schärfere Deckblätter, wo vorhanden
+LOKAL = {
+    '2603964': '2603964.jpg',
+    '2604136': '2604136.jpg',
+    '2604178': '2604178.jpg',
+    '2604199': '2604199.jpg',
+  # eigene, schärfere Deckblätter, wo vorhanden
     '2425910': 'versicherungen.jpg', '2419366': 'werbung.jpg', '2437881': 'ausbildung.jpg', '2432399': 'mobil.jpg',
     '2437611': 'weihnachtspaket.jpg', '2437605': 'wissenspaket.jpg', '2437941': 'advent.jpg', '2437586': 'escape.jpg',
     '2438000': 'wintersuchsel.jpg', '1965098': 'waldtiere.jpg', '2441767': 'tierewelt.jpg', '2441758': 'tierebeiuns.jpg',
@@ -24,6 +29,10 @@ STUFE_FIX = {
 }
 # Neu 16.11.: Fach, Stufe und Art fest zugeordnet (Titel allein reichen nicht)
 FIX = {
+    '2603964': ('Weltkunde & Geschichte', '5/6', 'Arbeitsheft'),
+    '2604136': ('Weltkunde & Geschichte', '7/8', 'Arbeitsheft'),
+    '2604178': ('Weltkunde & Geschichte', '5/6', 'Arbeitsheft'),
+    '2604199': ('Weltkunde & Geschichte', '7/8', 'Arbeitsheft'),
     '2442492': ('Kunst & Basteln', '1–6', 'Spiele'), '2442509': ('Klassenleben', '5–8', 'Spiele'),
     '2442518': ('Kunst & Basteln', '1–6', 'Spiele'), '2442532': ('Klassenleben', '3–10', 'Arbeitsblätter'),
     '2442553': ('Kunst & Basteln', '1–4', 'Basteln & Deko'), '2442563': ('Deutsch', '2–6', 'Spiele'),
