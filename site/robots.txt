@@ -1,2 +1,9 @@
 User-agent: *
-Disallow: /
+Disallow: /api/
+Disallow: /d/
+Disallow: /f/
+Disallow: /k/
+Disallow: /kf/
+Disallow: /gratis/
+
+Sitemap: https://bildungsmanufaktur.shop/sitemap.xml

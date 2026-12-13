@@ -72,18 +72,61 @@ NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/materialien.html
        ('/gratis.html', 'Gratis'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
 
 
-def head(title, desc, active=''):
+BASE = 'https://bildungsmanufaktur.shop'  # Hauptadresse ohne www
+INDEXIEREN = True  # False = Seite für Suchmaschinen sperren (z. B. während einer Umbauphase)
+OG_BILD = '/assets/img/og-bild.jpg'  # Teilen-Bild 1200x630, erzeugt mit og_bild.py
+# Seiten ohne Nutzen für Suchmaschinen (persönlich oder nur nach einer Aktion)
+NICHT_INDEXIEREN = {'warenkorb.html', 'danke.html', 'meine-materialien.html', 'newsletter-bestaetigt.html', '404.html', 'widerruf.html'}
+SITEMAP = []
+
+
+def adresse(path):
+    """Kanonische Adresse: Cloudflare leitet /x.html auf /x weiter, /index.html auf /."""
+    path = path[:-len('index.html')] if path.endswith('index.html') else path
+    return BASE + '/' + (path[:-5] if path.endswith('.html') else path)
+
+
+def absolut(u):
+    return u if u.startswith('http') else BASE + u
+
+
+def kurztext(t, n=155):
+    """Beschreibung für Google und Teilen-Vorschau: höchstens n Zeichen, an Wortgrenze gekürzt."""
+    t = ' '.join(t.split())
+    return t if len(t) <= n else t[:n - 2].rsplit(' ', 1)[0].rstrip(',;:–-') + ' …'
+
+
+def jsonld(daten):
+    return '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
+
+
+def head(title, desc, active='', path='', bild=None, og_typ='website', daten=''):
     nav = '\n'.join(
         f'<a href="{h}"{" class=gratis" if l == "Gratis" else ""}{" aria-current=page" if l == active else ""}>{l}</a>'
         for h, l in NAV)
+    voll = f'{title} | Bildungsmanufaktur'
+    if INDEXIEREN and path not in NICHT_INDEXIEREN:
+        url = adresse(path)
+        meta = '\n'.join([
+            f'<link rel="canonical" href="{E(url)}">',
+            '<meta property="og:site_name" content="Bildungsmanufaktur">', '<meta property="og:locale" content="de_DE">',
+            f'<meta property="og:type" content="{og_typ}">', f'<meta property="og:url" content="{E(url)}">',
+            f'<meta property="og:title" content="{E(title if path != "index.html" else voll)}">',
+            f'<meta property="og:description" content="{E(desc)}">',
+            f'<meta property="og:image" content="{E(absolut(bild or OG_BILD))}">',
+            *([] if bild else ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                               '<meta property="og:image:alt" content="Bildungsmanufaktur – Unterrichtsmaterial mit Köpfchen">']),
+            '<meta name="twitter:card" content="summary_large_image">']) + ('\n' + daten.rstrip('\n') if daten else '')
+    else:
+        meta = '<meta name="robots" content="noindex, nofollow">'
     return f'''<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)} | Bildungsmanufaktur</title>
+<title>{E(voll)}</title>
 <meta name="description" content="{E(desc)}">
-<meta name="robots" content="noindex, nofollow">
+{meta}
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -134,10 +177,12 @@ def nl_box(titel='Lust auf mehr Gratis-Material?', text='Neue Freebies, Saisonma
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
-def page(path, title, desc, body, active='', extra=''):
+def page(path, title, desc, body, active='', extra='', **kw):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, 'w').write(head(title, desc, active) + body + extra + FOOT)
+    open(full, 'w').write(head(title, desc, active, path, **kw) + body + extra + FOOT)
+    if INDEXIEREN and path not in NICHT_INDEXIEREN:
+        SITEMAP.append(adresse(path))
 
 
 PAKETE = json.load(open(os.path.join(os.path.dirname(OUT), 'cloudflare', 'pakete.json'), encoding='utf-8'))
@@ -249,7 +294,12 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn small light" href="https://www.instagram.com/diebildungsmanufaktur">@diebildungsmanufaktur</a></div>
 </div></div></section>
 '''
-page('index.html', 'Unterrichtsmaterial mit Köpfchen', 'Durchdachte, differenzierte Unterrichtsmaterialien für Klasse 1 bis 13 – sofort als PDF.', body, 'Start')
+ORG = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Bildungsmanufaktur', 'url': BASE + '/',
+       'logo': BASE + '/apple-touch-icon.png', 'email': 'kontakt@bildungsmanufaktur.shop',
+       'founder': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'sameAs': ['https://www.instagram.com/diebildungsmanufaktur']}
+page('index.html', 'Unterrichtsmaterial mit Köpfchen', 'Durchdachte, differenzierte Unterrichtsmaterialien für Klasse 1 bis 13 – sofort als PDF.', body, 'Start',
+     daten=jsonld({'@context': 'https://schema.org', '@graph': [ORG, {'@type': 'WebSite', 'name': 'Bildungsmanufaktur', 'url': BASE + '/', 'inLanguage': 'de',
+                   'publisher': {'@id': BASE + '/#org'}}]}))
 
 # ---------------- Materialien ----------------
 # Reihenfolge „Empfohlen“: Highlights, Pakete, Arbeitshefte, aktuelle Saison, Rest nach Preis, Gratis zuletzt
@@ -366,7 +416,21 @@ for m in P:
 <section class="sec"><div class="wrap"><h2>Häufige Fragen</h2>{faq}</div></section>
 {f'<section class="sec"><div class="wrap"><h2>Passt dazu</h2><div class="cards">{"".join(card(p) for p in passend)}</div></div></section>' if passend else ''}
 '''
-    page(f"material/{m['id']}.html", m['titel'], m['info'], body, 'Materialien')
+    pfad = f"material/{m['id']}.html"
+    beschr = _re.sub(_EMO, '', x['text'] if x else (m['lead'] or m['info'])).strip()
+    # Bild zum Teilen: Deckblatt als JPG/PNG (WhatsApp & Co. zeigen kein WebP zuverlässig)
+    angebot = {'@type': 'Offer', 'url': adresse(pfad), 'priceCurrency': 'EUR', 'price': f"{m['preis']:.2f}",
+               'availability': 'https://schema.org/InStock', 'seller': {'@id': BASE + '/#org'}}
+    produkt = {'@type': 'Product', 'name': m['titel'], 'description': beschr, 'sku': m['eduki'], 'url': adresse(pfad),
+               'image': [absolut(b) for b, _ in bilder[:3]], 'brand': {'@type': 'Brand', 'name': 'Bildungsmanufaktur'},
+               'category': f"Unterrichtsmaterial › {m['fach']}", 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher'},
+               'offers': angebot}
+    krumen = {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Materialien', 'item': adresse('materialien.html')},
+        {'@type': 'ListItem', 'position': 3, 'name': m['titel'], 'item': adresse(pfad)}]}
+    page(pfad, m['titel'], kurztext(beschr), body, 'Materialien', bild=m['src'], og_typ='product',
+         daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
 
 # ---------------- Warenkorb ----------------
 katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis']}
@@ -521,7 +585,17 @@ open(os.path.join(_fd, 'katalog.json'), 'w').write(json.dumps(fk, ensure_ascii=F
 page('404.html', 'Seite nicht gefunden', 'Seite nicht gefunden',
      '<div class="wrap legal" style="text-align:center"><img src="/assets/img/zeigt.webp" alt="" width="140"><h1>Hoppla – diese Seite gibt es nicht.</h1><p style="margin-top:16px"><a class="btn" href="/">Zur Startseite</a></p></div>')
 
-open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+if INDEXIEREN:
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(
+        'User-agent: *\n' + ''.join(f'Disallow: {p}\n' for p in ('/api/', '/d/', '/f/', '/k/', '/kf/', '/gratis/'))
+        + f'\nSitemap: {BASE}/sitemap.xml\n')
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + ''.join(f'<url><loc>{E(u)}</loc></url>\n' for u in sorted(set(SITEMAP), key=lambda u: (u.count('/'), u)))
+        + '</urlset>\n')
+else:
+    open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
+    if os.path.exists(os.path.join(OUT, 'sitemap.xml')): os.remove(os.path.join(OUT, 'sitemap.xml'))
 open(os.path.join(os.path.dirname(OUT), 'netlify.toml'), 'w').write('''[build]
   publish = "site"
 
@@ -537,8 +611,7 @@ open(os.path.join(os.path.dirname(OUT), 'netlify.toml'), 'w').write('''[build]
   [headers.values]
     Cache-Control = "public, max-age=604800"
 ''')
-open(os.path.join(OUT, '_headers'), 'w').write('''/*
-  X-Robots-Tag: noindex, nofollow
+open(os.path.join(OUT, '_headers'), 'w').write(('' if INDEXIEREN else '/*\n  X-Robots-Tag: noindex, nofollow\n\n') + '''/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
