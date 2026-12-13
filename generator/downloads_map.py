@@ -140,4 +140,12 @@ MAP = {
  '2442036': ('J2 – Silvester', None, 1),
  '2442069': ('M15 – Silvester', None, 1),
  '2442083': ('G25 – Silvester', None, 1),
+
+ # F03: veröffentlichte Upload-Sätze vom 13.12.2026
+ '2602954': ('F03 Kreativwerkstatt/Pinguin-Klappfiguren_Kl1-3_121226/Upload', None, 1),
+ '2602957': ('F03 Kreativwerkstatt/Schneekugel-Papier_Kl3-6_121226/Upload', None, 1),
+ '2602987': ('F03 Kreativwerkstatt/Gluecksbringer-Aufsteller_Kl1-3_121226/Upload', None, 1),
+ '2602991': ('F03 Kreativwerkstatt/Winterlaterne_Kl2-4_121226/Upload', None, 1),
+ '2603011': ('F03 Kreativwerkstatt/Vorsatz-Glas_Kl2-5_121226/Upload', None, 1),
+ '2603052': ('F03 Kreativwerkstatt/Silvester-Tischdeko_Kl1-4_121226/Upload', None, 1),
 }

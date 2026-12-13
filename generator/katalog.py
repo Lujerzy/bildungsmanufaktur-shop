@@ -63,7 +63,7 @@ FIX = {
 }
 STUFE_FIX.update({k: v[1] for k, v in FIX.items()})
 # Nicht mehr im Shop anzeigen (bei eduki offline, 16.11.) – Dateien bleiben für ältere Pakete erhalten
-VERSTECKT = {'1949562', '1958321', '1938314', '1947137', '1942516'}
+VERSTECKT = {'1938314', '1942516', '1947137', '1949562', '1958321', '2213674'}
 
 SEK_REIHEN = ('Erste eigene Wohnung', 'Versicherungen', 'Endlich 18', 'Werbung', 'Führerschein', 'Ausbildung')
 
