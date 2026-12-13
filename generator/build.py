@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Erzeugt die statische Shop-Seite der Bildungsmanufaktur nach /home/claude/site."""
-import html, json, os, re
+import html, json, os, re, shutil
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
+shutil.copytree(os.path.join(os.path.dirname(__file__), 'vorschau'),
+                os.path.join(OUT, 'assets', 'vorschau'), dirs_exist_ok=True)
 PREIS_FEHLT = 'Preis folgt'
 import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', p), 'rb').read() for p in ('css/site.css', 'js/site.js'))).hexdigest()[:8]
@@ -202,7 +204,7 @@ FOOT = '''</main>
 FOOT = FOOT.replace('{VER}', VER)
 
 
-NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Du erhältst zuerst eine Bestätigungs-Mail (Double-Opt-in). Versand über Brevo, Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
+NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Versand über Brevo, Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
 def nl_form(btn='Anmelden'):
     return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
@@ -310,6 +312,23 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="step" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">3</span><h3>Komplett</h3><p>Lösungen, Handreichung, Klassenarbeit A/B und Präsentation – alles dabei.</p></div>
 <div class="step" style="background:var(--lila)"><span class="big-num" style="color:#8A63C7">4</span><h3>Sofort im Postfach</h3><p>Nach dem Kauf kommt der Download-Link direkt per E-Mail – samt Rechnung.</p></div>
 </div></div></section>
+
+<section class="sec" id="stimmen"><div class="wrap">
+<h2>Stimmen von eduki</h2>
+<div class="steps">
+<figure class="step" style="background:var(--cream);margin:0"><h3>Erste eigene Wohnung · Modul 1</h3>
+<blockquote>„Die Materialien sind richtig gut aufbereitet.“</blockquote>
+<figcaption>Verifizierter Kauf, 15. April 2026<br><a href="https://eduki.com/de/material/1897069/erste-eigene-wohnung---ausziehen-lebensplanung-modul-1">5 von 5 Sternen · 1 Bewertung auf eduki</a></figcaption></figure>
+<figure class="step" style="background:var(--tuerkis);margin:0"><h3>Vatertag · zwei kostenlose Ausmalbilder</h3>
+<blockquote>„ansprechend gestaltet“</blockquote>
+<figcaption>conny1901, 4. Juli 2026 · kostenlos erworben<br><a href="https://eduki.com/de/material/1991509/vatertag-zwei-kostenlose-ausmalbilder">5 von 5 Sternen · 3 Bewertungen auf eduki</a></figcaption></figure>
+</div></div></section>
+
+<section class="sec" id="schullizenz"><div class="wrap"><div class="box banner" style="background:var(--tuerkis)">
+<div class="txt"><h2>Ein Material für das ganze Kollegium</h2>
+<p class="lead">Mit der Schullizenz dürfen alle Lehrkräfte deiner Schule das Material in ihren Klassen einsetzen. Sie kostet das {SCHUL_FAKTOR}-Fache der Einzellizenz. Bei einem Einzelpreis von {euro(5.99)} zahlt die Schule einmalig {euro(5.99 * SCHUL_FAKTOR)}.</p>
+<p>Wähle beim Material „Schullizenz“. Für eine Bestellung auf Rechnung kannst du mir direkt schreiben.</p>
+<a class="btn light" href="/kontakt.html">Schulbestellung anfragen</a></div></div></div></section>
 
 <section class="sec" id="newsletter"><div class="wrap">
 <div class="box banner dots" style="background-color:var(--tuerkis)">
@@ -454,11 +473,21 @@ for m in P:
     lazy = ' loading="lazy"'
     slides = ''.join(f'<figure class="slide"><img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}></figure>' for i, (f, l) in enumerate(bilder))
     nav = '<button type="button" class="nav l" data-prev aria-label="Vorheriges Bild">‹</button><button type="button" class="nav r" data-next aria-label="Nächstes Bild">›</button><span class="zaehler" data-zaehler></span><div class="dots" data-dots></div>' if len(bilder) > 1 else ''
-    probe = ''
     if vor:
-        probe = f'<div class="vorschau-hinweis"><span class="muted">Vorschauseiten mit Wasserzeichen – im gekauften Material natürlich ohne.</span><button type="button" class="btn small" data-probe="/assets/vorschau/{m["eduki"]}/{vor[0]}" data-name="{E(m["id"])}">Probeseite als PDF</button></div>'
-    elif m['eduki'] in PAKETE:
-        probe = '<div class="vorschau-hinweis"><span class="muted">Wische durch die Deckblätter aller enthaltenen Materialien.</span></div>'
+        probebild = bilder[1][0]
+        hinweis = 'Vorschauseiten mit Wasserzeichen – im gekauften Material natürlich ohne.'
+    else:
+        probebild = ''
+        hinweis = 'Hier siehst du das Deckblatt. Eine Probeseite ist noch nicht verfügbar.'
+        for kind in PAKETE.get(m['eduki'], []):
+            if kind in BY:
+                seiten = [url for url in vorschau(BY[kind]) if url.startswith('/assets/vorschau/')]
+                if seiten:
+                    probebild = seiten[0]
+                    hinweis = 'Probeseite aus dem enthaltenen Material „' + E(BY[kind]['titel']) + '“.'
+                    break
+    knopf = f'<button type="button" class="btn small" data-probe="{probebild}" data-name="{E(m["id"])}">Probeseite als PDF</button>' if probebild else ''
+    probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span>{knopf}</div>'
     if m['gratis']:
         kauf = f'<div class="info-box"><b>Kostenlos</b>Einfach herunterladen und loslegen – ohne Anmeldung.</div><p><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/{m["eduki"]}" rel="nofollow">Gratis herunterladen</a></p><div class="info-box" style="margin-top:14px"><b>Mehr davon?</b>Hol dir neue Freebies direkt ins Postfach.{nl_form()}</div>'
     else:
@@ -737,7 +766,7 @@ page('newsletter.html', 'Newsletter', 'Newsletter der Bildungsmanufaktur', body)
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
 <p class="lead">Danke! Ab jetzt bekommst du neue Freebies, Saisonmaterial und Rabatte zuerst ins Postfach.</p>
-<p style="margin-top:20px"><a class="btn green" href="/gratis.html">Zu den Gratis-Materialien</a> <a class="btn" href="/materialien.html">Alle Materialien</a></p></div>'''
+<p style="margin-top:20px"><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/1965098">Vier Waldtier-Arbeitsblätter herunterladen</a> <a class="btn" href="/materialien.html">Alle Materialien</a></p></div>'''
 page('newsletter-bestaetigt.html', 'Anmeldung bestätigt', 'Newsletter-Anmeldung bestätigt', body)
 fk = {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in P if not m['gratis']}
 _fd = os.path.join(os.path.dirname(OUT), 'netlify', 'functions')
