@@ -142,7 +142,7 @@ const KONTO_TAGE = 7;
 const MAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
-async function sendeMail(env, { an, name, betreff, html, kopieAnShop = false }) {
+async function sendeMail(env, { an, name, betreff, html, text = '', kopieAnShop = false }) {
   if (!env.BREVO_API_KEY) throw new Error('BREVO_API_KEY fehlt');
   const body = {
     sender: { name: 'Bildungsmanufaktur', email: 'kontakt@bildungsmanufaktur.shop' },
@@ -150,6 +150,7 @@ async function sendeMail(env, { an, name, betreff, html, kopieAnShop = false }) 
     replyTo: { email: 'kontakt@bildungsmanufaktur.shop', name: 'Bildungsmanufaktur' },
     subject: betreff, htmlContent: html,
   };
+  if (text) body.textContent = text;
   if (kopieAnShop) body.bcc = [{ email: 'kontakt@bildungsmanufaktur.shop' }];
   const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) });
   if (!r.ok) throw new Error('Brevo ' + r.status + ' ' + (await r.text()).slice(0, 200));
@@ -217,6 +218,108 @@ async function signaturOk(roh, kopf, geheim) {
   return sigs.includes(soll);
 }
 
+// ---------- Kaufmail: persönlich, mit Lampi, klarer Download-Knopf, Textversion für alle Postfächer ----------
+const vorname = (name) => (String(name || '').trim().split(/\s+/).find((w) => w && !w.endsWith('.')) || '').slice(0, 40);
+function kaufmail({ name, posListe, link }) {
+  const vn = vorname(name);
+  const anrede = vn ? `Hallo ${vn},` : 'Hallo,';
+  const hatSchul = posListe.some((p) => p.schul);
+  const hatEinzel = posListe.some((p) => !p.schul);
+  const mehrere = posListe.length > 1;
+  const betreff = mehrere ? 'Deine Materialien sind bereit – danke für deinen Einkauf' : 'Dein Material ist bereit – danke für deinen Einkauf';
+  const F = 'Arial,Helvetica,sans-serif';
+  const zeilen = posListe.map((p) => `<tr><td style="padding:10px 0;border-bottom:1px solid #EFE6D6;font-family:${F};font-size:16px;line-height:1.4;color:#262830"><b>${esc(p.titel)}</b><br><span style="font-size:14px;color:#5B5E66">${p.schul ? 'Schullizenz – für alle Lehrkräfte deiner Schule' : 'Einzellizenz – für deinen eigenen Unterricht'}</span></td></tr>`).join('');
+  const lizenz = [
+    hatEinzel ? '<b>Einzellizenz:</b> Du darfst das Material in deinem eigenen Unterricht nutzen und für deine Lerngruppen kopieren, auch digital auf der geschlossenen Lernplattform deiner Klassen.' : '',
+    hatSchul ? '<b>Schullizenz:</b> Alle Lehrkräfte an deiner Schule (ein Standort) dürfen das Material genauso nutzen. Leite den Download-Link dafür gern im Kollegium weiter.' : '',
+  ].filter(Boolean).map((t) => `<p style="margin:0 0 8px">${t}</p>`).join('');
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(betreff)}</title></head>
+<body style="margin:0;padding:0;background:#FFF8EC">
+<div style="display:none;max-height:0;overflow:hidden">Dein Download-Link ist da. Viel Freude im Unterricht!</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8EC"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:2px solid #262830;border-radius:16px">
+<tr><td style="padding:24px 24px 0">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+  <td valign="top" style="font-family:${F};color:#262830">
+   <p style="margin:0 0 4px;font-size:14px;color:#E07A2E;font-weight:bold">Bildungsmanufaktur</p>
+   <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25">Danke für deinen Einkauf!</h1>
+   <p style="margin:0;font-size:16px;line-height:1.5">${esc(anrede)}</p>
+  </td>
+  <td valign="top" align="right" width="96" style="padding-left:8px"><img src="${SHOP_URL}/assets/img/mail/lampi-daumen.png" width="88" height="123" alt="Lampi, die Glühbirne der Bildungsmanufaktur, zeigt den Daumen hoch" style="display:block;border:0;width:88px;height:auto"></td>
+ </tr></table>
+</td></tr>
+<tr><td style="padding:8px 24px 0;font-family:${F};font-size:16px;line-height:1.55;color:#262830">
+ <p style="margin:0 0 14px">schön, dass du dich für ${mehrere ? 'Materialien' : 'ein Material'} aus der Bildungsmanufaktur entschieden hast. Ich bin Lukas, selbst Lehrer, und stecke viel Zeit und Liebe in jedes Material. Umso mehr freue ich mich, dass ${mehrere ? 'sie' : 'es'} jetzt bei dir im Unterricht ${mehrere ? 'landen' : 'landet'}.</p>
+ <p style="margin:0 0 6px">Deine Zahlung ist angekommen. Das liegt für dich bereit:</p>
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${zeilen}</table>
+</td></tr>
+<tr><td align="center" style="padding:24px">
+ <table role="presentation" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:#E07A2E;border:2px solid #262830;border-radius:999px">
+  <a href="${link}" style="display:inline-block;padding:14px 28px;font-family:${F};font-size:17px;font-weight:bold;color:#ffffff;text-decoration:none">${mehrere ? 'Materialien' : 'Material'} herunterladen</a>
+ </td></tr></table>
+</td></tr>
+<tr><td style="padding:0 24px;font-family:${F};font-size:15px;line-height:1.55;color:#262830">
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E3F4F1;border-radius:12px"><tr><td style="padding:14px 16px;font-family:${F};font-size:15px;line-height:1.55;color:#262830">
+  <p style="margin:0 0 8px"><b>So klappt der Download</b></p>
+  <p style="margin:0 0 8px">Der Knopf führt dich zu deiner persönlichen Download-Seite. Dort lädst du jede Datei als PDF herunter, am besten am Computer oder Tablet. Der Link bleibt dauerhaft gültig, du kannst ihn also jederzeit wieder öffnen.</p>
+  <p style="margin:0">Alle deine Käufe findest du außerdem unter „Meine Materialien“ auf bildungsmanufaktur.shop. Wenn ich ein Material verbessere, bekommst du dort die neue Version kostenlos, und ich sage dir per E-Mail Bescheid.</p>
+ </td></tr></table>
+ <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;background:#FFF1E0;border-radius:12px"><tr><td style="padding:14px 16px;font-family:${F};font-size:15px;line-height:1.55;color:#262830">
+  <p style="margin:0 0 8px"><b>Was du mit deiner Lizenz darfst</b></p>
+  ${lizenz}
+  <p style="margin:0">Bitte gib die Dateien nicht öffentlich weiter, zum Beispiel nicht auf frei zugänglichen Webseiten. So kann ich weiter neue Materialien machen.</p>
+ </td></tr></table>
+</td></tr>
+<tr><td style="padding:20px 24px 0;font-family:${F};font-size:16px;line-height:1.55;color:#262830">
+ <p style="margin:0 0 14px">Hakt etwas beim Download, oder hast du eine Idee, was ich besser machen kann? Antworte einfach auf diese E-Mail. Ich lese jede Nachricht selbst und melde mich schnell.</p>
+ <p style="margin:0 0 4px">Ich wünsche dir viel Freude damit und eine schöne Stunde!</p>
+ <p style="margin:0 0 14px">Herzliche Grüße<br><b>Lukas</b> und Lampi</p>
+ <p style="margin:0 0 14px;font-size:14px;color:#5B5E66">P.S. Die Rechnung kommt in einer eigenen E-Mail von unserem Zahlungsanbieter Stripe.</p>
+</td></tr>
+<tr><td style="padding:14px 24px 22px;border-top:1px solid #EFE6D6;font-family:${F};font-size:12px;line-height:1.5;color:#6B6E76">
+ <p style="margin:0 0 8px">Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die AGB auf bildungsmanufaktur.shop.</p>
+ <p style="margin:0">Bildungsmanufaktur · Lukas Jaskolka · Paul-Klee-Straße 72 · 24539 Neumünster · kontakt@bildungsmanufaktur.shop</p>
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
+  const lizenzText = [
+    hatEinzel ? 'Einzellizenz: Du darfst das Material in deinem eigenen Unterricht nutzen und für deine Lerngruppen kopieren, auch digital auf der geschlossenen Lernplattform deiner Klassen.' : '',
+    hatSchul ? 'Schullizenz: Alle Lehrkräfte an deiner Schule (ein Standort) dürfen das Material genauso nutzen. Leite den Download-Link dafür gern im Kollegium weiter.' : '',
+  ].filter(Boolean).join('\n');
+  const text = `${anrede}
+
+schön, dass du dich für ${mehrere ? 'Materialien' : 'ein Material'} aus der Bildungsmanufaktur entschieden hast. Ich bin Lukas, selbst Lehrer, und stecke viel Zeit und Liebe in jedes Material. Umso mehr freue ich mich, dass ${mehrere ? 'sie' : 'es'} jetzt bei dir im Unterricht ${mehrere ? 'landen' : 'landet'}.
+
+Deine Zahlung ist angekommen. Das liegt für dich bereit:
+${posListe.map((p) => `- ${p.titel} (${p.schul ? 'Schullizenz' : 'Einzellizenz'})`).join('\n')}
+
+Hier geht es zum Download:
+${link}
+
+SO KLAPPT DER DOWNLOAD
+Der Link führt dich zu deiner persönlichen Download-Seite. Dort lädst du jede Datei als PDF herunter, am besten am Computer oder Tablet. Der Link bleibt dauerhaft gültig. Alle deine Käufe findest du außerdem unter „Meine Materialien“ auf bildungsmanufaktur.shop. Wenn ich ein Material verbessere, bekommst du dort die neue Version kostenlos, und ich sage dir per E-Mail Bescheid.
+
+WAS DU MIT DEINER LIZENZ DARFST
+${lizenzText}
+Bitte gib die Dateien nicht öffentlich weiter, zum Beispiel nicht auf frei zugänglichen Webseiten.
+
+Hakt etwas beim Download, oder hast du eine Idee, was ich besser machen kann? Antworte einfach auf diese E-Mail. Ich lese jede Nachricht selbst.
+
+Ich wünsche dir viel Freude damit und eine schöne Stunde!
+
+Herzliche Grüße
+Lukas und Lampi
+
+P.S. Die Rechnung kommt in einer eigenen E-Mail von unserem Zahlungsanbieter Stripe.
+
+--
+Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die AGB auf bildungsmanufaktur.shop.
+Bildungsmanufaktur · Lukas Jaskolka · Paul-Klee-Straße 72 · 24539 Neumünster · kontakt@bildungsmanufaktur.shop
+`;
+  return { betreff, html, text };
+}
+
 async function apiWebhook(req, env) {
   const roh = await req.text();
   if (!(await signaturOk(roh, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET))) return new Response('Signatur ungültig', { status: 400 });
@@ -227,20 +330,14 @@ async function apiWebhook(req, env) {
   const email = (s.customer_details && s.customer_details.email) || s.customer_email;
   const name = (s.customer_details && s.customer_details.name) || '';
   const positionen = (s.metadata && s.metadata.positionen) || '';
-  const pos = positionen.split(',').filter(Boolean).map((x) => {
+  const posListe = positionen.split(',').filter(Boolean).map((x) => {
     const [id, l] = x.split(':');
-    const t = (MANIFEST.preise[id] && MANIFEST.preise[id].titel) || MANIFEST.titel[MANIFEST.slug[id]] || id;
-    return `<li>${esc(t)} (${l === 'S' ? 'Schullizenz' : 'Einzellizenz'})</li>`;
-  }).join('');
-  const inhalt = `<h2 style="margin-top:0">Danke für deine Bestellung!</h2>
-<p>Deine Zahlung ist eingegangen. Hier sind deine Materialien:</p><ul>${pos}</ul>
-${knopf(DL_BASIS + '/d/' + s.id, 'Zu deinen Downloads')}
-<p>Der Link bleibt gültig. Alle deine Käufe findest du außerdem jederzeit unter <a href="${SHOP_URL}/meine-materialien.html">Meine Materialien</a> – dort gibt es auch die aktualisierten Versionen, und ich sage dir per E-Mail Bescheid, wenn ein Material ein Update bekommt. Die Rechnung kommt in einer separaten E-Mail von Stripe.</p>
-<p style="font-size:14px;color:#555">Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Diese E-Mail ist zugleich deine Vertragsbestätigung.</p>
-<p>Viel Freude im Unterricht!<br>Lukas von der Bildungsmanufaktur</p>
-<p style="font-size:14px;background:#E3F4F1;padding:12px;border-radius:10px"><b>Lust auf Gratis-Material?</b> Neue Freebies und Rabatte zuerst: <a href="${SHOP_URL}/newsletter.html?email=${encodeURIComponent(email)}">Hier zum Newsletter anmelden</a> (mit Bestätigungs-Mail, jederzeit abbestellbar).</p>`;
+    const titel = (MANIFEST.preise[id] && MANIFEST.preise[id].titel) || MANIFEST.titel[MANIFEST.slug[id]] || id;
+    return { titel, schul: l === 'S' };
+  });
+  const mail = kaufmail({ name, posListe, link: DL_BASIS + '/d/' + encodeURIComponent(s.id) });
   try {
-    await sendeMail(env, { an: email, name, betreff: 'Deine Downloads von der Bildungsmanufaktur', html: rahmen(inhalt), kopieAnShop: true });
+    await sendeMail(env, { an: email, name, betreff: mail.betreff, html: mail.html, text: mail.text, kopieAnShop: true });
   } catch (e) {
     console.error(e.message);
     return new Response('Mail fehlgeschlagen', { status: 500 }); // Stripe versucht es später erneut
