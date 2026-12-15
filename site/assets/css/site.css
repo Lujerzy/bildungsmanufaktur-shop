@@ -147,7 +147,8 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .slider .track::-webkit-scrollbar{display:none}
 .slider .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:0 22px;box-sizing:border-box;margin:0}
 .slider .slide img{max-width:460px}
-.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:var(--sh-s)}
+.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:60px;height:60px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:0 0 4px;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:44px;line-height:1;cursor:pointer;box-shadow:var(--sh-m)}
+.slider .nav:hover{background:var(--orange);color:#fff}
 .slider .nav.l{left:10px}.slider .nav.r{right:10px}
 .slider .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;padding:0 16px}
 .bildtext{margin:12px 4px 0;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;line-height:1.35;text-align:center;min-height:2.7em}
@@ -227,7 +228,7 @@ details.faq p{margin:10px 0 0}
   .search{width:150px}
   .banner,.legal article{padding:24px}
   .thumbs{display:none}
-  .slider .nav{display:none}
+  .slider .nav{width:48px;height:48px;font-size:34px}
   .slider .slide{padding:0 14px}
 }
 [hidden]{display:none!important}
