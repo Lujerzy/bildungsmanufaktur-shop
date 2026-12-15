@@ -441,10 +441,10 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <div class="wrap shop">
 <aside class="filters" aria-label="Filter" data-filters><details class="ftoggle" open><summary>Filter</summary><div class="fbody">
 <fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10'), ('ober', 'Oberstufe 11–13')])}</div></fieldset>
-<fieldset><legend>Fach</legend><div class="opts">{opts('fach', fach_opts)}</div></fieldset>
+<fieldset><legend>Fach</legend><div class="opts lang">{opts('fach', fach_opts)}</div></fieldset>
 <fieldset><legend>Preis</legend><div class="opts">{opts('preis', [('alle', 'Alle'), ('gratis', 'Gratis'), ('bezahlt', 'Kostenpflichtig')])}</div></fieldset>
-<fieldset><legend>Materialart</legend><div class="opts">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
-<fieldset><legend>Thema</legend><div class="opts">{opts('thema', [(k, f'{n} ({TANZ[k]})') for k, n in THEMEN_AKTIV])}</div></fieldset>
+<fieldset><legend>Materialart</legend><div class="opts lang">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
+<fieldset><legend>Thema</legend><div class="opts lang">{opts('thema', [(k, f'{n} ({TANZ[k]})') for k, n in THEMEN_AKTIV])}</div></fieldset>
 <button type="button" class="linkbtn" data-reset>Alle Filter zurücksetzen</button>
 </div></details></aside>
 <div class="results">
