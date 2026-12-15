@@ -251,6 +251,11 @@ def page(path, title, desc, body, active='', extra='', **kw):
 PAKETE = json.load(open(os.path.join(os.path.dirname(OUT), 'cloudflare', 'pakete.json'), encoding='utf-8'))
 
 
+def wz_auf(img, url):
+    # Vorschauseiten bekommen das Wasserzeichen als Überlagerung (CSS), Deckblätter nicht
+    return f'<span class="wz">{img}</span>' if url.startswith('/assets/vorschau/') else img
+
+
 def vorschau(m, klein=False):
     """Vorschauseiten mit Wasserzeichen; bei Paketen die Deckblätter der Inhalte."""
     d = os.path.join(OUT, 'assets', 'vorschau', m['eduki'])
@@ -272,7 +277,7 @@ def card(m):
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
-<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
+<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<span class="wz"><img src="{v}" alt="" loading="lazy" decoding="async"></span>' for v in vorschau(m, True))}</span>{b}{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
 <div class="foot">{price}{act}</div></div>
@@ -511,7 +516,7 @@ for m in P:
             f'<button type="button" data-thumb aria-label="{E(l)}" aria-pressed="{"true" if i == 0 else "false"}"><img src="{f}" alt="" loading="lazy"></button>'
             for i, (f, l) in enumerate(bilder[:6])) + '</div>'
     lazy = ' loading="lazy"'
-    slides = ''.join(f'<figure class="slide" data-bildtext="{E('Deckblatt des Pakets' if i == 0 else l)}"><img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}></figure>' for i, (f, l) in enumerate(bilder))
+    slides = ''.join(f'<figure class="slide" data-bildtext="{E('Deckblatt des Pakets' if i == 0 else l)}">{wz_auf(f'<img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}>', f)}</figure>' for i, (f, l) in enumerate(bilder))
     # Bei Paketen: Unterschrift zeigt, welches enthaltene Material gerade zu sehen ist (wird beim Blättern aktualisiert)
     bildtext = f'<p class="bildtext" data-bildtext-ziel aria-live="polite">Deckblatt des Pakets</p>' if (not vor and m['eduki'] in PAKETE and len(bilder) > 1) else ''
     nav = '<button type="button" class="nav l" data-prev aria-label="Vorheriges Bild">‹</button><button type="button" class="nav r" data-next aria-label="Nächstes Bild">›</button><span class="zaehler" data-zaehler></span><div class="dots" data-dots></div>' if len(bilder) > 1 else ''

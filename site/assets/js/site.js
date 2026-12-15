@@ -197,8 +197,24 @@
   document.querySelectorAll('[data-probe]').forEach(function (b) {
     b.addEventListener('click', function () {
       var url = b.dataset.probe, name = b.dataset.name || 'Probeseite';
-      Promise.all([fetch(url).then(function (r) { return r.arrayBuffer(); }), new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.src = url; })]).then(function (r) {
-        var jpg = new Uint8Array(r[0]), w = r[1].naturalWidth, h = r[1].naturalHeight;
+      var im = new Image();
+      im.onload = function () {
+        // Wasserzeichen fest ins Bild rechnen, damit es auch im PDF drin ist
+        var w = im.naturalWidth, h = im.naturalHeight, c = document.createElement('canvas'), x = c.getContext('2d'), s = w / 672;
+        c.width = w; c.height = h; x.drawImage(im, 0, 0, w, h);
+        x.save(); x.fillStyle = '#262830'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.globalAlpha = 0.13; x.font = '700 ' + (30 * s) + 'px Arial,Helvetica,sans-serif';
+        x.translate(w / 2, h / 2); x.rotate(-28 * Math.PI / 180);
+        for (var yy = -h; yy < h; yy += 150 * s) for (var xx = -w; xx < w; xx += 250 * s) x.fillText('Bildungsmanufaktur', xx + ((yy / (150 * s)) % 2 ? 125 * s : 0), yy);
+        x.restore();
+        [[190, 240], [480, 420], [190, 640], [480, 820]].forEach(function (p) {
+          x.save(); x.globalAlpha = 0.30; x.fillStyle = '#262830'; x.textAlign = 'center'; x.font = '700 ' + (46 * s) + 'px Arial,Helvetica,sans-serif';
+          x.translate(p[0] * s, p[1] * h / 950); x.rotate(-28 * Math.PI / 180); x.fillText('Bildungsmanufaktur', 0, 0); x.restore();
+        });
+        c.toBlob(function (bl) { bl.arrayBuffer().then(function (buf) { pdf(new Uint8Array(buf), w, h); }); }, 'image/jpeg', 0.88);
+      };
+      im.src = url;
+      function pdf(jpg, w, h) {
         var PW = 595.28, PH = 841.89, sc = Math.min(PW / w, PH / h), dw = w * sc, dh = h * sc, dx = (PW - dw) / 2, dy = (PH - dh) / 2;
         var inhalt = 'q ' + dw.toFixed(2) + ' 0 0 ' + dh.toFixed(2) + ' ' + dx.toFixed(2) + ' ' + dy.toFixed(2) + ' cm /Im1 Do Q';
         var enc = new TextEncoder(), teile = [], off = [], len = 0;
@@ -212,7 +228,7 @@
         var xref = len, x = 'xref\n0 6\n0000000000 65535 f \n' + off.map(function (o) { return ('0000000000' + o).slice(-10) + ' 00000 n \n'; }).join('');
         add(x + 'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
         var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(teile, { type: 'application/pdf' })); a.download = name + '_Probeseite.pdf'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-      });
+      }
     });
   });
 
