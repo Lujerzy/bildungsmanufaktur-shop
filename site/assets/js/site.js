@@ -39,15 +39,15 @@
   if (side) {
     var tg = side.querySelector('.ftoggle'); if (tg && window.matchMedia('(max-width:720px)').matches) tg.open = false;
     var params = new URLSearchParams(location.search);
-    var st = { stufe: params.get('stufe') || 'alle', preis: 'alle', fach: [], art: [], saison: [] };
-    if (params.get('saison')) st.saison.push('1');
+    var st = { stufe: params.get('stufe') || 'alle', preis: 'alle', fach: [], art: [], thema: [] };
+    if (params.get('thema')) st.thema = params.get('thema').split(',').filter(Boolean);
     if (params.get('fach')) st.fach.push(params.get('fach'));
     if (params.get('art')) st.art.push(params.get('art'));
     if (params.get('preis')) st.preis = params.get('preis');
     function norm(t) { return (t || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[–-]/g, ' '); }
     var KL = { gs: ' klasse 1 2 3 4 grundschule ', sek: ' klasse 5 6 7 8 9 10 sek sekundarstufe ', ober: ' klasse 11 12 13 oberstufe ' };
     document.querySelectorAll('[data-grid] .card').forEach(function (c) {
-      c._such = norm(c.textContent + ' ' + c.dataset.fach + ' ' + c.dataset.art + ' ' + c.dataset.stufe.split(' ').map(function (x) { return KL[x] || ''; }).join(' ') + (c.dataset.preis === 'gratis' ? ' gratis kostenlos' : '') + (c.dataset.art === 'Sparpaket' ? ' paket bundle' : ''));
+      c._such = norm(c.textContent + ' ' + c.dataset.fach + ' ' + c.dataset.art + ' ' + c.dataset.stufe.split(' ').map(function (x) { return KL[x] || ''; }).join(' ') + (c.dataset.preis === 'gratis' ? ' gratis kostenlos' : '') + (c.dataset.art === 'Sparpaket' ? ' paket bundle' : '') + ' ' + (c.dataset.thema || ''));
     });
     var q = (params.get('q') || '').trim();
     var ls = document.querySelector('[data-livesuche]'), si = document.getElementById('q');
@@ -107,7 +107,7 @@
       var n = 0, passt = [];
       document.querySelectorAll('[data-grid] .card').forEach(function (c) {
         var ok = (st.stufe === 'alle' || c.dataset.stufe.split(' ').indexOf(st.stufe) >= 0) &&
-          (st.saison.length === 0 || c.dataset.saison === '1') &&
+          (st.thema.length === 0 || (c.dataset.thema || '').split(' ').some(function (t) { return st.thema.indexOf(t) >= 0; })) &&
           (st.fach.length === 0 || st.fach.indexOf(c.dataset.fach) >= 0) &&
           (st.preis === 'alle' || c.dataset.preis === st.preis) &&
           (st.art.length === 0 || st.art.indexOf(c.dataset.art) >= 0) &&
@@ -131,7 +131,7 @@
         else { var i = st[g].indexOf(v); if (i >= 0) st[g].splice(i, 1); else st[g].push(v); }
         seite = 1; anwenden();
       }
-      if (ev.target.closest('[data-reset]')) { st = { stufe: 'alle', preis: 'alle', fach: [], art: [], saison: [] }; suche(''); }
+      if (ev.target.closest('[data-reset]')) { st = { stufe: 'alle', preis: 'alle', fach: [], art: [], thema: [] }; suche(''); }
     });
     anwenden();
   }
@@ -178,12 +178,15 @@
   if (track) {
     var slides = [].slice.call(track.children), thumbs = [].slice.call(document.querySelectorAll('[data-thumb]'));
     var dots = document.querySelector('[data-dots]'), idx = 0, timer = null, stop = false;
+    // Viele Bilder: keine Punkte (passen nicht in die Breite), der Zähler oben rechts reicht
+    if (dots && slides.length > 12) { dots.remove(); dots = null; }
     if (dots && slides.length > 1) slides.forEach(function (_, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Bild ' + (i + 1)); b.onclick = function () { stop = true; geh(i); }; dots.appendChild(b); });
     function markiere(i) {
       idx = i;
       thumbs.forEach(function (t, j) { t.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       if (dots) [].forEach.call(dots.children, function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
       var z = document.querySelector('[data-zaehler]'); if (z) z.textContent = (i + 1) + ' / ' + slides.length;
+      var bt = document.querySelector('[data-bildtext-ziel]'); if (bt && slides[i]) bt.textContent = slides[i].getAttribute('data-bildtext') || '';
     }
     function geh(i) { i = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); markiere(i); }
     var t0; track.addEventListener('scroll', function () { clearTimeout(t0); t0 = setTimeout(function () { markiere(Math.round(track.scrollLeft / track.clientWidth)); }, 80); });
