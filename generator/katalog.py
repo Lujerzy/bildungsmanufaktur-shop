@@ -110,6 +110,27 @@ FACH_TINT = {'Verbraucherbildung': '#FFF0CC', 'Sport': '#DAF0F2', 'Englisch': '#
              'Sachunterricht': '#DDF2E5', 'Deutsch': '#FBE1DF', 'Klassenleben': '#ECE3F8', 'Rätsel & Spiele': '#DDF2E5',
              'Kunst & Basteln': '#FADDE8', 'Saison & Feste': '#FBE1DF'}
 
+# Themen (zusätzlich zu Stufe und Fach). Ein Material kann mehrere Themen haben.
+# (Adresse, Name, Suchmuster im Titel). Reihenfolge = Reihenfolge im Filter.
+THEMEN = [
+    ('weihnachten', 'Weihnachten & Advent', r'Weihnacht|Advent|Nikolaus|Christ|Wichtel|Wunschzettel|Lucia|Chanukka|Lichterfest|Barbara|Plätzchen|Saturnalien|25\. Dezember|Dezember|Sternsinger|Geschenkanhänger|Ugly-Pulli|Kegel-Figuren|Fensterkerzen|Lolli-Anhänger'),
+    ('silvester', 'Silvester & Neujahr', r'Silvester|Neujahr|Jahresrückblick|Jahresende|Jahresbaum|Glücksbringer|Vorsatz|Zeitkapsel|Jahreskalender|Frühlingsfest'),
+    ('winter', 'Winter', r'Winter|Schnee|Pinguin|Barbarazweige'),
+    ('herbst', 'Herbst & Halloween', r'Herbst|Halloween'),
+    ('ostern', 'Frühling & Ostern', r'Frühling(?!sfest)|Oster'),
+    ('muttertag', 'Muttertag & Vatertag', r'Muttertag|Vatertag'),
+    ('sommer', 'Sommer & Schuljahresende', r'Sommer|Schuljahresende|Mein Schuljahr'),
+    ('schulstart', 'Schulstart & Kennenlernen', r'Schulstart|Schuljahresanfang|Kennenlern|Das bin ich|Klassenregeln|Geburtstagskalender|Osterferien'),
+    ('tiere', 'Tiere', r'Tier|[a-zß]tiere?\b|Dino|Insekt|Biene|Hummel|Ameise|Schmetterling|Marienkäfer|Libelle|Hornisse|Bauernhof|Gartenvögel|Pinguin|Ozean'),
+    ('natur', 'Natur & Jahreszeiten', r'Natur|Wald|Ozean|Blüten|Blumen|Wintersonnenwende|Jahreszeit|durchs Jahr|fürs Jahr|rund ums Jahr|Herbst bis Sommer'),
+    ('welt', 'Länder & Kulturen', r'weltweit|Weltreise|der Welt|um die Welt|Europa|Ägypten|Griechenland|Migration|Lichterfeste'),
+    ('medien', 'Medien & Social Media', r'Social Media|Fake News|Influencer|Gaming|Beautyfilter|Werbung|im Film'),
+    ('geld', 'Geld & Alltag', r'Geld|Taschengeld|Sparen|Einkaufen|Schulden|Versicherung|Wohnung|Konsum|Führerschein|Endlich 18|Ausbildung'),
+    ('maerchen', 'Märchen', r'Märchen'),
+    ('vertretung', 'Vertretungsstunde', r'Notfallmappe|Rätselmix|Mega-Rätselpaket|Giga-Rätselpaket'),
+]
+# Feste Zuordnung, wo der Titel allein nicht reicht (eduki-ID → zusätzliche Themen)
+THEMA_FIX = {}
 SAISON = r'Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
 
 
@@ -174,7 +195,9 @@ def laden(alle=False):
         anzahl = umfang.split()[0]
         info = (f'Sparpaket mit {anzahl} Materialien – günstiger als einzeln.' if art == 'Sparpaket'
                 else f'{umfang} als PDF zum Ausdrucken und sofort Einsetzen.')
-        P.append(dict(id=slug, eduki=eid, titel=titel, stufe=stufe, st=' '.join(st), fach=fach, art=art, info=info,
+        themen = [k for k, _, rx in THEMEN if re.search(rx, titel)]
+        themen += [k for k in THEMA_FIX.get(eid, []) if k not in themen]
+        P.append(dict(themen=themen, id=slug, eduki=eid, titel=titel, stufe=stufe, st=' '.join(st), fach=fach, art=art, info=info,
                       umfang=umfang, src=src, thumb=thumb, tint=FACH_TINT[fach], gratis=preis == 0, preis=preis,
                       schul=round(preis * SCHUL_FAKTOR, 2), saison=bool(re.search(SAISON, titel)),
                       badge='Sparpaket' if art == 'Sparpaket' else ('Neu' if int(eid) >= 2441000 else '')))
@@ -190,4 +213,6 @@ if __name__ == '__main__':
     P = laden()
     print(len(P), Counter(m['fach'] for m in P))
     print(Counter(m['art'] for m in P)); print(Counter(m['st'] for m in P))
+    print(Counter(t for m in P for t in m['themen']))
+    for m in P: print(m['eduki'], ','.join(m['themen']) or '-', '|', m['titel'])
     for m in P: print(m['eduki'], m['stufe'], m['st'], '|', m['fach'], '|', m['art'], '|', m['titel'])
