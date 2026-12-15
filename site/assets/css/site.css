@@ -89,20 +89,22 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh-m);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card[hidden]{display:none}
-.card .pic{display:block;padding:18px 18px 0;border-bottom:2px solid var(--ink);position:relative}
-.card .pic img{width:100%;aspect-ratio:210/297;object-fit:cover;object-position:top;display:block;border:2px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0}
-.card .ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:8px 8px 0 0}
+.card .pic{display:block;padding:18px 18px 34px;border-bottom:2px solid var(--ink);position:relative}
+.card .pic img{width:100%;aspect-ratio:210/297;object-fit:contain;display:block;border-radius:12px}
+.card .ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;border-radius:12px;box-shadow:var(--sh-s)}
 .card .ctrack::-webkit-scrollbar{display:none}
 .card .ctrack img{flex:0 0 100%;scroll-snap-align:start;background:#fff}
-.card .cdots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.card .cdots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .card .cdots i{width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);opacity:.85}
 .card .cdots i.on{background:var(--orange)}
 .card .badge{position:absolute;top:10px;right:10px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:14px;color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;transform:rotate(4deg)}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card p{margin:0;font-size:14px;color:var(--grey)}
-.card .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:6px}
-.price{font-family:"Titan One",sans-serif;font-size:22px}
+.card .body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.5em}
+.card .foot{margin-top:auto;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:10px}
+.card .foot .btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;padding:0 12px;font-size:18px;white-space:nowrap;text-align:center;border-radius:14px}
+.price{font-family:"Titan One",sans-serif;font-size:24px;white-space:nowrap}
 .price.free{color:var(--green)}
 .filterbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px}
 .filterbar .pills{display:flex;flex-wrap:wrap;gap:10px}

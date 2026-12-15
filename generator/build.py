@@ -50,8 +50,17 @@ def beschreibung(eid):
         else:
             flush(); html_.append(f'<p>{E(nackt)}</p>')
     flush()
-    kurz = _re.split(r'(?<=[.!?])\s', lead or sub)[0] if (lead or sub) else ''
-    if len(kurz) > 150: kurz = kurz[:147].rsplit(' ', 1)[0] + ' …'
+    # Kartentext: ganze Sätze (nicht nach „am 6.“ oder „1.“ trennen), immer mindestens ca. 110 Zeichen, höchstens 150
+    quelle = [x for x in ([lead] if lead else [sub]) + [_re.sub(_EMO, '', z).strip() for z in rest if len(z) > 60] if x]
+    saetze = []
+    for q in quelle:
+        saetze += _re.split(r'(?<=[a-zäöüß)“"!?…])[.!?]?\s+(?=[A-ZÄÖÜ„"])|(?<=[.!?])\s+(?=[A-ZÄÖÜ„"])', q) if False else _re.split(r'(?<![0-9])(?<=[.!?])\s+(?=[A-ZÄÖÜ„"])', q)
+    kurz = ''
+    for sa in saetze:
+        if kurz and len(kurz) + len(sa) + 1 > 150: break
+        kurz = (kurz + ' ' + sa).strip()
+        if len(kurz) >= 110: break
+    if len(kurz) > 150: kurz = kurz[:147].rsplit(' ', 1)[0].rstrip(',;:–-') + ' …'
     return sub, lead, '\n'.join(html_), kurz
 
 for _m in P:
