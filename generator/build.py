@@ -10,7 +10,7 @@ import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', p), 'rb').read() for p in ('css/site.css', 'js/site.js'))).hexdigest()[:8]
 E = html.escape
 
-from katalog import laden, euro, SCHUL_FAKTOR
+from katalog import laden, euro, SCHUL_FAKTOR, THEMEN
 P = laden()
 BY = {m['eduki']: m for m in P}
 
@@ -69,6 +69,25 @@ FAECHER = [('Deutsch', 'feder_tinte.webp', '#FBE1DF'), ('Mathematik', 'geodreiec
            ('Saison & Feste', 'buecherstapel.webp', '#FBE1DF')]
 FANZ = {}
 for _m in P: FANZ[_m['fach']] = FANZ.get(_m['fach'], 0) + 1
+
+THEMA_NAME = {k: n for k, n, _ in THEMEN}
+TANZ = {}
+for _m in P:
+    for _t in _m['themen']: TANZ[_t] = TANZ.get(_t, 0) + 1
+THEMEN_AKTIV = [(k, n) for k, n, _ in THEMEN if TANZ.get(k, 0) >= 2]
+# Themen, die gerade in der Saison sind, zuerst (Startseite)
+import datetime as _dt0
+THEMEN_JETZT = {1: ['silvester', 'winter'], 2: ['winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
+                7: ['sommer'], 8: ['schulstart'], 9: ['schulstart', 'herbst'], 10: ['herbst'], 11: ['weihnachten', 'herbst'],
+                12: ['weihnachten', 'silvester', 'winter']}.get(_dt0.date.today().month, [])
+# Lampi im Themen-Kostüm (site/assets/img/lampi, gebaut mit generator/lampi/posen_bauen.py)
+THEMA_LAMPI = {'weihnachten': 'lampi/weihnachten.webp', 'silvester': 'lampi/silvester.webp', 'winter': 'lampi/winter.webp'}
+THEMA_FARBE = ['var(--koralle)', 'var(--gelb)', 'var(--tuerkis)', 'var(--gruen)', 'var(--lila)', 'var(--pink)', 'var(--blau)']
+
+
+def thema_url(k):
+    return f'/thema/{k}.html'
+
 
 NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/sparpakete.html', 'Sparpakete'),
        ('/gratis.html', 'Gratis'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
@@ -243,7 +262,7 @@ def card(m):
     else:
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
-    return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-p="{m['preis']}" data-n="{m['eduki']}">
+    return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
 <a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
@@ -256,6 +275,10 @@ home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2
 faecher_html = '\n'.join(
     f'<a class="fach" href="{fach_url(n)}"><span class="i" style="background:{bg}"><img src="/assets/img/{i}" alt="" width="64" height="64"></span><span>{E(n)}<small>{FANZ.get(n, 0)} {"Material" if FANZ.get(n, 0) == 1 else "Materialien"}</small></span></a>'
     for n, i, bg in FAECHER if n != 'Saison & Feste')
+_th = sorted(THEMEN_AKTIV, key=lambda t: (THEMEN_JETZT.index(t[0]) if t[0] in THEMEN_JETZT else 99))
+themen_html = ''.join(
+    f'<a class="thema" href="{thema_url(k)}" style="background:{THEMA_FARBE[i % len(THEMA_FARBE)]}">{E(n)}<small>{TANZ[k]}</small></a>'
+    for i, (k, n) in enumerate(_th))
 body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
 <p class="kicker">Von einem Lehrer · für Lehrkräfte</p>
@@ -284,6 +307,12 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="faecher"><div class="wrap">
 <h2>Fächer</h2><p class="lead" style="margin-bottom:28px">Von Deutsch bis Verbraucherbildung – {len(P)} Materialien im Shop.</p>
 <div class="faecher">{faecher_html}</div>
+</div></section>
+
+<section class="sec" id="themen"><div class="wrap themen-box">
+<div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
+<div class="themen">{themen_html}</div></div>
+<img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
 
 <section class="sec" id="materialien"><div class="wrap">
@@ -387,9 +416,11 @@ fach_opts = [(f, f'{f} ({FANZ[f]})') for f, _, _ in FAECHER if f in FANZ]
 def stoebern(ohne=''):
     """Linkliste zu allen Fach- und Klassenseiten (hilft Google und Besuchern beim Weiterklicken)."""
     f = ''.join(f'<a class="btn small light" href="{fach_url(n)}">{E(n)}</a>' for n, _, _ in FAECHER if n in FANZ and fach_url(n) != ohne)
+    t = ''.join(f'<a class="btn small light" href="{thema_url(k)}">{E(n)}</a>' for k, n in THEMEN_AKTIV if thema_url(k) != ohne)
     k = ''.join(f'<a class="btn small light" href="{u}">{E(t)}</a>' for u, t in
                 [(f'/klasse/{slug}.html', name) for _, slug, name, _ in STUFEN] + [(klasse_url(n), f'Klasse {n}') for n in KLASSEN] if u != ohne)
     return f'''<section class="sec"><div class="wrap">
+<h2>Nach Thema stöbern</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px">{t}</div>
 <h2>Nach Fach stöbern</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px">{f}</div>
 <h2>Nach Klasse stöbern</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">{k}</div>
 </div></section>
@@ -404,7 +435,7 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <fieldset><legend>Fach</legend><div class="opts">{opts('fach', fach_opts)}</div></fieldset>
 <fieldset><legend>Preis</legend><div class="opts">{opts('preis', [('alle', 'Alle'), ('gratis', 'Gratis'), ('bezahlt', 'Kostenpflichtig')])}</div></fieldset>
 <fieldset><legend>Materialart</legend><div class="opts">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
-<fieldset><legend>Thema</legend><div class="opts">{opts('saison', [('1', 'Jahreskreis & Feste')])}</div></fieldset>
+<fieldset><legend>Thema</legend><div class="opts">{opts('thema', [(k, f'{n} ({TANZ[k]})') for k, n in THEMEN_AKTIV])}</div></fieldset>
 <button type="button" class="linkbtn" data-reset>Alle Filter zurücksetzen</button>
 </div></details></aside>
 <div class="results">
@@ -464,14 +495,16 @@ for m in P:
     vor = sorted(f for f in os.listdir(vdir) if f.endswith('.jpg')) if os.path.isdir(vdir) else []
     bilder += [(f"/assets/vorschau/{m['eduki']}/{f}", f'Vorschau Seite {i}') for i, f in enumerate(vor, 1)]
     if not vor and m['eduki'] in PAKETE:
-        bilder += [(BY[k]['src'], 'Enthalten: ' + BY[k]['titel']) for k in PAKETE[m['eduki']] if k in BY]
+        bilder += [(BY[k]['src'], 'Im Paket enthalten: „' + BY[k]['titel'] + '“') for k in PAKETE[m['eduki']] if k in BY]
     thumbs = ''
     if len(bilder) > 1:
         thumbs = '<div class="thumbs" role="group" aria-label="Vorschauseiten">' + ''.join(
             f'<button type="button" data-thumb aria-label="{E(l)}" aria-pressed="{"true" if i == 0 else "false"}"><img src="{f}" alt="" loading="lazy"></button>'
             for i, (f, l) in enumerate(bilder[:6])) + '</div>'
     lazy = ' loading="lazy"'
-    slides = ''.join(f'<figure class="slide"><img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}></figure>' for i, (f, l) in enumerate(bilder))
+    slides = ''.join(f'<figure class="slide" data-bildtext="{E('Deckblatt des Pakets' if i == 0 else l)}"><img src="{f}" alt="{E(l)} – {E(m["titel"])}"{lazy if i else ""}></figure>' for i, (f, l) in enumerate(bilder))
+    # Bei Paketen: Unterschrift zeigt, welches enthaltene Material gerade zu sehen ist (wird beim Blättern aktualisiert)
+    bildtext = f'<p class="bildtext" data-bildtext-ziel aria-live="polite">Deckblatt des Pakets</p>' if (not vor and m['eduki'] in PAKETE and len(bilder) > 1) else ''
     nav = '<button type="button" class="nav l" data-prev aria-label="Vorheriges Bild">‹</button><button type="button" class="nav r" data-next aria-label="Nächstes Bild">›</button><span class="zaehler" data-zaehler></span><div class="dots" data-dots></div>' if len(bilder) > 1 else ''
     if vor:
         probebild = bilder[1][0]
@@ -484,7 +517,7 @@ for m in P:
                 seiten = [url for url in vorschau(BY[kind]) if url.startswith('/assets/vorschau/')]
                 if seiten:
                     probebild = seiten[0]
-                    hinweis = 'Probeseite aus dem enthaltenen Material „' + E(BY[kind]['titel']) + '“.'
+                    hinweis = 'Die Probeseite als PDF stammt aus „' + E(BY[kind]['titel']) + '“.'
                     break
     knopf = f'<button type="button" class="btn small" data-probe="{probebild}" data-name="{E(m["id"])}">Probeseite als PDF</button>' if probebild else ''
     probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span>{knopf}</div>'
@@ -509,11 +542,12 @@ for m in P:
     kl = klassen_von(m)
     mehr = ''.join([f'<a class="btn small light" href="{fach_url(m["fach"])}">Alles für {E(m["fach"])}</a>']
                    + [f'<a class="btn small light" href="{klasse_url(n)}">Material für Klasse {n}</a>' for n in kl if n in KLASSEN][:4]
+                   + [f'<a class="btn small light" href="{thema_url(k)}">Thema: {E(THEMA_NAME[k])}</a>' for k in m['themen'] if (k, THEMA_NAME[k]) in THEMEN_AKTIV]
                    + ([f'<a class="btn small light" href="/sparpakete.html">Sparpakete</a>'] if m['art'] != 'Sparpaket' else []))
     faq = ''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     body = f'''<div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <a href="{fach_url(m['fach'])}">{E(m['fach'])}</a> › <span>{E(m['titel'])}</span></nav></div>
 <div class="wrap product">
-<div class="gallery"><div class="box main slider" style="background:{m['tint']}"><div class="track" data-track>{slides}</div>{nav}</div>{thumbs}{probe}</div>
+<div class="gallery"><div class="box main slider" style="background:{m['tint']}"><div class="track" data-track>{slides}</div>{nav}</div>{bildtext}{thumbs}{probe}</div>
 <div class="info">
 <div><a class="chip" href="{stufe_link(m)}">{m['stufe']}</a> <a class="chip t" href="{fach_url(m['fach'])}">{E(m['fach'])}</a> <span class="chip l">{m['art']}</span> <span class="chip">{m['umfang']}</span></div>
 <h1>{E(m['titel'])}</h1>
@@ -566,14 +600,14 @@ FACH_TEXT = {
 FACH_KURZ = {'Mathematik': 'Mathe'}
 
 
-def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', filter_link=None):
+def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', filter_link=None, bild='zeigt.webp'):
     liste = sorted(liste, key=_rang)
     fl = f'<p style="margin-top:6px"><a href="{filter_link}">Im Shop weiter filtern und durchsuchen</a></p>' if filter_link else ''
     kr = ''.join(f'<a href="{u}">{E(t)}</a> › ' for t, u in krumen)
     body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › {kr}<span>{E(titel)}</span></nav>
 <h1>{h1}</h1><p class="lead">{intro}</p>{fl}</div>
-<img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
+<img src="/assets/img/{bild}" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
 <div class="cards">{''.join(card(m) for m in liste)}</div></div></section>
 {stoebern(ohne='/' + pfad)}'''
@@ -615,6 +649,29 @@ for n in KLASSEN:
              f'Sofort als PDF herunterladen, ausdrucken und einsetzen.')
     landing(klasse_url(n)[1:], f'Klasse {n}', f'Arbeitsblätter &amp; Unterrichtsmaterial Klasse {n}', E(intro), liste,
             [('Materialien', '/materialien.html')] + [(name, f'/klasse/{slug}.html') for k, slug, name, _ in STUFEN if name == stufe], intro)
+
+THEMA_TEXT = {
+    'weihnachten': 'Unterrichtsmaterial für Advent und Weihnachten: Rätsel, Spiele, Ausmalbilder, Bastelideen, Wissensblätter und große Weihnachtspakete für die Grundschule und Klasse 5 bis 8.',
+    'silvester': 'Material zu Silvester und Neujahr: Bräuche weltweit, Glücksbringer, Jahresrückblick, Neujahrsziele, Ausmalbilder und Bastelvorlagen für Grundschule und Sekundarstufe.',
+    'winter': 'Wintermaterial für den Unterricht: Suchsel, Logicals, Labyrinthe, Ausmalbilder und Bastelideen rund um Schnee, Kälte und Wintertiere.',
+    'herbst': 'Herbst und Halloween im Unterricht: Quiz, Kreuzworträtsel und Ausmalbilder zu Herbsttieren und Herbstzeit für die Grundschule.',
+    'ostern': 'Material für Frühling und Ostern: Suchsel in drei Niveaus und Ideen für die Zeit nach den Osterferien.',
+    'muttertag': 'Muttertag und Vatertag in der Grundschule: Bastelvorlagen, Steckbriefe, Ausmalbilder und kleine Geschenke zum Selbermachen.',
+    'sommer': 'Material zum Schuljahresende und für die Sommerferien: Ferienpass, Buddy Book und Ausmalbilder.',
+    'schulstart': 'Für den Schulstart und das Kennenlernen: Steckbriefe, Kennenlernspiele, Klassenregeln und Geburtstagskalender für die Klasse.',
+    'tiere': 'Unterrichtsmaterial zu Tieren: Insekten, Waldtiere und Tiere der Welt mit Steckbriefen, Körperbau, Rätseln und Spielen – vor allem für die Grundschule.',
+    'natur': 'Natur und Jahreszeiten im Unterricht: Waldtiere, Pflanzen, Jahreszeiten und Rätsel, die durchs ganze Jahr begleiten.',
+    'welt': 'Länder und Kulturen entdecken: Feste weltweit, Weltreisen zu Silvester und zum Frühlingsfest, Europa, Ägypten, Griechenland und Migration.',
+    'medien': 'Medienbildung für Klasse 7 bis 10: Werbung, Influencer, Social Media, Fake News, Gaming und Schönheitsideale kritisch verstehen.',
+    'geld': 'Geld und Alltag für Jugendliche: Taschengeld, Sparen, Einkaufen, Versicherungen, erste eigene Wohnung und Volljährigkeit – praxisnah für Klasse 5 bis 10.',
+    'maerchen': 'Märchen in der Grundschule: Lapbook zu Merkmalen und Figuren und Rätsel zu den Grimm-Märchen.',
+    'vertretung': 'Für Vertretungsstunden: Notfallmappen mit fertigen Stunden und Rätselpakete, die ohne Vorbereitung funktionieren.',
+}
+for k, n in THEMEN_AKTIV:
+    liste = [m for m in P if k in m['themen']]
+    intro = THEMA_TEXT.get(k, f'Unterrichtsmaterial zum Thema {n} als PDF.')
+    landing(thema_url(k)[1:], n, f'{E(n)}: Unterrichtsmaterial &amp; Ideen', E(intro), liste,
+            [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?thema={k}', bild=THEMA_LAMPI.get(k, 'zeigt.webp'))
 
 landing('sparpakete.html', 'Sparpakete', 'Sparpakete: ganze Reihen günstiger',
         'Alle Module einer Reihe zusammen – günstiger als einzeln. Für Verbraucherbildung, Ernährung, Sport, Sachunterricht, Klassenleben und die Weihnachtszeit.',
