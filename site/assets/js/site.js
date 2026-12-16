@@ -151,7 +151,7 @@
     var pe = new URLSearchParams(location.search).get('email'); if (pe && f.email) f.email.value = pe;
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
-      fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value }) })
+      fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value, stufe: f.stufe ? f.stufe.value : '' }) })
         .then(function (r) { return r.json(); })
         .then(function (d) { o.style.display = 'block'; if (d.ok) { f.style.display = 'none'; o.textContent = 'Fast geschafft! Bitte schau in dein Postfach (auch im Spam-Ordner) und bestätige die Anmeldung.'; } else { b.disabled = false; o.textContent = d.fehler || 'Das hat nicht geklappt.'; } })
         .catch(function () { b.disabled = false; o.style.display = 'block'; o.textContent = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'; });
@@ -202,6 +202,15 @@
   }
 
   // Probeseite als PDF (Bild mit Wasserzeichen in eine A4-Seite)
+  document.querySelectorAll('[data-teilen]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      if (navigator.share) { navigator.share({ title: b.dataset.titel, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+        var alt = b.textContent; b.textContent = 'Link kopiert'; setTimeout(function () { b.textContent = alt; }, 2000);
+      });
+    });
+  });
   document.querySelectorAll('[data-probe]').forEach(function (b) {
     b.addEventListener('click', function () {
       var url = b.dataset.probe, name = b.dataset.name || 'Probeseite';

@@ -121,6 +121,7 @@ THEMEN = [
     ('weihnachten', 'Weihnachten & Advent', r'Weihnacht|Advent|Nikolaus|Christ|Wichtel|Wunschzettel|Lucia|Chanukka|Lichterfest|Barbara|Plätzchen|Saturnalien|25\. Dezember|Dezember|Sternsinger|Geschenkanhänger|Ugly-Pulli|Kegel-Figuren|Fensterkerzen|Lolli-Anhänger'),
     ('silvester', 'Silvester & Neujahr', r'Silvester|Neujahr|Jahresrückblick|Jahresende|Jahresbaum|Glücksbringer|Vorsatz|Zeitkapsel|Jahreskalender|Frühlingsfest'),
     ('winter', 'Winter', r'Winter|Schnee|Pinguin|Barbarazweige'),
+    ('fasching', 'Fasching & Karneval', r'Fasching|Karneval|Fastnacht|Faschings'),
     ('herbst', 'Herbst & Halloween', r'Herbst|Halloween'),
     ('ostern', 'Frühling & Ostern', r'Frühling(?!sfest)|Oster'),
     ('muttertag', 'Muttertag & Vatertag', r'Muttertag|Vatertag'),
@@ -136,7 +137,7 @@ THEMEN = [
 ]
 # Feste Zuordnung, wo der Titel allein nicht reicht (eduki-ID → zusätzliche Themen)
 THEMA_FIX = {}
-SAISON = r'Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
+SAISON = r'Fasching|Karneval|Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
 
 
 def slugify(t):
@@ -201,14 +202,18 @@ def laden(alle=False):
         if cov.startswith('c/'): src = 'https://eduki.com/covers/de/' + cov[2:]
         else: src = 'https://eduki.com/bundle-covers/' + cov[2:]
         thumb = 'https://eduki.com/images/convert?background=255,255,255&height=440&quality=85&type=webp&url=' + src
+        og = src  # Teilen-Bild bleibt das PNG von eduki (WhatsApp & Co. zeigen WebP nicht zuverlässig)
+        if os.path.exists(os.path.join(HIER, '..', 'site', 'assets', 'cover', eid + '.webp')):
+            src, thumb = f'/assets/cover/{eid}.webp', f'/assets/cover/{eid}_t.webp'  # selbst ausgeliefert statt von eduki geladen
         if eid in LOKAL: src = thumb = '/assets/img/' + LOKAL[eid]
+        if eid in LOKAL: og = src
         anzahl = umfang.split()[0]
         info = (f'Sparpaket mit {anzahl} Materialien – günstiger als einzeln.' if art == 'Sparpaket'
                 else f'{umfang} als PDF zum Ausdrucken und sofort Einsetzen.')
         themen = [k for k, _, rx in THEMEN if re.search(rx, titel)]
         themen += [k for k in THEMA_FIX.get(eid, []) if k not in themen]
         P.append(dict(themen=themen, id=slug, eduki=eid, titel=titel, stufe=stufe, st=' '.join(st), fach=fach, art=art, info=info,
-                      umfang=umfang, src=src, thumb=thumb, tint=FACH_TINT[fach], gratis=preis == 0, preis=preis,
+                      umfang=umfang, src=src, og=og, thumb=thumb, tint=FACH_TINT[fach], gratis=preis == 0, preis=preis,
                       schul=round(preis * SCHUL_FAKTOR, 2), saison=bool(re.search(SAISON, titel)),
                       badge='Sparpaket' if art == 'Sparpaket' else ('Neu' if int(eid) >= 2441000 else '')))
     return P
