@@ -121,6 +121,7 @@ THEMEN = [
     ('weihnachten', 'Weihnachten & Advent', r'Weihnacht|Advent|Nikolaus|Christ|Wichtel|Wunschzettel|Lucia|Chanukka|Lichterfest|Barbara|Plätzchen|Saturnalien|25\. Dezember|Dezember|Sternsinger|Geschenkanhänger|Ugly-Pulli|Kegel-Figuren|Fensterkerzen|Lolli-Anhänger'),
     ('silvester', 'Silvester & Neujahr', r'Silvester|Neujahr|Jahresrückblick|Jahresende|Jahresbaum|Glücksbringer|Vorsatz|Zeitkapsel|Jahreskalender|Frühlingsfest'),
     ('winter', 'Winter', r'Winter|Schnee|Pinguin|Barbarazweige'),
+    ('fasching', 'Fasching & Karneval', r'Fasching|Karneval|Fastnacht|Faschings'),
     ('herbst', 'Herbst & Halloween', r'Herbst|Halloween'),
     ('ostern', 'Frühling & Ostern', r'Frühling(?!sfest)|Oster'),
     ('muttertag', 'Muttertag & Vatertag', r'Muttertag|Vatertag'),
@@ -136,7 +137,7 @@ THEMEN = [
 ]
 # Feste Zuordnung, wo der Titel allein nicht reicht (eduki-ID → zusätzliche Themen)
 THEMA_FIX = {}
-SAISON = r'Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
+SAISON = r'Fasching|Karneval|Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
 
 
 def slugify(t):

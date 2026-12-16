@@ -104,7 +104,7 @@ for _m in P:
 THEMEN_AKTIV = [(k, n) for k, n, _ in THEMEN if TANZ.get(k, 0) >= 2]
 # Themen, die gerade in der Saison sind, zuerst (Startseite)
 import datetime as _dt0
-THEMEN_JETZT = {1: ['silvester', 'winter'], 2: ['winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
+THEMEN_JETZT = {1: ['fasching', 'silvester', 'winter'], 2: ['fasching', 'winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
                 7: ['sommer'], 8: ['schulstart'], 9: ['schulstart', 'herbst'], 10: ['herbst'], 11: ['weihnachten', 'herbst'],
                 12: ['weihnachten', 'silvester', 'winter']}.get(_dt0.date.today().month, [])
 # Lampi im Themen-Kostüm (site/assets/img/lampi, gebaut mit generator/lampi/posen_bauen.py)
@@ -738,6 +738,7 @@ THEMA_TEXT = {
     'weihnachten': 'Unterrichtsmaterial für Advent und Weihnachten: Rätsel, Spiele, Ausmalbilder, Bastelideen, Wissensblätter und große Weihnachtspakete für die Grundschule und Klasse 5 bis 8.',
     'silvester': 'Material zu Silvester und Neujahr: Bräuche weltweit, Glücksbringer, Jahresrückblick, Neujahrsziele, Ausmalbilder und Bastelvorlagen für Grundschule und Sekundarstufe.',
     'winter': 'Wintermaterial für den Unterricht: Suchsel, Logicals, Labyrinthe, Ausmalbilder und Bastelideen rund um Schnee, Kälte und Wintertiere.',
+    'fasching': 'Fasching und Karneval im Unterricht: Rätsel, Spiele, Bastelideen und Wissensblätter zu Verkleiden, Bräuchen und Umzügen – direkt einsetzbar in der Faschingszeit.',
     'herbst': 'Herbst und Halloween im Unterricht: Quiz, Kreuzworträtsel und Ausmalbilder zu Herbsttieren und Herbstzeit für die Grundschule.',
     'ostern': 'Material für Frühling und Ostern: Suchsel in drei Niveaus und Ideen für die Zeit nach den Osterferien.',
     'muttertag': 'Muttertag und Vatertag in der Grundschule: Bastelvorlagen, Steckbriefe, Ausmalbilder und kleine Geschenke zum Selbermachen.',
