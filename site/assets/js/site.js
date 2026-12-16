@@ -158,7 +158,7 @@
     if (auf) { var f = document.getElementById('q'); if (f) f.focus(); }
   });
 
-  // Material-Karten: durch Deckblatt + Vorschauseiten wischen; am PC beim Drüberfahren automatisch
+  // Material-Karten: durch Deckblatt + Vorschauseiten wischen (nur von Hand, kein Autoplay)
   document.querySelectorAll('.card .ctrack').forEach(function (tr) {
     var n = tr.children.length, dots = tr.parentNode.querySelector('.cdots'), t = null, i = 0;
     if (n < 2 || !dots) return;
@@ -166,14 +166,9 @@
     function mark(x) { i = x; [].forEach.call(dots.children, function (d, j) { d.className = j === x ? 'on' : ''; }); }
     mark(0);
     var to; tr.addEventListener('scroll', function () { clearTimeout(to); to = setTimeout(function () { mark(Math.round(tr.scrollLeft / tr.clientWidth)); }, 60); }, { passive: true });
-    var pic = tr.parentNode, ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (window.matchMedia('(hover:hover)').matches && !ruhig) {
-      pic.addEventListener('mouseenter', function () { clearInterval(t); t = setInterval(function () { var x = (i + 1) % n; tr.scrollTo({ left: x * tr.clientWidth, behavior: 'smooth' }); mark(x); }, 1100); });
-      pic.addEventListener('mouseleave', function () { clearInterval(t); tr.scrollTo({ left: 0, behavior: 'smooth' }); mark(0); });
-    }
   });
 
-  // Produkt-Galerie: wischen (Handy), Pfeile + automatisches Weiterblättern (PC)
+  // Produkt-Galerie: wischen (Handy), Pfeile und Punkte (nur von Hand, kein Autoplay)
   var track = document.querySelector('[data-track]');
   if (track) {
     var slides = [].slice.call(track.children), thumbs = [].slice.call(document.querySelectorAll('[data-thumb]'));
@@ -195,12 +190,6 @@
     if (pv) pv.onclick = function () { stop = true; geh(idx - 1); };
     if (nx) nx.onclick = function () { stop = true; geh(idx + 1); };
     track.addEventListener('pointerdown', function () { stop = true; });
-    var pc = window.matchMedia('(hover:hover) and (min-width:900px)').matches, ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (pc && !ruhig && slides.length > 1) {
-      var box = track.closest('.slider'), pause = false;
-      box.addEventListener('mouseenter', function () { pause = true; }); box.addEventListener('mouseleave', function () { pause = false; });
-      timer = setInterval(function () { if (!stop && !pause && !document.hidden) geh(idx + 1); }, 3500);
-    }
     markiere(0);
   }
 
