@@ -20,7 +20,8 @@ if os.path.exists(_EDUKI_DATEN):
         _d = _ed.get(_m['eduki'], {})
         if _d.get('umfang') and 'Seite' in _d['umfang'] and 'Seite' in _m['umfang']:
             _m['umfang'] = _d['umfang']
-        _m['format'] = _d.get('format') or 'PDF'
+        # PowerPoint-Dateien liefert der Shop vorerst nicht aus (am 15.12. archiviert): nicht versprechen
+        _m['format'] = ', '.join(t for t in (_d.get('format') or 'PDF').split(', ') if t != 'PowerPoint') or 'PDF'
 else:
     for _m in P: _m['format'] = 'PDF'
 
