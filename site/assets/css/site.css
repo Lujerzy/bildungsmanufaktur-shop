@@ -354,3 +354,9 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .paket-tipp s{color:#7a7a85;margin:0 4px}
 .paket-tipp .spar{color:#c0392b;font-weight:700}
 .vorschau-hinweis .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
+
+.beweis{background:var(--gelb);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;text-align:center}
+.beweis p{margin:0;font-family:"Fredoka",sans-serif;font-size:17px}
+.autor-box{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff}
+.autor-box img{flex:0 0 64px;width:64px;height:64px;object-fit:contain;border-radius:50%;background:var(--beige)}
+.autor-box p{margin:0;font-size:15px;line-height:1.5}

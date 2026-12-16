@@ -233,8 +233,8 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 FOOT = '''</main>
 <footer class="site-foot">
 <div class="wrap cols">
-<div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 13.</p></div>
-<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/#ueber">Über mich</a></nav>
+<div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 10.</p></div>
+<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/fuer-klassenlehrkraefte.html">Für Klassenlehrkräfte</a><a href="/#ueber">Über mich</a></nav>
 <nav aria-label="Rechtliches"><b>Rechtliches</b><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB &amp; Nutzungsrechte</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a class="widerruf-link" href="/widerruf.html">Vertrag widerrufen</a></nav>
 <nav aria-label="Hilfe"><b>Hilfe</b><a href="/meine-materialien.html">Meine Materialien</a><a href="/agb.html#lizenzen">Einzel- &amp; Schullizenz</a><a href="/kontakt.html">Kontakt &amp; Schulbestellung</a><a href="https://www.instagram.com/diebildungsmanufaktur">Instagram</a></nav>
 </div>
@@ -313,6 +313,8 @@ def card(m):
 </article>'''
 
 
+AUTOR_BOX = '<div class="autor-box"><img src="/assets/img/liest.webp" alt="" width="64" height="64" loading="lazy"><p><b>Von Lukas</b> – Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte. <a href="/#ueber">Mehr über mich</a></p></div>'
+
 # ---------------- Startseite ----------------
 home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
 faecher_html = '\n'.join(
@@ -326,7 +328,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
 <p class="kicker">Von einem Lehrer · für Lehrkräfte</p>
 <h1>Unterrichts&shy;material <span>mit Köpfchen</span></h1>
-<p class="lead">Durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 13 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
+<p class="lead">Heute Abend kaufen, morgen früh kopieren: durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 10 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
 <div class="hero-btns"><a class="btn" href="/materialien.html">Materialien entdecken</a><a class="btn light" href="/gratis.html">Gratis-Material</a></div>
 <ul class="stickers"><li style="background:var(--gelb)">Sofort als PDF</li><li style="background:var(--tuerkis)">★ ★★ ★★★ differenziert</li><li style="background:var(--pink)">Immer mit Lösungen</li></ul>
 </div>
@@ -339,12 +341,13 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 </div></section>
 
+<section class="beweis"><div class="wrap"><p><b>Über 7.000 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
+
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
 <div class="grid3">
 <a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
 <a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
-<a class="stufe" href="{stufe_url('ober')}" style="background:var(--lila)"><span class="soon">im Aufbau</span><span class="big-num" style="color:#8A63C7">11–13</span><b>Oberstufe</b><span>Vertiefende Materialien für die Sekundarstufe II und berufliche Schulen.</span></a>
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
@@ -474,7 +477,7 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
 <div class="wrap shop">
 <aside class="filters" aria-label="Filter" data-filters><details class="ftoggle" open><summary>Filter</summary><div class="fbody">
-<fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10'), ('ober', 'Oberstufe 11–13')])}</div></fieldset>
+<fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10')])}</div></fieldset>
 <fieldset><legend>Fach</legend><div class="opts lang">{opts('fach', fach_opts)}</div></fieldset>
 <fieldset><legend>Preis</legend><div class="opts">{opts('preis', [('alle', 'Alle'), ('gratis', 'Gratis'), ('bezahlt', 'Kostenpflichtig')])}</div></fieldset>
 <fieldset><legend>Materialart</legend><div class="opts lang">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
@@ -617,6 +620,7 @@ for m in P:
 {f'<ul class="ticks">{ticks}</ul>' if ticks else ''}
 {details}
 {paket_html}
+{AUTOR_BOX}
 </div></div>
 {bausteine}
 {f'<section class="sec"><div class="wrap desc"><h2>Beschreibung</h2>{m["desc"]}</div></section>' if (m['desc'] and not x) else ''}
@@ -639,7 +643,7 @@ for m in P:
         {'@type': 'ListItem', 'position': 3, 'name': m['fach'], 'item': adresse(fach_url(m['fach'])[1:])},
         {'@type': 'ListItem', 'position': 4, 'name': m['titel'], 'item': adresse(pfad)}]}
     fs = FACH_IM_SATZ.get(m['fach'], m['fach'])
-    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['src'], og_typ='product',
+    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['og'], og_typ='product',
          daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
 
 # ---------------- Fach-, Klassen- und Paketseiten ----------------
@@ -702,6 +706,14 @@ for k, slug, name, spanne in STUFEN:
              f'für {", ".join(faecher[:-1])} und {faecher[-1]}. Alles als PDF zum Ausdrucken, viele Materialien differenziert und mit Lösungen.')
     landing(f'klasse/{slug}.html', name, f'Unterrichtsmaterial für die {name}', E(intro), liste,
             [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?stufe={k}')
+
+# Seite für Klassenlehrkräfte: Kennenlernen, Klassenleben, Vertretung, Rätsel – so suchen Lehrkräfte
+_KL = [m for m in P if m['fach'] == 'Klassenleben' or {'schulstart', 'vertretung', 'sommer'} & set(m['themen'])]
+if len(_KL) >= 6:
+    _t = ('Klassenlehrkräfte: Kennenlernen, Klassenleben und Vertretungsstunde. Fertige Materialien für Klassenleitung, Klassenrat, den ersten Schultag, '
+          'Vertretungsstunden und die letzte Stunde vor den Ferien – als PDF zum Ausdrucken, mit Lösungen.')
+    landing('fuer-klassenlehrkraefte.html', 'Für Klassenlehrkräfte', 'Material für Klassenlehrkräfte: Kennenlernen, Klassenleben &amp; Vertretung',
+            E(_t), _KL, [('Materialien', '/materialien.html')], _t)
 
 for n in KLASSEN:
     liste = [m for m in P if n in klassen_von(m)]
