@@ -123,6 +123,14 @@
       var eh = document.querySelector('[data-empty] h2'), ep = document.querySelector('[data-empty] p');
       if (eh) { eh.textContent = q ? 'Nichts gefunden für „' + q + '“' : 'Hier wird gerade gebaut'; ep.textContent = q ? 'Probier ein anderes Wort – z. B. das Thema, das Fach oder „Klasse 5“. Oder setze die Filter zurück.' : 'Für diese Auswahl gibt es noch kein Material – das Angebot wächst jede Woche.'; }
     }
+    // Lange Filterlisten (mehr als 8 Einträge): erst 6 zeigen, Rest per Knopf; gewählte bleiben sichtbar
+    side.querySelectorAll('.opts.lang').forEach(function (o) {
+      var ps = o.querySelectorAll('.pill'); if (ps.length < 9) return;
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mehr';
+      function setz(zu) { o.classList.toggle('zu', zu); bt.textContent = zu ? 'Alle ' + ps.length + ' anzeigen' : 'Weniger anzeigen'; bt.setAttribute('aria-expanded', zu ? 'false' : 'true'); }
+      bt.onclick = function () { setz(!o.classList.contains('zu')); };
+      o.appendChild(bt); setz(true);
+    });
     side.addEventListener('click', function (ev) {
       var p = ev.target.closest('.pill');
       if (p) {

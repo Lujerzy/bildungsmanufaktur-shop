@@ -416,8 +416,14 @@ def _rang(m):
     return (4 if m['preis'] >= 3 else 5, -m['preis'])
 EMPFOHLEN = sorted(P, key=_rang)
 
+def _pilltext(l):
+    # Anzahl am Ende ("Deutsch (19)") steht rechts in einer eigenen Spalte
+    mt = re.match(r'^(.*?)\s*\((\d+)\)$', l)
+    return f'<span class="t">{E(mt.group(1))}</span><span class="n">{mt.group(2)}</span>' if mt else f'<span class="t">{E(l)}</span>'
+
+
 def opts(g, items):
-    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{E(l)}</button>' for v, l in items)
+    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{_pilltext(l)}</button>' for v, l in items)
 
 fach_opts = [(f, f'{f} ({FANZ[f]})') for f, _, _ in FAECHER if f in FANZ]
 
