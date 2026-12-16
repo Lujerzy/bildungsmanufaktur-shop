@@ -338,7 +338,7 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media (max-width:720px){.themen-lampi{display:none}}
 
 /* Seitenangabe auf Karten */
-.card .pic .seiten{position:absolute;left:14px;bottom:7px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:13px;line-height:1.4;pointer-events:none}
+.card .pic .seiten{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);white-space:nowrap;color:var(--ink);background:#fff;border-radius:6px;padding:3px 10px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:none}
 /* Produktdetails und Sparpaket-Hinweis */
 .details h2,.pakete-mit h2{font-size:22px;margin:6px 0 10px}
 .details dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 20px;font-size:16px}
@@ -354,4 +354,3 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .paket-tipp s{color:#7a7a85;margin:0 4px}
 .paket-tipp .spar{color:#c0392b;font-weight:700}
 .vorschau-hinweis .knoepfe{display:flex;gap:8px;flex-wrap:wrap}
-.card .pic .seiten~.cdots{justify-content:flex-end;right:18px;left:auto}
