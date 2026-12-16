@@ -104,7 +104,7 @@ for _m in P:
 THEMEN_AKTIV = [(k, n) for k, n, _ in THEMEN if TANZ.get(k, 0) >= 2]
 # Themen, die gerade in der Saison sind, zuerst (Startseite)
 import datetime as _dt0
-THEMEN_JETZT = {1: ['silvester', 'winter'], 2: ['winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
+THEMEN_JETZT = {1: ['fasching', 'silvester', 'winter'], 2: ['fasching', 'winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
                 7: ['sommer'], 8: ['schulstart'], 9: ['schulstart', 'herbst'], 10: ['herbst'], 11: ['weihnachten', 'herbst'],
                 12: ['weihnachten', 'silvester', 'winter']}.get(_dt0.date.today().month, [])
 # Lampi im Themen-Kostüm (site/assets/img/lampi, gebaut mit generator/lampi/posen_bauen.py)
@@ -236,8 +236,8 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 FOOT = '''</main>
 <footer class="site-foot">
 <div class="wrap cols">
-<div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 13.</p></div>
-<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/#ueber">Über mich</a></nav>
+<div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 10.</p></div>
+<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/fuer-klassenlehrkraefte.html">Für Klassenlehrkräfte</a><a href="/#ueber">Über mich</a></nav>
 <nav aria-label="Rechtliches"><b>Rechtliches</b><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB &amp; Nutzungsrechte</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a class="widerruf-link" href="/widerruf.html">Vertrag widerrufen</a></nav>
 <nav aria-label="Hilfe"><b>Hilfe</b><a href="/meine-materialien.html">Meine Materialien</a><a href="/agb.html#lizenzen">Einzel- &amp; Schullizenz</a><a href="/kontakt.html">Kontakt &amp; Schulbestellung</a><a href="https://www.instagram.com/diebildungsmanufaktur">Instagram</a></nav>
 </div>
@@ -252,9 +252,9 @@ FOOT = FOOT.replace('{VER}', VER)
 
 NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Versand über Brevo, Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
 def nl_form(btn='Anmelden'):
-    return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn green" type="submit">{btn}</button></form>
+    return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><select name="stufe" aria-label="Ich unterrichte (freiwillig)"><option value="">Ich unterrichte … (freiwillig)</option><option value="gs">Grundschule</option><option value="sek">Sekundarstufe I</option><option value="beides">Beides</option></select><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
-def nl_box(titel='Lust auf mehr Gratis-Material?', text='Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat.'):
+def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekomme vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Danach: neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat.'):
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
@@ -316,6 +316,8 @@ def card(m):
 </article>'''
 
 
+AUTOR_BOX = '<div class="autor-box"><img src="/assets/img/liest.webp" alt="" width="64" height="64" loading="lazy"><p><b>Von Lukas</b> – Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte. <a href="/#ueber">Mehr über mich</a></p></div>'
+
 # ---------------- Startseite ----------------
 home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
 faecher_html = '\n'.join(
@@ -329,7 +331,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
 <p class="kicker">Von einem Lehrer · für Lehrkräfte</p>
 <h1>Unterrichts&shy;material <span>mit Köpfchen</span></h1>
-<p class="lead">Durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 13 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
+<p class="lead">Heute Abend kaufen, morgen früh kopieren: durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 10 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
 <div class="hero-btns"><a class="btn" href="/materialien.html">Materialien entdecken</a><a class="btn light" href="/gratis.html">Gratis-Material</a></div>
 <ul class="stickers"><li style="background:var(--gelb)">Sofort als PDF</li><li style="background:var(--tuerkis)">★ ★★ ★★★ differenziert</li><li style="background:var(--pink)">Immer mit Lösungen</li></ul>
 </div>
@@ -342,12 +344,13 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 </div></section>
 
+<section class="beweis"><div class="wrap"><p><b>Über 7.000 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
+
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
 <div class="grid3">
 <a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
 <a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
-<a class="stufe" href="{stufe_url('ober')}" style="background:var(--lila)"><span class="soon">im Aufbau</span><span class="big-num" style="color:#8A63C7">11–13</span><b>Oberstufe</b><span>Vertiefende Materialien für die Sekundarstufe II und berufliche Schulen.</span></a>
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
@@ -453,8 +456,30 @@ def _rang(m):
     return (4 if m['preis'] >= 3 else 5, -m['preis'])
 EMPFOHLEN = sorted(P, key=_rang)
 
+def _pilltext(l):
+    # Anzahl am Ende ("Deutsch (19)") steht rechts in einer eigenen Spalte
+    mt = re.match(r'^(.*?)\s*\((\d+)\)$', l)
+    return f'<span class="t">{E(mt.group(1))}</span><span class="n">{mt.group(2)}</span>' if mt else f'<span class="t">{E(l)}</span>'
+
+
+ICONS = {
+    'Deutsch': '📖', 'Mathematik': '➗', 'Sachunterricht': '🔎', 'Verbraucherbildung': '🛒', 'Sport': '⚽',
+    'Ernährung & Gesundheit': '🍎', 'Weltkunde & Geschichte': '🌍', 'Englisch': '🇬🇧', 'Ethik & Religion': '🕊️',
+    'Klassenleben': '🤝', 'Naturwissenschaften': '🔬', 'Musik': '🎵', 'Französisch': '🇫🇷', 'Medien & Informatik': '💻', 'Kunst & Basteln': '🎨', 'Rätsel & Spiele': '🧩', 'Saison & Feste': '🎉',
+    'Arbeitsheft': '📘', 'Arbeitsblätter': '📝', 'Sparpaket': '🎁', 'Rätsel': '🧩', 'Spiele': '🎲',
+    'Ausmalbilder': '🖍️', 'Basteln & Deko': '✂️', 'Bewegung & Spiele': '🏃',
+    'weihnachten': '🎄', 'silvester': '🎆', 'winter': '❄️', 'herbst': '🍂', 'ostern': '🐣', 'muttertag': '💐',
+    'sommer': '☀️', 'schulstart': '🎒', 'tiere': '🐾', 'natur': '🌿', 'welt': '🌍', 'medien': '📱',
+    'geld': '💶', 'maerchen': '🏰', 'vertretung': '🗓️',
+}
+ICON_STANDARD = {'fach': '📚', 'art': '📄', 'thema': '⭐'}
+
+
 def opts(g, items):
-    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{E(l)}</button>' for v, l in items)
+    def ic(v):
+        if g not in ICON_STANDARD: return ''
+        return f'<span class="i" aria-hidden="true">{ICONS.get(v, ICON_STANDARD[g])}</span>'
+    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{ic(v)}{_pilltext(l)}</button>' for v, l in items)
 
 fach_opts = [(f, f'{f} ({FANZ[f]})') for f, _, _ in FAECHER if f in FANZ]
 
@@ -477,7 +502,7 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
 <div class="wrap shop">
 <aside class="filters" aria-label="Filter" data-filters><details class="ftoggle" open><summary>Filter</summary><div class="fbody">
-<fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10'), ('ober', 'Oberstufe 11–13')])}</div></fieldset>
+<fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10')])}</div></fieldset>
 <fieldset><legend>Fach</legend><div class="opts lang">{opts('fach', fach_opts)}</div></fieldset>
 <fieldset><legend>Preis</legend><div class="opts">{opts('preis', [('alle', 'Alle'), ('gratis', 'Gratis'), ('bezahlt', 'Kostenpflichtig')])}</div></fieldset>
 <fieldset><legend>Materialart</legend><div class="opts lang">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
@@ -607,6 +632,7 @@ for m in P:
                    + [f'<a class="btn small light" href="{klasse_url(n)}">Material für Klasse {n}</a>' for n in kl if n in KLASSEN][:4]
                    + [f'<a class="btn small light" href="{thema_url(k)}">Thema: {E(THEMA_NAME[k])}</a>' for k in m['themen'] if (k, THEMA_NAME[k]) in THEMEN_AKTIV]
                    + ([f'<a class="btn small light" href="/sparpakete.html">Sparpakete</a>'] if m['art'] != 'Sparpaket' else []))
+    nl_mat = '' if m['gratis'] else '<section class="sec"><div class="wrap">' + nl_box('Gefällt dir das Material?') + '</div></section>'
     faq = ''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     body = f'''<div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <a href="{fach_url(m['fach'])}">{E(m['fach'])}</a> › <span>{E(m['titel'])}</span></nav></div>
 <div class="wrap product">
@@ -620,10 +646,12 @@ for m in P:
 {f'<ul class="ticks">{ticks}</ul>' if ticks else ''}
 {details}
 {paket_html}
+{AUTOR_BOX}
 </div></div>
 {bausteine}
 {f'<section class="sec"><div class="wrap desc"><h2>Beschreibung</h2>{m["desc"]}</div></section>' if (m['desc'] and not x) else ''}
 <section class="sec"><div class="wrap"><h2>Häufige Fragen</h2>{faq}</div></section>
+{nl_mat}
 {f'<section class="sec"><div class="wrap"><h2>Passt dazu</h2><div class="cards">{"".join(card(p) for p in passend)}</div></div></section>' if passend else ''}
 <section class="sec"><div class="wrap"><h2>Mehr entdecken</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">{mehr}</div></div></section>
 '''
@@ -642,7 +670,7 @@ for m in P:
         {'@type': 'ListItem', 'position': 3, 'name': m['fach'], 'item': adresse(fach_url(m['fach'])[1:])},
         {'@type': 'ListItem', 'position': 4, 'name': m['titel'], 'item': adresse(pfad)}]}
     fs = FACH_IM_SATZ.get(m['fach'], m['fach'])
-    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['src'], og_typ='product',
+    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['og'], og_typ='product',
          daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
 
 # ---------------- Fach-, Klassen- und Paketseiten ----------------
@@ -679,6 +707,7 @@ def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', fi
 <img src="/assets/img/{bild}" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
 <div class="cards">{''.join(card(m) for m in liste)}</div></div></section>
+<section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern(ohne='/' + pfad)}'''
     liste_ld = {'@type': 'ItemList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i, 'url': adresse(f"material/{m['id']}.html"), 'name': m['titel']} for i, m in enumerate(liste[:30], 1)]}
@@ -710,6 +739,14 @@ for k, slug, name, spanne in STUFEN:
     landing(f'klasse/{slug}.html', name, f'Unterrichtsmaterial für die {name}', E(intro), liste,
             [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?stufe={k}')
 
+# Seite für Klassenlehrkräfte: Kennenlernen, Klassenleben, Vertretung, Rätsel – so suchen Lehrkräfte
+_KL = [m for m in P if m['fach'] == 'Klassenleben' or {'schulstart', 'vertretung', 'sommer'} & set(m['themen'])]
+if len(_KL) >= 6:
+    _t = ('Klassenlehrkräfte: Kennenlernen, Klassenleben und Vertretungsstunde. Fertige Materialien für Klassenleitung, Klassenrat, den ersten Schultag, '
+          'Vertretungsstunden und die letzte Stunde vor den Ferien – als PDF zum Ausdrucken, mit Lösungen.')
+    landing('fuer-klassenlehrkraefte.html', 'Für Klassenlehrkräfte', 'Material für Klassenlehrkräfte: Kennenlernen, Klassenleben &amp; Vertretung',
+            E(_t), _KL, [('Materialien', '/materialien.html')], _t)
+
 for n in KLASSEN:
     liste = [m for m in P if n in klassen_von(m)]
     faecher = [f for f, _, _ in FAECHER if any(m['fach'] == f for m in liste) and f != 'Saison & Feste'][:6]
@@ -723,6 +760,7 @@ THEMA_TEXT = {
     'weihnachten': 'Unterrichtsmaterial für Advent und Weihnachten: Rätsel, Spiele, Ausmalbilder, Bastelideen, Wissensblätter und große Weihnachtspakete für die Grundschule und Klasse 5 bis 8.',
     'silvester': 'Material zu Silvester und Neujahr: Bräuche weltweit, Glücksbringer, Jahresrückblick, Neujahrsziele, Ausmalbilder und Bastelvorlagen für Grundschule und Sekundarstufe.',
     'winter': 'Wintermaterial für den Unterricht: Suchsel, Logicals, Labyrinthe, Ausmalbilder und Bastelideen rund um Schnee, Kälte und Wintertiere.',
+    'fasching': 'Fasching und Karneval im Unterricht: Rätsel, Spiele, Bastelideen und Wissensblätter zu Verkleiden, Bräuchen und Umzügen – direkt einsetzbar in der Faschingszeit.',
     'herbst': 'Herbst und Halloween im Unterricht: Quiz, Kreuzworträtsel und Ausmalbilder zu Herbsttieren und Herbstzeit für die Grundschule.',
     'ostern': 'Material für Frühling und Ostern: Suchsel in drei Niveaus und Ideen für die Zeit nach den Osterferien.',
     'muttertag': 'Muttertag und Vatertag in der Grundschule: Bastelvorlagen, Steckbriefe, Ausmalbilder und kleine Geschenke zum Selbermachen.',
@@ -777,7 +815,7 @@ body = f'''<section class="page-head dots" style="background-color:var(--gruen)"
 <nav class="crumbs"><a href="/">Start</a> › <span>Gratis</span></nav><h1>Gratis-Material zum Ausprobieren</h1>
 <p class="lead">Suchsel, Ausmalbilder und kleine Spiele – kostenlos. So lernst du die Bildungsmanufaktur kennen.</p></div>
 <img src="/assets/img/winkt.webp" alt="" width="130"></div></section>
-<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box('Mehr Gratis-Material?', 'Melde dich an: Du bekommst vier Waldtier-Arbeitsblätter als Willkommensgeschenk und danach neue Freebies zuerst – etwa einmal im Monat.')}</div></section>
 '''
 page('gratis.html', 'Kostenloses Unterrichtsmaterial – gratis als PDF',
      'Kostenloses Unterrichtsmaterial zum Ausdrucken: Suchsel, Ausmalbilder, Rätsel und kleine Spiele für die Grundschule und Klasse 5 bis 10 – ohne Anmeldung als PDF.', body, 'Gratis')
@@ -804,7 +842,7 @@ legal('datenschutz.html', 'Datenschutzerklärung', '''<h3>1. Verantwortlicher</h
 <p><b>E-Mails zur Bestellung:</b> Den Download-Link und Eingangsbestätigungen (z. B. beim Widerruf) verschicke ich über Brevo (Sendinblue GmbH, Berlin) an die von dir angegebene E-Mail-Adresse (Art. 6 Abs. 1 lit. b und c DSGVO).</p>
 <p><b>Meine Materialien und Update-Hinweise:</b> Damit du gekaufte Materialien jederzeit erneut herunterladen kannst, werden deine Käufe anhand deiner E-Mail-Adresse bei Stripe abgefragt; der Zugang erfolgt über einen Link per E-Mail, der 7 Tage gilt. Außerdem speichere ich deine E-Mail-Adresse und die gekauften Materialien bei Brevo, um dich zu informieren, wenn ein gekauftes Material aktualisiert wird (Art. 6 Abs. 1 lit. b DSGVO – Bereitstellung des gekauften digitalen Inhalts). Diese Hinweise sind keine Werbung; du kannst ihnen jederzeit per E-Mail an kontakt@bildungsmanufaktur.shop widersprechen.</p>
 <h3>4a. Widerruf über die Website</h3><p>Nutzt du die Funktion „Vertrag widerrufen“, verarbeite ich Name, Angaben zum Vertrag und E-Mail-Adresse, um den Widerruf zu bearbeiten und dir den Eingang zu bestätigen (Art. 6 Abs. 1 lit. c DSGVO i. V. m. § 356a BGB).</p>
-<h3>5. Newsletter</h3><p>Für den Newsletter brauche ich deine E-Mail-Adresse und deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die per Bestätigungs-E-Mail eingeholt wird (Double-Opt-in). Zum Nachweis der Einwilligung werden Zeitpunkt der Anmeldung und Bestätigung gespeichert. Deine Anmeldung wird an Brevo übermittelt; die Bestätigungs-E-Mail und der Versand laufen über Brevo (Sendinblue GmbH, Köpenicker Str. 126, 10179 Berlin), mit der ich einen Auftragsverarbeitungsvertrag habe; die Daten werden in der EU verarbeitet. Brevo kann auswerten, ob ein Newsletter geöffnet und welche Links geklickt wurden. Abmelden geht jederzeit über den Link in jedem Newsletter oder per E-Mail an kontakt@bildungsmanufaktur.shop.</p>
+<h3>5. Newsletter</h3><p>Für den Newsletter brauche ich deine E-Mail-Adresse und deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die per Bestätigungs-E-Mail eingeholt wird (Double-Opt-in). Zum Nachweis der Einwilligung werden Zeitpunkt der Anmeldung und Bestätigung gespeichert. Optional kannst du angeben, ob du Grundschule oder Sekundarstufe I unterrichtest; dann bekommst du passendere Mails. Die Angabe ist freiwillig und wird nur dafür gespeichert. Deine Anmeldung wird an Brevo übermittelt; die Bestätigungs-E-Mail und der Versand laufen über Brevo (Sendinblue GmbH, Köpenicker Str. 126, 10179 Berlin), mit der ich einen Auftragsverarbeitungsvertrag habe; die Daten werden in der EU verarbeitet. Brevo kann auswerten, ob ein Newsletter geöffnet und welche Links geklickt wurden. Abmelden geht jederzeit über den Link in jedem Newsletter oder per E-Mail an kontakt@bildungsmanufaktur.shop.</p>
 <h3>6. Schriften und Cookies</h3><p>Alle Schriften werden lokal von diesem Server geladen. Es werden keine Tracking- oder Werbe-Cookies eingesetzt.</p>
 <h3>7. Speicherdauer</h3><p>Bestell- und Rechnungsdaten werden nach den gesetzlichen Aufbewahrungsfristen gelöscht, Newsletter-Daten nach deiner Abmeldung.</p>
 <h3>8. Deine Rechte</h3><p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch und Widerruf einer Einwilligung. Beschweren kannst du dich bei einer Datenschutz-Aufsichtsbehörde, z. B. dem Unabhängigen Landeszentrum für Datenschutz Schleswig-Holstein (ULD).</p>

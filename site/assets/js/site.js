@@ -123,6 +123,14 @@
       var eh = document.querySelector('[data-empty] h2'), ep = document.querySelector('[data-empty] p');
       if (eh) { eh.textContent = q ? 'Nichts gefunden für „' + q + '“' : 'Hier wird gerade gebaut'; ep.textContent = q ? 'Probier ein anderes Wort – z. B. das Thema, das Fach oder „Klasse 5“. Oder setze die Filter zurück.' : 'Für diese Auswahl gibt es noch kein Material – das Angebot wächst jede Woche.'; }
     }
+    // Lange Filterlisten (mehr als 8 Einträge): erst 6 zeigen, Rest per Knopf; gewählte bleiben sichtbar
+    side.querySelectorAll('.opts.lang').forEach(function (o) {
+      var ps = o.querySelectorAll('.pill'); if (ps.length < 9) return;
+      var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'mehr';
+      function setz(zu) { o.classList.toggle('zu', zu); bt.textContent = zu ? 'Alle ' + ps.length + ' anzeigen' : 'Weniger anzeigen'; bt.setAttribute('aria-expanded', zu ? 'false' : 'true'); }
+      bt.onclick = function () { setz(!o.classList.contains('zu')); };
+      o.appendChild(bt); setz(true);
+    });
     side.addEventListener('click', function (ev) {
       var p = ev.target.closest('.pill');
       if (p) {
@@ -143,7 +151,7 @@
     var pe = new URLSearchParams(location.search).get('email'); if (pe && f.email) f.email.value = pe;
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var b = f.querySelector('button'); b.disabled = true;
-      fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value }) })
+      fetch('/api/newsletter', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.email.value, website: f.website.value, stufe: f.stufe ? f.stufe.value : '' }) })
         .then(function (r) { return r.json(); })
         .then(function (d) { o.style.display = 'block'; if (d.ok) { f.style.display = 'none'; o.textContent = 'Fast geschafft! Bitte schau in dein Postfach (auch im Spam-Ordner) und bestätige die Anmeldung.'; } else { b.disabled = false; o.textContent = d.fehler || 'Das hat nicht geklappt.'; } })
         .catch(function () { b.disabled = false; o.style.display = 'block'; o.textContent = 'Das hat nicht geklappt. Bitte versuch es später noch einmal.'; });

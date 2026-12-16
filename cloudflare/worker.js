@@ -441,7 +441,14 @@ async function apiNewsletter(req, env) {
     if (!liste) throw new Error('Liste fehlt');
     nlListe = liste.id;
   }
-  const r = await brevo(env, '/contacts/doubleOptinConfirmation', { method: 'POST', body: JSON.stringify({ email, includeListIds: [nlListe], templateId: 1, redirectionUrl: SHOP_URL + '/newsletter-bestaetigt.html' }) });
+  // Freiwillige Angabe: Schulform (Feld SCHULFORM in Brevo wird bei Bedarf angelegt)
+  const stufe = { gs: 'Grundschule', sek: 'Sekundarstufe I', beides: 'Beides' }[String(d.stufe || '')] || '';
+  const body = { email, includeListIds: [nlListe], templateId: 1, redirectionUrl: SHOP_URL + '/newsletter-bestaetigt.html' };
+  if (stufe) {
+    await brevo(env, '/contacts/attributes/normal/SCHULFORM', { method: 'POST', body: JSON.stringify({ type: 'text' }) });
+    body.attributes = { SCHULFORM: stufe };
+  }
+  const r = await brevo(env, '/contacts/doubleOptinConfirmation', { method: 'POST', body: JSON.stringify(body) });
   if (!r.ok && r.status !== 204) throw new Error('DOI ' + r.status + ' ' + (await r.text()).slice(0, 150));
   return json(200, { ok: true });
 }
