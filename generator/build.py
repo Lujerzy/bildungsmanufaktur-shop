@@ -427,7 +427,7 @@ def _pilltext(l):
 ICONS = {
     'Deutsch': '📖', 'Mathematik': '➗', 'Sachunterricht': '🔎', 'Verbraucherbildung': '🛒', 'Sport': '⚽',
     'Ernährung & Gesundheit': '🍎', 'Weltkunde & Geschichte': '🌍', 'Englisch': '🇬🇧', 'Ethik & Religion': '🕊️',
-    'Klassenleben': '🤝', 'Kunst & Basteln': '🎨', 'Rätsel & Spiele': '🧩', 'Saison & Feste': '🎉',
+    'Klassenleben': '🤝', 'Naturwissenschaften': '🔬', 'Musik': '🎵', 'Französisch': '🇫🇷', 'Medien & Informatik': '💻', 'Kunst & Basteln': '🎨', 'Rätsel & Spiele': '🧩', 'Saison & Feste': '🎉',
     'Arbeitsheft': '📘', 'Arbeitsblätter': '📝', 'Sparpaket': '🎁', 'Rätsel': '🧩', 'Spiele': '🎲',
     'Ausmalbilder': '🖍️', 'Basteln & Deko': '✂️', 'Bewegung & Spiele': '🏃',
     'weihnachten': '🎄', 'silvester': '🎆', 'winter': '❄️', 'herbst': '🍂', 'ostern': '🐣', 'muttertag': '💐',
