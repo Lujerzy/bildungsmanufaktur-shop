@@ -254,7 +254,7 @@ NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu be
 def nl_form(btn='Anmelden'):
     return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
-def nl_box(titel='Lust auf mehr Gratis-Material?', text='Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat.'):
+def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekomme vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Danach: neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat.'):
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
@@ -610,6 +610,7 @@ for m in P:
                    + [f'<a class="btn small light" href="{klasse_url(n)}">Material für Klasse {n}</a>' for n in kl if n in KLASSEN][:4]
                    + [f'<a class="btn small light" href="{thema_url(k)}">Thema: {E(THEMA_NAME[k])}</a>' for k in m['themen'] if (k, THEMA_NAME[k]) in THEMEN_AKTIV]
                    + ([f'<a class="btn small light" href="/sparpakete.html">Sparpakete</a>'] if m['art'] != 'Sparpaket' else []))
+    nl_mat = '' if m['gratis'] else '<section class="sec"><div class="wrap">' + nl_box('Gefällt dir das Material?') + '</div></section>'
     faq = ''.join(f'<details class="faq"><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in FAQ)
     body = f'''<div class="wrap" style="padding-top:24px"><nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <a href="{fach_url(m['fach'])}">{E(m['fach'])}</a> › <span>{E(m['titel'])}</span></nav></div>
 <div class="wrap product">
@@ -628,6 +629,7 @@ for m in P:
 {bausteine}
 {f'<section class="sec"><div class="wrap desc"><h2>Beschreibung</h2>{m["desc"]}</div></section>' if (m['desc'] and not x) else ''}
 <section class="sec"><div class="wrap"><h2>Häufige Fragen</h2>{faq}</div></section>
+{nl_mat}
 {f'<section class="sec"><div class="wrap"><h2>Passt dazu</h2><div class="cards">{"".join(card(p) for p in passend)}</div></div></section>' if passend else ''}
 <section class="sec"><div class="wrap"><h2>Mehr entdecken</h2><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">{mehr}</div></div></section>
 '''
@@ -683,6 +685,7 @@ def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', fi
 <img src="/assets/img/{bild}" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
 <div class="cards">{''.join(card(m) for m in liste)}</div></div></section>
+<section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern(ohne='/' + pfad)}'''
     liste_ld = {'@type': 'ItemList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i, 'url': adresse(f"material/{m['id']}.html"), 'name': m['titel']} for i, m in enumerate(liste[:30], 1)]}
@@ -789,7 +792,7 @@ body = f'''<section class="page-head dots" style="background-color:var(--gruen)"
 <nav class="crumbs"><a href="/">Start</a> › <span>Gratis</span></nav><h1>Gratis-Material zum Ausprobieren</h1>
 <p class="lead">Suchsel, Ausmalbilder und kleine Spiele – kostenlos. So lernst du die Bildungsmanufaktur kennen.</p></div>
 <img src="/assets/img/winkt.webp" alt="" width="130"></div></section>
-<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div></div></section>
+<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box('Mehr Gratis-Material?', 'Melde dich an: Du bekommst vier Waldtier-Arbeitsblätter als Willkommensgeschenk und danach neue Freebies zuerst – etwa einmal im Monat.')}</div></section>
 '''
 page('gratis.html', 'Kostenloses Unterrichtsmaterial – gratis als PDF',
      'Kostenloses Unterrichtsmaterial zum Ausdrucken: Suchsel, Ausmalbilder, Rätsel und kleine Spiele für die Grundschule und Klasse 5 bis 10 – ohne Anmeldung als PDF.', body, 'Gratis')
