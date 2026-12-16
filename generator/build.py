@@ -418,8 +418,30 @@ def _rang(m):
     return (4 if m['preis'] >= 3 else 5, -m['preis'])
 EMPFOHLEN = sorted(P, key=_rang)
 
+def _pilltext(l):
+    # Anzahl am Ende ("Deutsch (19)") steht rechts in einer eigenen Spalte
+    mt = re.match(r'^(.*?)\s*\((\d+)\)$', l)
+    return f'<span class="t">{E(mt.group(1))}</span><span class="n">{mt.group(2)}</span>' if mt else f'<span class="t">{E(l)}</span>'
+
+
+ICONS = {
+    'Deutsch': '📖', 'Mathematik': '➗', 'Sachunterricht': '🔎', 'Verbraucherbildung': '🛒', 'Sport': '⚽',
+    'Ernährung & Gesundheit': '🍎', 'Weltkunde & Geschichte': '🌍', 'Englisch': '🇬🇧', 'Ethik & Religion': '🕊️',
+    'Klassenleben': '🤝', 'Naturwissenschaften': '🔬', 'Musik': '🎵', 'Französisch': '🇫🇷', 'Medien & Informatik': '💻', 'Kunst & Basteln': '🎨', 'Rätsel & Spiele': '🧩', 'Saison & Feste': '🎉',
+    'Arbeitsheft': '📘', 'Arbeitsblätter': '📝', 'Sparpaket': '🎁', 'Rätsel': '🧩', 'Spiele': '🎲',
+    'Ausmalbilder': '🖍️', 'Basteln & Deko': '✂️', 'Bewegung & Spiele': '🏃',
+    'weihnachten': '🎄', 'silvester': '🎆', 'winter': '❄️', 'herbst': '🍂', 'ostern': '🐣', 'muttertag': '💐',
+    'sommer': '☀️', 'schulstart': '🎒', 'tiere': '🐾', 'natur': '🌿', 'welt': '🌍', 'medien': '📱',
+    'geld': '💶', 'maerchen': '🏰', 'vertretung': '🗓️',
+}
+ICON_STANDARD = {'fach': '📚', 'art': '📄', 'thema': '⭐'}
+
+
 def opts(g, items):
-    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{E(l)}</button>' for v, l in items)
+    def ic(v):
+        if g not in ICON_STANDARD: return ''
+        return f'<span class="i" aria-hidden="true">{ICONS.get(v, ICON_STANDARD[g])}</span>'
+    return ''.join(f'<button type="button" class="pill" data-g="{g}" data-v="{E(v)}" aria-pressed="false">{ic(v)}{_pilltext(l)}</button>' for v, l in items)
 
 fach_opts = [(f, f'{f} ({FANZ[f]})') for f, _, _ in FAECHER if f in FANZ]
 
