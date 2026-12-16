@@ -12,6 +12,21 @@ E = html.escape
 
 from katalog import laden, euro, SCHUL_FAKTOR, THEMEN
 P = laden()
+# Aktuelle Angaben von den eduki-Materialseiten (Umfang und Format), abgelesen am Stand-Datum in der Datei
+_EDUKI_DATEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'eduki_umfang_format.json')
+if os.path.exists(_EDUKI_DATEN):
+    _ed = json.load(open(_EDUKI_DATEN, encoding='utf-8'))['materialien']
+    for _m in P:
+        _d = _ed.get(_m['eduki'], {})
+        if _d.get('umfang') and 'Seite' in _d['umfang'] and 'Seite' in _m['umfang']:
+            _m['umfang'] = _d['umfang']
+        _m['format'] = _d.get('format') or 'PDF'
+else:
+    for _m in P: _m['format'] = 'PDF'
+
+
+def mit_praesi(m):
+    return bool(re.search(r'(?i)power ?point|pptx?|präsentation', m['format']))
 BY = {m['eduki']: m for m in P}
 
 import re as _re
@@ -291,7 +306,7 @@ def card(m):
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
-<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}<span class="seiten">{E(umfang_kurz(m))}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
+<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}<span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
 <div class="foot">{price}{act}</div></div>
@@ -557,7 +572,7 @@ for m in P:
 <label><input type="radio" name="lizenz" value="Einzellizenz" checked><span><span class="n">Einzellizenz</span><span class="d">Für dich und deine eigenen Klassen</span></span><span class="p">{euro(m["preis"])}</span></label>
 <label><input type="radio" name="lizenz" value="Schullizenz"><span><span class="n">Schullizenz</span><span class="d">Für alle Lehrkräfte deiner Schule</span></span><span class="p">{euro(m["schul"])}</span></label>
 </fieldset>
-<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button type="button" class="btn" data-add="{m['id']}">In den Warenkorb</button><span class="small muted">Sofort-Download als PDF nach dem Kauf</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button type="button" class="btn" data-add="{m['id']}">In den Warenkorb</button><span class="small muted">Sofort-Download {'als PDF und Präsentation' if mit_praesi(m) else 'als PDF'} nach dem Kauf</span></div>
 <p class="small muted" style="margin:0">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>'''
     ticks = ''.join(f'<li>{E(t)}</li>' for t in x['ticks']) if x else ''
     bausteine = ''
@@ -571,7 +586,7 @@ for m in P:
         details = ''
     else:
         zeilen = [('Klasse', m['stufe'].replace('Kl. ', '')), ('Fach', m['fach']), ('Materialart', m['art']),
-                  ('Umfang', umfang_kurz(m)), ('Format', 'PDF zum Ausdrucken'),
+                  ('Umfang', umfang_kurz(m)), ('Format', m['format'] + (' zum Ausdrucken' if m['format'] == 'PDF' else '')),
                   ('Lizenz', 'kostenlos für deinen Unterricht' if m['gratis'] else 'Einzel- oder Schullizenz')]
         details = '<div class="details"><h2>Produktdetails</h2><dl>' + ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in zeilen) + '</dl></div>'
     paket_html = ''
