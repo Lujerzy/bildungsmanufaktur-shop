@@ -261,7 +261,10 @@ def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekom
 def page(path, title, desc, body, active='', extra='', **kw):
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    open(full, 'w').write(head(title, desc, active, path, **kw) + body + extra + FOOT)
+    seite = head(title, desc, active, path, **kw) + body + extra + FOOT
+    # Interne Links direkt auf die Adressen ohne .html setzen (so stehen sie in der Sitemap)
+    seite = re.sub(r'(href="/[^"?#]*?)\.html(?=["?#])', r'\1', seite)
+    open(full, 'w').write(seite)
     if INDEXIEREN and path not in NICHT_INDEXIEREN:
         SITEMAP.append(adresse(path))
 
@@ -333,6 +336,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <h1>Unterrichts&shy;material <span>mit Köpfchen</span></h1>
 <p class="lead">Heute Abend kaufen, morgen früh kopieren: durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 10 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
 <div class="hero-btns"><a class="btn" href="/materialien.html">Materialien entdecken</a><a class="btn light" href="/gratis.html">Gratis-Material</a></div>
+<p style="margin:14px 0 0"><a href="/fuer-klassenlehrkraefte.html"><b>Für Klassenlehrkräfte:</b> Kennenlernen, Klassenleben, Vertretung →</a></p>
 <ul class="stickers"><li style="background:var(--gelb)">Sofort als PDF</li><li style="background:var(--tuerkis)">★ ★★ ★★★ differenziert</li><li style="background:var(--pink)">Immer mit Lösungen</li></ul>
 </div>
 <div class="collage" aria-hidden="true">
@@ -351,6 +355,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="grid3">
 <a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
 <a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
+<a class="stufe" href="/fuer-klassenlehrkraefte.html" style="background:var(--gelb)"><span class="big-num" style="color:var(--petrol)">KL</span><b>Klassenlehrkräfte</b><span>Kennenlernen, Klassenrat, Vertretungsstunde und die letzte Stunde vor den Ferien – fertig zum Ausdrucken.</span></a>
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
@@ -360,7 +365,8 @@ body = f'''<section class="hero dots"><div class="wrap">
 
 <section class="sec" id="themen"><div class="wrap themen-box">
 <div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
-<div class="themen">{themen_html}</div></div>
+<div class="themen">{themen_html}</div>
+<p style="margin:18px 0 0"><b>Ratgeber:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a></p></div>
 <img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
 
@@ -441,6 +447,14 @@ page('index.html', 'Bildungsmanufaktur – Unterrichtsmaterial für Klasse 1 bis
                    'publisher': {'@id': BASE + '/#org'}}]}))
 
 # ---------------- Materialien ----------------
+# Eigene Suchtexte (höchstens 155 Zeichen, ganze Sätze) für Weltreisen, die sonst mitten im Satz abbrächen
+META_TEXT = {
+    '2604178': '18 Seiten zu Chinesischem Neujahr: Festessen, Parade, Laternenfest und Mondkalender. Aufgaben für Klasse 5/6, mit Lösungen und Quellenblatt.',
+    '2604199': 'Frühlingsfest-Weltreise für Klasse 7/8: Mondkalender, Reisewelle Chunyun und Quellenvergleich. 19 Seiten mit Lösungen und Quellenblatt.',
+    '2603964': 'Silvester-Weltreise für Klasse 5/6: Bräuche in Madrid, Edinburgh, Tokio und Rio vergleichen. 18 Seiten mit Lösungen, Quiz und Rätseln.',
+    '2604136': 'Silvester-Weltreise für Klasse 7/8: Quellen prüfen, Ortszeiten mit UTC berechnen, Reportage schreiben. 17 Seiten mit Lösungen.',
+}
+assert all(len(t) <= 155 for t in META_TEXT.values())
 # Reihenfolge „Empfohlen“: Highlights, Pakete, Arbeitshefte, aktuelle Saison, Rest nach Preis, Gratis zuletzt
 import datetime as _dt
 _monat = _dt.date.today().month
@@ -670,7 +684,8 @@ for m in P:
         {'@type': 'ListItem', 'position': 3, 'name': m['fach'], 'item': adresse(fach_url(m['fach'])[1:])},
         {'@type': 'ListItem', 'position': 4, 'name': m['titel'], 'item': adresse(pfad)}]}
     fs = FACH_IM_SATZ.get(m['fach'], m['fach'])
-    page(pfad, seitentitel(m), kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}"), body, 'Materialien', bild=m['og'], og_typ='product',
+    meta = META_TEXT.get(m['eduki']) or kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}")
+    page(pfad, seitentitel(m), meta, body, 'Materialien', bild=m['og'], og_typ='product',
          daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
 
 # ---------------- Fach-, Klassen- und Paketseiten ----------------
@@ -697,7 +712,7 @@ FACH_TEXT = {
 FACH_KURZ = {'Mathematik': 'Mathe'}
 
 
-def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', filter_link=None, bild='zeigt.webp'):
+def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', filter_link=None, bild='zeigt.webp', extra=''):
     liste = sorted(liste, key=_rang)
     fl = f'<p style="margin-top:6px"><a href="{filter_link}">Im Shop weiter filtern und durchsuchen</a></p>' if filter_link else ''
     kr = ''.join(f'<a href="{u}">{E(t)}</a> › ' for t, u in krumen)
@@ -705,7 +720,7 @@ def landing(pfad, titel, h1, intro, liste, krumen, desc, aktiv='Materialien', fi
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › {kr}<span>{E(titel)}</span></nav>
 <h1>{h1}</h1><p class="lead">{intro}</p>{fl}</div>
 <img src="/assets/img/{bild}" alt="" width="120"></div></section>
-<section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
+{extra}<section class="sec"><div class="wrap"><p style="margin:0 0 18px;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px">{len(liste)} {"Material" if len(liste) == 1 else "Materialien"}</p>
 <div class="cards">{''.join(card(m) for m in liste)}</div></div></section>
 <section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern(ohne='/' + pfad)}'''
@@ -774,17 +789,107 @@ THEMA_TEXT = {
     'maerchen': 'Märchen in der Grundschule: Lapbook zu Merkmalen und Figuren und Rätsel zu den Grimm-Märchen.',
     'vertretung': 'Für Vertretungsstunden: Notfallmappen mit fertigen Stunden und Rätselpakete, die ohne Vorbereitung funktionieren.',
 }
+def _lk(m):
+    return f'<a href="/material/{m["id"]}"><b>{E(m["titel"])}</b></a>'
+
+
+THEMA_EXTRA = {
+    'silvester': f'''<section class="sec"><div class="wrap desc"><h2>Welche Silvester-Weltreise passt zu meiner Klasse?</h2>
+<p>{_lk(BY['2603964'])} (Klasse 5/6): Die Klasse reist nach Madrid, Edinburgh, Tokio und Rio und vergleicht Bräuche. Einfache Sprache, gelöste Beispiele und Satzanfänge helfen beim Einstieg.</p>
+<p>{_lk(BY['2604136'])} (Klasse 7/8): Die Klasse plant eine Silvestersendung, prüft Quellen und rechnet Ortszeiten mit UTC. Das passt zu Klassen, die schon selbstständig mit Texten und Quellen arbeiten.</p>
+<p>Mehr Ideen für die letzten Schultage findest du im <a href="/ratgeber/silvester.html">Ratgeber: Silvester im Unterricht</a>. Das Frühlingsfest in China behandelt der <a href="/ratgeber/fruehlingsfest.html">Ratgeber zum Chinesischen Neujahr</a>.</p></div></section>
+''',
+    'ostern': '''<section class="sec"><div class="wrap desc"><p>Ideen für die Zeit vor und nach den Osterferien: <a href="/ratgeber/ostern.html">Ratgeber: Ostern im Unterricht</a>.</p></div></section>
+''',
+}
 for k, n in THEMEN_AKTIV:
     liste = [m for m in P if k in m['themen']]
     intro = THEMA_TEXT.get(k, f'Unterrichtsmaterial zum Thema {n} als PDF.')
     landing(thema_url(k)[1:], n, f'{E(n)}: Unterrichtsmaterial &amp; Ideen', E(intro), liste,
-            [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?thema={k}', bild=THEMA_LAMPI.get(k, 'zeigt.webp'))
+            [('Materialien', '/materialien.html')], intro, filter_link=f'/materialien.html?thema={k}', bild=THEMA_LAMPI.get(k, 'zeigt.webp'),
+            extra=THEMA_EXTRA.get(k, ''))
 
 landing('sparpakete.html', 'Sparpakete', 'Sparpakete: ganze Reihen günstiger',
         'Alle Module einer Reihe zusammen – günstiger als einzeln. Für Verbraucherbildung, Ernährung, Sport, Sachunterricht, Klassenleben und die Weihnachtszeit.',
         [m for m in P if m['art'] == 'Sparpaket'], [('Materialien', '/materialien.html')],
         'Sparpakete mit Unterrichtsmaterial als PDF: ganze Reihen zu Verbraucherbildung, Ernährung, Sport, Sachunterricht und Weihnachten – günstiger als einzeln.',
         aktiv='Sparpakete', filter_link='/materialien.html?art=Sparpaket')
+
+# ---------------- Ratgeberseiten (saisonale Ideen mit Links auf passende Materialien) ----------------
+RATGEBER = {
+    'silvester': dict(
+        titel='Silvester im Unterricht: Ideen für die letzten Schultage',
+        desc='Ideen für Silvester im Unterricht: Rätsel, Basteln, Weltreisen und Glücksbringer für Klasse 1 bis 8. Mit gratis Material für die letzte Stunde.',
+        intro='Die letzten Schultage vor den Weihnachtsferien und der Wiedereinstieg im Januar brauchen Aufgaben, die ohne lange Vorbereitung klappen. Silvester bietet dafür viel: Rätsel, Basteln, Bräuche aus aller Welt und ein Blick auf das neue Jahr.',
+        abschnitte=[
+            ('Klasse 1 bis 4: Rätsel, Basteln und Glück', [
+                'Jüngere Kinder arbeiten gern an Aufgaben, die sich abhaken lassen. Ein Rätselheft mit Lösungen eignet sich für Freiarbeit oder eine Vertretungsstunde. Glücksbringer wie Kleeblatt, Hufeisen und Marienkäfer lassen sich ausmalen, ausschneiden und stecken. Für eine Klassenfeier gibt es Tischdeko zum Basteln.']),
+            ('Klasse 3 bis 8: Bräuche in aller Welt vergleichen', [
+                'Zwölf Trauben in Spanien, Glockenschläge in Japan, ein ganz anderer Termin in China: Silvester zeigt gut, dass Feste überall anders aussehen. Die Silvester-Weltreisen gibt es für Klasse 3/4, 5/6 und 7/8. Sie unterscheiden sich im Anspruch: In Klasse 5/6 wird verglichen, in Klasse 7/8 geht es um Quellen und Ortszeiten.',
+                'Tipp: Lass die Kinder zuerst raten, wo das neue Jahr zuerst beginnt, und dann mit Karte oder Zeitzonen nachprüfen.']),
+            ('Gratis für die letzte Stunde', [
+                'Für die letzte Stunde vor den Ferien gibt es zwei kostenlose Materialien: neun Silvester-Rätsel für Klasse 5/6 und ein Mini-Heft zum Feuerwerk für Klasse 7/8 mit Flammenfärbung, Sicherheit und Pro und Kontra.']),
+            ('Blick nach vorn: Zeitkapsel', [
+                'Zum Jahreswechsel passt eine Zeitkapsel: Die Kinder halten Erinnerungen und Wünsche fest und schreiben an ihr zukünftiges Ich. Öffnen lässt sie sich zum nächsten Jahreswechsel.']),
+        ],
+        ids=['2563316', '2602987', '2603052', '2442083', '2603964', '2604136', '2489934', '2490669', '2599371'],
+        mehr=('/thema/silvester.html', 'Alle Materialien zu Silvester & Neujahr')),
+    'fruehlingsfest': dict(
+        titel='Chinesisches Neujahr im Unterricht: Ideen für Klasse 5 bis 8',
+        desc='Frühlingsfest und Chinesisches Neujahr im Unterricht: Mondkalender, Bräuche und Quellenarbeit für Klasse 5 bis 8, mit fertigen Weltreise-Heften.',
+        intro='Das Frühlingsfest, bei uns meist Chinesisches Neujahr genannt, fällt 2027 auf den 6. Februar. Es ist das wichtigste Fest in China und wird auch in Hongkong und in chinesischen Gemeinden auf der ganzen Welt gefeiert. Im Unterricht verbindet es Erdkunde, Mathematik und Sprache.',
+        abschnitte=[
+            ('Warum das Datum jedes Jahr wechselt', [
+                'Das Fest richtet sich nach dem Mondkalender und liegt deshalb jedes Jahr an einem anderen Tag, zwischen Ende Januar und Mitte Februar. Das ist ein guter Einstieg: Die Kinder vergleichen ihren Kalender mit dem Mondkalender und suchen Gründe für den Unterschied.']),
+            ('Klasse 5/6: Das Fest erleben', [
+                'In der Weltreise für Klasse 5/6 reisen die Kinder mit Lin von Peking über Guangzhou und San Francisco nach Hongkong. Sie lernen Festessen am Vorabend, Besuche, gute Wünsche, Parade und Laternenfest kennen.']),
+            ('Klasse 7/8: Daten und Quellen prüfen', [
+                'Die Reisewelle Chunyun gilt als größte jährliche Reisebewegung der Welt. Im Heft für Klasse 7/8 geht es um die Frage, was die Zahlen genau messen: Fahrten oder Personen. Die Klasse liest Diagramme mit und ohne Nullpunkt und vergleicht Quellen zu Hongkong und San Francisco.']),
+            ('Genau formulieren', [
+                'Wichtig im Unterricht: nicht „die Chinesen feiern …“, sondern genau sagen, wer wo wie feiert. Beide Hefte üben das mit Satzanfängen und Beispielen. So bleiben Aussagen über ein Fest richtig und fair.']),
+        ],
+        ids=['2604178', '2604199', '2437573', '2442036'],
+        mehr=('/thema/silvester.html', 'Alle Materialien zu Silvester & Neujahr')),
+    'ostern': dict(
+        titel='Ostern im Unterricht: Ideen für die Grundschule',
+        desc='Ostern im Unterricht der Grundschule: Suchsel in drei Niveaus, Frühling und ein guter Einstieg nach den Osterferien. Ideen mit fertigem Material.',
+        intro='Ostersonntag ist 2027 am 28. März. Die Wochen vor den Osterferien und die ersten Tage danach lassen sich gut mit kleinen, fertigen Aufgaben füllen. Hier sind Ideen, die ohne lange Vorbereitung funktionieren.',
+        abschnitte=[
+            ('Vor den Ferien: Suchsel in drei Niveaus', [
+                'Ein Suchsel in drei Schwierigkeitsstufen passt zu jeder Lerngruppe: Alle Kinder arbeiten am gleichen Thema, aber auf ihrem Niveau. Das eignet sich für Freiarbeit, Wochenplan oder eine Vertretungsstunde. Es gibt Suchsel zu Ostern und zu Frühling.',
+                'Tipp: Lass die gefundenen Wörter in Sätzen verwenden. So wird aus dem Rätsel eine Schreibaufgabe.']),
+            ('Gespräch über Bräuche', [
+                'Nicht alle Kinder feiern Ostern. Frag deshalb offen: „Was machst du in den freien Tagen?“ Sammelt Bräuche an der Tafel, zum Beispiel Eier färben, Osterfeuer oder Nestersuche, und lasst auch andere Frühlingsfeste zu.']),
+            ('Nach den Osterferien: sanfter Wiedereinstieg', [
+                'Nach den Ferien helfen Erzählrunden und ein Spiel, wieder in der Klasse anzukommen. Der Steckbrief mit Spiel für die Grundschule ist dafür gemacht. Tipp: erst erzählen lassen, dann mit dem Stoff beginnen.']),
+        ],
+        ids=['1926532', '1940860', '1954502'],
+        mehr=('/thema/ostern.html', 'Alle Materialien zu Frühling & Ostern')),
+}
+RATGEBER_DATUM = '2026-12-16'
+for _slug, _r in RATGEBER.items():
+    _pfad = f'ratgeber/{_slug}.html'
+    _abs = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) for h, ts in _r['abschnitte'])
+    _karten = ''.join(card(BY[i]) for i in _r['ids'])
+    _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <span>{E(_r['titel'])}</span></nav>
+<h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
+<img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
+<section class="sec"><div class="wrap desc">{_abs}</div></section>
+<section class="sec"><div class="wrap"><h2>Passende Materialien</h2>
+<div class="cards">{_karten}</div>
+<p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
+<section class="sec"><div class="wrap">{nl_box()}</div></section>
+{stoebern()}"""
+    _ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', 'headline': _r['titel'], 'description': _r['desc'], 'inLanguage': 'de', 'datePublished': RATGEBER_DATUM,
+         'url': adresse(_pfad), 'author': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'publisher': {'@id': BASE + '/#org'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Materialien', 'item': adresse('materialien.html')},
+            {'@type': 'ListItem', 'position': 3, 'name': _r['titel'], 'item': adresse(_pfad)}]}]}
+    assert len(_r['desc']) <= 160, _slug
+    page(_pfad, _r['titel'], _r['desc'], _body, 'Materialien', daten=jsonld(_ld))
 
 # ---------------- Warenkorb ----------------
 katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis']}
