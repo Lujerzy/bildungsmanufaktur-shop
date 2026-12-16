@@ -75,6 +75,8 @@ FAECHER = [('Deutsch', 'feder_tinte.webp', '#FBE1DF'), ('Mathematik', 'geodreiec
            ('Weltkunde & Geschichte', 'globus.webp', '#DFE8F8'), ('Englisch', 'sprechblase.webp', '#ECE3F8'),
            ('Ethik & Religion', 'denkblase.webp', '#FFF0CC'), ('Klassenleben', 'abzeichen.webp', '#DAF0F2'),
            ('Kunst & Basteln', 'farbpalette_pinsel.webp', '#FADDE8'), ('Rätsel & Spiele', 'puzzle.webp', '#DDF2E5'),
+           ('Naturwissenschaften', 'liest.webp', '#DDF2E5'), ('Musik', 'winkt.webp', '#ECE3F8'),
+           ('Französisch', 'sprechblase.webp', '#DFE8F8'), ('Medien & Informatik', 'tablet.webp', '#DAF0F2'),
            ('Saison & Feste', 'buecherstapel.webp', '#FBE1DF')]
 FANZ = {}
 for _m in P: FANZ[_m['fach']] = FANZ.get(_m['fach'], 0) + 1
@@ -604,6 +606,10 @@ FACH_TEXT = {
     'Klassenleben': 'Material für das Klassenleben: Kennenlernen zum Schulstart, Geburtstagskalender, Steckbriefe, Wichteln, Urkunden, Jahresrückblick und Material zum Schuljahresende – für Klassenlehrkräfte von Klasse 1 bis 10.',
     'Kunst & Basteln': 'Ausmalbilder, Mandalas und Bastelvorlagen für die Grundschule: zu Herbst, Halloween, Weihnachten, Silvester, Muttertag und Vatertag – oft in mehreren Schwierigkeitsstufen.',
     'Rätsel & Spiele': 'Rätsel und Spiele für den Unterricht: Suchsel, Kreuzworträtsel, Labyrinthe, Bingo, Merkspiele, Logicals und Escape-Spiele – für Vertretungsstunden, Freiarbeit und die letzte Stunde vor den Ferien.',
+    'Naturwissenschaften': 'Biologie, Chemie und Physik für Klasse 5 bis 10: Ökologie, Genetik, Immunsystem, Herz und Kreislauf, Experimente und Detektiv-Fälle – mit Heft, Präsentation und Lösungen.',
+    'Musik': 'Musik-Material für Grundschule und Klasse 5/6: Weihnachtslieder an Stationen, Rhythmus, Takt und Notenwerte – mit Lösungen und sofort einsetzbar.',
+    'Französisch': 'Französisch-Arbeitsblätter für Klasse 6 bis 8: Feste, Wortschatz und kleine Werkstätten – zum Üben und Wiederholen.',
+    'Medien & Informatik': 'Material zu Medien, Informatik und KI für Klasse 7 bis 10: Künstliche Intelligenz verstehen, Wissensfilme und digitale Welt – mit Lösungen.',
     'Saison & Feste': 'Große Pakete für Advent und Weihnachten: Adventskalender mit Mini-Spielen und Weihnachtspakete mit vielen Ideen für die Grundschule und Klasse 5 bis 8.',
 }
 FACH_KURZ = {'Mathematik': 'Mathe'}

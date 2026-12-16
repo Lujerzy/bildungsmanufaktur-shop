@@ -86,8 +86,12 @@ FIX = {
     '2442083': ('Weltkunde & Geschichte', '3/4', 'Arbeitsblätter'),
 }
 STUFE_FIX.update({k: v[1] for k, v in FIX.items()})
+# 16.12.: alle übrigen eduki-Angebote übernommen; Fach und Klassen aus den eduki-Angaben (Kategorie, Klassenstufen)
+import json as _json
+NEU = _json.load(open(os.path.join(HIER, 'zuordnung_neu.json'), encoding='utf-8'))
+
 # Nicht mehr im Shop anzeigen (bei eduki offline, 16.11.) – Dateien bleiben für ältere Pakete erhalten
-VERSTECKT = {'1938314', '1942516', '1947137', '1949562', '1958321', '2213674'}
+VERSTECKT = {'1949562', '2213674'}  # 16.12.: die vier Gratis-Suchsel sind auf eduki wieder online (gratis) und daher wieder sichtbar
 
 SEK_REIHEN = ('Erste eigene Wohnung', 'Versicherungen', 'Endlich 18', 'Werbung', 'Führerschein', 'Ausbildung')
 
@@ -108,7 +112,8 @@ FACH_REGELN = [
 FACH_TINT = {'Verbraucherbildung': '#FFF0CC', 'Sport': '#DAF0F2', 'Englisch': '#ECE3F8', 'Mathematik': '#DFE8F8',
              'Ernährung & Gesundheit': '#FADDE8', 'Ethik & Religion': '#FFF0CC', 'Weltkunde & Geschichte': '#DFE8F8',
              'Sachunterricht': '#DDF2E5', 'Deutsch': '#FBE1DF', 'Klassenleben': '#ECE3F8', 'Rätsel & Spiele': '#DDF2E5',
-             'Kunst & Basteln': '#FADDE8', 'Saison & Feste': '#FBE1DF'}
+             'Kunst & Basteln': '#FADDE8', 'Saison & Feste': '#FBE1DF', 'Naturwissenschaften': '#DDF2E5',
+             'Musik': '#ECE3F8', 'Französisch': '#DFE8F8', 'Medien & Informatik': '#DAF0F2'}
 
 # Themen (zusätzlich zu Stufe und Fach). Ein Material kann mehrere Themen haben.
 # (Adresse, Name, Suchmuster im Titel). Reihenfolge = Reihenfolge im Filter.
@@ -149,6 +154,8 @@ def stufe_von(id_, t):
             s = f'{m.group(1)}/{m.group(2)}' if int(m.group(2)) - int(m.group(1)) == 1 else f'{m.group(1)}–{m.group(2)}'
         elif (m := re.search(r'(?:Kl\.|Klasse)\s*(\d+)', t)):
             s = m.group(1)
+        elif id_ in NEU and NEU[id_]['stufe']:
+            s = NEU[id_]['stufe']
         elif any(r in t for r in SEK_REIHEN) or 'eigene Wohnung' in t:
             s = '9/10'
         else:
@@ -184,6 +191,9 @@ def laden(alle=False):
         stufe, st = stufe_von(eid, titel)
         seiten = int(re.match(r'\d+', umfang).group()) if 'Seite' in umfang else 0
         art = art_von(titel, umfang, seiten, fach)
+        if eid in NEU and eid not in FIX:
+            fach = NEU[eid]['fach']
+            art = art_von(titel, umfang, seiten, fach)
         if eid in FIX: fach, art = FIX[eid][0], FIX[eid][2]
         slug = slugify(re.sub(r'\s*\|\s*Grundschule$', '', titel))
         while slug in slugs: slug += '-2'
