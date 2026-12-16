@@ -59,6 +59,7 @@ export default {
     const url = new URL(req.url);
     const teile = url.pathname.split('/').filter(Boolean);
     if (teile[0] === 'api' && teile[1]) return api(req, env, teile[1]);
+    if (teile[0] === 'verwaltung' && (teile[1] === 'upload' || teile[1] === 'archivieren')) return hochladen(req, env, url, teile[1]);
     if (teile[0] === 'd' && teile[1]) {
       const s = await sitzung(env, teile[1]);
       if (!s) return seite('Nicht gefunden', '<h1>Dieser Download-Link ist ungültig.</h1><p>Bitte prüfe den Link aus deiner E-Mail oder schreib mir.</p>', 404);
@@ -127,10 +128,73 @@ async function datei(env, key) {
   if (!o) return seite('Fehlt', '<h1>Diese Datei wird gerade aktualisiert.</h1><p>Bitte schreib mir kurz, ich schicke sie dir direkt.</p>', 404);
   const h = new Headers();
   o.writeHttpMetadata(h);
-  h.set('content-type', key.endsWith('.pdf') ? 'application/pdf' : key.endsWith('.zip') ? 'application/zip' : 'application/octet-stream');
+  h.set('content-type', (ARTEN[endung(key)] || [])[0] || 'application/octet-stream');
   h.set('content-disposition', `attachment; filename="${key.split('/').pop().replace(/"/g, '')}"`);
   h.set('cache-control', 'private, no-store');
   return new Response(o.body, { headers: h });
+}
+
+// Kaufdateien tauschen (nur aktiv, solange das Secret UPLOAD_SECRET gesetzt ist).
+// Nur Aufrufe von eduki.com (Lukas' eigene Materialien), nur Schlüssel "<eduki-id>_<name>.<endung>" für bekannte Materialien ohne feste Dateiliste.
+// /verwaltung/upload: legt die Datei ab; eine vorhandene gleichen Namens wird vorher nach archiv/<datum>/<key> kopiert.
+// /verwaltung/archivieren: kopiert eine alte Datei nach archiv/<datum>/<key> und nimmt sie erst danach (Größe geprüft) aus der Auslieferung. Gelöscht wird nie ohne Sicherung.
+const UPLOAD_ORIGIN = 'https://eduki.com';
+const corsUpload = { 'access-control-allow-origin': UPLOAD_ORIGIN, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, x-bm-upload, x-sha256', 'access-control-max-age': '600', vary: 'origin' };
+const jsonUpload = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', ...corsUpload } });
+const hexU = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+// erlaubte Dateiarten: Endung -> [Inhaltstyp, Anfangsbytes]
+const ARTEN = {
+  pdf: ['application/pdf', [0x25, 0x50, 0x44, 0x46, 0x2d]],
+  docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', [0x50, 0x4b, 0x03, 0x04]],
+  pptx: ['application/vnd.openxmlformats-officedocument.presentationml.presentation', [0x50, 0x4b, 0x03, 0x04]],
+  xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', [0x50, 0x4b, 0x03, 0x04]],
+  zip: ['application/zip', [0x50, 0x4b, 0x03, 0x04]],
+};
+const endung = (k) => (k.match(/\.([A-Za-z0-9]+)$/) || [])[1]?.toLowerCase();
+async function gleich(a, b) {
+  const [x, y] = await Promise.all([a, b].map((v) => crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v)))));
+  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : hexU(x) === hexU(y);
+}
+async function hochladen(req, env, url, aktion) {
+  if (!env.UPLOAD_SECRET || String(env.UPLOAD_SECRET).length < 32) return new Response('Nicht gefunden', { status: 404 });
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsUpload });
+  if (req.method !== 'POST') return jsonUpload({ fehler: 'nur POST' }, 405);
+  if (req.headers.get('origin') !== UPLOAD_ORIGIN) return jsonUpload({ fehler: 'Herkunft' }, 403);
+  if (!(await gleich(req.headers.get('x-bm-upload') || '', env.UPLOAD_SECRET))) return jsonUpload({ fehler: 'Zugang' }, 403);
+  const key = url.searchParams.get('key') || '';
+  const m = key.match(/^(\d{5,9})_[^\/\\\x00-\x1f\x7f]{1,180}\.([A-Za-z0-9]{2,5})$/);
+  if (!m || !ARTEN[endung(key)]) return jsonUpload({ fehler: 'Schlüssel' }, 400);
+  const id = m[1];
+  if (!Object.hasOwn(MANIFEST.titel, id)) return jsonUpload({ fehler: 'unbekanntes Material' }, 400);
+  if (Object.hasOwn(MANIFEST.dateien, id)) return jsonUpload({ fehler: 'Material hat feste Dateiliste, braucht Veröffentlichung' }, 409);
+  const archivKey = `archiv/${new Date().toISOString().slice(0, 10)}/${key}`;
+  if (aktion === 'archivieren') {
+    const alt = await env.BUCKET.get(key);
+    if (!alt) return jsonUpload({ fehler: 'Datei nicht vorhanden' }, 404);
+    const groesse = alt.size;
+    if (!(await env.BUCKET.head(archivKey))) await env.BUCKET.put(archivKey, alt.body, { httpMetadata: alt.httpMetadata });
+    else await alt.body.cancel();
+    const kopie = await env.BUCKET.head(archivKey);
+    if (!kopie || kopie.size !== groesse) return jsonUpload({ fehler: 'Sicherung unvollständig, nichts entfernt' }, 500);
+    await env.BUCKET.delete(key);
+    return jsonUpload({ key, archiviert: archivKey, groesse });
+  }
+  const daten = await req.arrayBuffer();
+  if (daten.byteLength < 100 || daten.byteLength > 100 * 1024 * 1024) return jsonUpload({ fehler: 'Größe' }, 400);
+  const kopf = new Uint8Array(daten, 0, 5);
+  if (!ARTEN[endung(key)][1].every((b, i) => kopf[i] === b)) return jsonUpload({ fehler: 'Dateiinhalt passt nicht zur Endung' }, 400);
+  const sha = hexU(await crypto.subtle.digest('SHA-256', daten));
+  const soll = (req.headers.get('x-sha256') || '').toLowerCase();
+  if (soll && soll !== sha) return jsonUpload({ fehler: 'Prüfsumme', sha }, 400);
+  let archiviert = null;
+  const alt = await env.BUCKET.get(key);
+  if (alt) {
+    archiviert = archivKey;
+    if (!(await env.BUCKET.head(archivKey))) await env.BUCKET.put(archivKey, alt.body, { httpMetadata: alt.httpMetadata });
+    else await alt.body.cancel();
+  }
+  const neu = await env.BUCKET.put(key, daten, { httpMetadata: { contentType: ARTEN[endung(key)][0] }, customMetadata: { sha256: sha, quelle: 'eduki' } });
+  return jsonUpload({ key, groesse: neu.size, sha256: sha, archiviert });
 }
 
 // ======================= Shop-API (früher Netlify Functions) =======================
