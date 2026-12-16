@@ -261,6 +261,25 @@ def vorschau(m, klein=False):
     return []
 
 
+def umfang_kurz(m):
+    """Seitenangabe wie im Katalog; bei Paketen die Zahl der Materialien, die Käufer wirklich bekommen."""
+    if m['eduki'] in PAKETE:
+        n = len(PAKETE[m['eduki']])
+        return f'{n} Materialien' if n != 1 else '1 Material'
+    return m['umfang']
+
+
+def pakete_mit(m):
+    """Sichtbare Sparpakete, in denen dieses Material steckt, mit Einzelpreis-Summe."""
+    out = []
+    for pk, kinder in PAKETE.items():
+        if m['eduki'] in kinder and pk in BY and pk != m['eduki']:
+            p = BY[pk]
+            summe = round(sum(BY[k]['preis'] for k in kinder if k in BY), 2)
+            out.append((p, len(kinder), summe))
+    return sorted(out, key=lambda t: t[0]['preis'])
+
+
 def card(m):
     badge = 'Gratis' if m['gratis'] else m['badge']
     tags = m['st'].split() + (['gratis'] if m['gratis'] else []) + (['paket'] if m['art'] == 'Sparpaket' else []) + (['saison'] if m['saison'] else [])
@@ -272,7 +291,7 @@ def card(m):
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
-<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
+<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}<span class="seiten">{E(umfang_kurz(m))}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
 <div class="foot">{price}{act}</div></div>
@@ -529,7 +548,8 @@ for m in P:
                     hinweis = 'Die Probeseite als PDF stammt aus „' + E(BY[kind]['titel']) + '“.'
                     break
     knopf = f'<button type="button" class="btn small" data-probe="{probebild}" data-name="{E(m["id"])}">Probeseite als PDF</button>' if probebild else ''
-    probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span>{knopf}</div>'
+    teilen = f'<button type="button" class="btn small light" data-teilen data-titel="{E(m["titel"])}">Teilen</button>'
+    probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span><span class="knoepfe">{knopf}{teilen}</span></div>'
     if m['gratis']:
         kauf = f'<div class="info-box"><b>Kostenlos</b>Einfach herunterladen und loslegen – ohne Anmeldung.</div><p><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/{m["eduki"]}" rel="nofollow">Gratis herunterladen</a></p><div class="info-box" style="margin-top:14px"><b>Mehr davon?</b>Hol dir neue Freebies direkt ins Postfach.{nl_form()}</div>'
     else:
@@ -547,6 +567,22 @@ for m in P:
         bausteine = f'''<section class="white-band"><div class="wrap">
 <div class="bausteine"><h2>Das steckt drin</h2>{bs}<p class="small" style="margin:0">Dazu: Lernkontrolle, Lernweg, Wortbank, Leistungsnachweise zur Wahl, Klassenarbeit A/B sowie Lösungen, Handreichung und Korrekturbögen.</p></div>
 <div class="facts"><h2>Auf einen Blick</h2><dl>{facts}</dl></div></div></section>'''
+    if x:
+        details = ''
+    else:
+        zeilen = [('Klasse', m['stufe'].replace('Kl. ', '')), ('Fach', m['fach']), ('Materialart', m['art']),
+                  ('Umfang', umfang_kurz(m)), ('Format', 'PDF zum Ausdrucken'),
+                  ('Lizenz', 'kostenlos für deinen Unterricht' if m['gratis'] else 'Einzel- oder Schullizenz')]
+        details = '<div class="details"><h2>Produktdetails</h2><dl>' + ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in zeilen) + '</dl></div>'
+    paket_html = ''
+    if m['art'] != 'Sparpaket' and not m['gratis']:
+        boxen = []
+        for p, n, summe in pakete_mit(m)[:3]:
+            spar = round(summe - p['preis'], 2)
+            preis = f'<b>{euro(p["preis"])}</b>' + (f' <s>{euro(summe)}</s> <span class="spar">Du sparst {euro(spar)}</span>' if spar >= 0.5 else '')
+            boxen.append(f'<a class="paket-tipp" href="/material/{p["id"]}.html"><img src="{p["thumb"]}" alt="" loading="lazy"><span><span class="t">{E(p["titel"])}</span><span class="small muted">{n} Materialien im Paket</span><span class="pp">{preis}</span></span></a>')
+        if boxen:
+            paket_html = '<div class="pakete-mit"><h2>Auch im Sparpaket</h2>' + ''.join(boxen) + '</div>'
     passend = [p for p in P if p['id'] != m['id'] and p['fach'] == m['fach'] and set(p['st'].split()) & set(m['st'].split())][:4]
     kl = klassen_von(m)
     mehr = ''.join([f'<a class="btn small light" href="{fach_url(m["fach"])}">Alles für {E(m["fach"])}</a>']
@@ -564,6 +600,8 @@ for m in P:
 <p style="margin:0;font-size:18px;line-height:1.6">{E(x['text'] if x else (m['lead'] or m['info']))}</p>
 {kauf}
 {f'<ul class="ticks">{ticks}</ul>' if ticks else ''}
+{details}
+{paket_html}
 </div></div>
 {bausteine}
 {f'<section class="sec"><div class="wrap desc"><h2>Beschreibung</h2>{m["desc"]}</div></section>' if (m['desc'] and not x) else ''}

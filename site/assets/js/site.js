@@ -194,6 +194,15 @@
   }
 
   // Probeseite als PDF (Bild mit Wasserzeichen in eine A4-Seite)
+  document.querySelectorAll('[data-teilen]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      if (navigator.share) { navigator.share({ title: b.dataset.titel, url: url }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+        var alt = b.textContent; b.textContent = 'Link kopiert'; setTimeout(function () { b.textContent = alt; }, 2000);
+      });
+    });
+  });
   document.querySelectorAll('[data-probe]').forEach(function (b) {
     b.addEventListener('click', function () {
       var url = b.dataset.probe, name = b.dataset.name || 'Probeseite';
