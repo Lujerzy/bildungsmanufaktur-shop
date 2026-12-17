@@ -98,7 +98,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .card .cdots i{width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);opacity:.85}
 .card .cdots i.on{background:var(--orange)}
 .card .badge{position:absolute;top:-34px;left:0;font-family:"Fredoka",sans-serif;font-weight:700;font-size:14px;color:#fff;border-radius:8px;padding:4px 12px;line-height:1.3}
-.card .body{padding:20px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card p{margin:0;font-size:14px;color:var(--grey)}
 .card .body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.5em}
@@ -338,7 +338,7 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media (max-width:720px){.themen-lampi{display:none}}
 
 /* Seitenangabe auf Karten */
-.card .pic .seiten{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);white-space:nowrap;color:var(--ink);background:#fff;border-radius:6px;padding:3px 10px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:none}
+.card .pic .seiten{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);white-space:nowrap;color:var(--ink);background:#fff;border-radius:6px;padding:3px 10px;font-family:inherit;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:none}
 /* Produktdetails und Sparpaket-Hinweis */
 .details h2,.pakete-mit h2{font-size:22px;margin:6px 0 10px}
 .details dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 20px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px 20px;font-size:16px}
