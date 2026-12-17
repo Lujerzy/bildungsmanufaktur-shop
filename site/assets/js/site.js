@@ -39,7 +39,7 @@
   if (side) {
     var tg = side.querySelector('.ftoggle'); if (tg && window.matchMedia('(max-width:720px)').matches) tg.open = false;
     var params = new URLSearchParams(location.search);
-    var st = { stufe: params.get('stufe') || 'alle', preis: 'alle', fach: [], art: [], thema: [] };
+    var st = { stufe: params.get('stufe') || 'alle', preis: 'alle', fach: [], klasse: [], art: [], thema: [] };
     if (params.get('thema')) st.thema = params.get('thema').split(',').filter(Boolean);
     if (params.get('fach')) st.fach.push(params.get('fach'));
     if (params.get('art')) st.art.push(params.get('art'));
@@ -107,6 +107,7 @@
       var n = 0, passt = [];
       document.querySelectorAll('[data-grid] .card').forEach(function (c) {
         var ok = (st.stufe === 'alle' || c.dataset.stufe.split(' ').indexOf(st.stufe) >= 0) &&
+          (st.klasse.length === 0 || (c.dataset.klassen || '').split(' ').some(function (k) { return st.klasse.indexOf(k) >= 0; })) &&
           (st.thema.length === 0 || (c.dataset.thema || '').split(' ').some(function (t) { return st.thema.indexOf(t) >= 0; })) &&
           (st.fach.length === 0 || st.fach.indexOf(c.dataset.fach) >= 0) &&
           (st.preis === 'alle' || c.dataset.preis === st.preis) &&
@@ -139,7 +140,7 @@
         else { var i = st[g].indexOf(v); if (i >= 0) st[g].splice(i, 1); else st[g].push(v); }
         seite = 1; anwenden();
       }
-      if (ev.target.closest('[data-reset]')) { st = { stufe: 'alle', preis: 'alle', fach: [], art: [], thema: [] }; suche(''); }
+      if (ev.target.closest('[data-reset]')) { st = { stufe: 'alle', preis: 'alle', fach: [], klasse: [], art: [], thema: [] }; suche(''); }
     });
     anwenden();
   }

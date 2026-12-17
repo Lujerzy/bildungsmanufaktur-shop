@@ -119,7 +119,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .step .big-num{font-size:40px;-webkit-text-stroke:1.5px var(--ink);text-shadow:2px 2px 0 var(--ink)}
 .step p{margin:0}
 .nl-form{display:flex;flex-wrap:wrap;gap:12px}
-.nl-form input{flex:1 1 260px;font:inherit;padding:13px 18px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.nl-form input{flex:1 1 260px;font:inherit;padding:13px 18px;border:2px solid var(--ink);border-radius:14px;color:var(--ink)}
 .about{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
 .about .portrait{flex:0 1 300px;display:flex;justify-content:center}
 .about .portrait div{width:260px;height:260px;border-radius:50%;background:var(--beige);border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
@@ -131,6 +131,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .shop{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;padding-top:36px;padding-bottom:72px}
 .filters{flex:1 1 260px;max-width:320px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh-m);padding:22px;display:flex;flex-direction:column;gap:22px}
 .filters fieldset{border:none;margin:0;padding:0}
+.filters legend .li{margin-right:8px;font-size:20px}
 .filters legend{font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;margin-bottom:10px}
 .filters .opts{display:flex;flex-wrap:wrap;gap:8px}
 .filters .pill{font-family:"Balsamiq Sans",sans-serif;font-weight:700;font-size:14px;padding:0 12px;height:36px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -325,7 +326,7 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 
 .sortbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 .sortwahl{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
-.sortwahl select{font:inherit;font-size:15px;padding:8px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink)}
+.sortwahl select{font:inherit;font-size:15px;padding:8px 42px 8px 16px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M3 3l8 8 8-8' fill='none' stroke='%23262830' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px auto;cursor:pointer;border:2px solid var(--ink);border-radius:999px;color:var(--ink)}
 /* Themen (Startseite) */
 .themen{display:flex;flex-wrap:wrap;gap:12px}
 .thema{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;padding:10px 12px 10px 18px;border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-s);transition:transform .15s,box-shadow .15s}
@@ -360,7 +361,7 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .autor-box{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:#fff}
 .autor-box img{flex:0 0 64px;width:64px;height:64px;object-fit:contain;border-radius:50%;background:var(--beige)}
 .autor-box p{margin:0;font-size:15px;line-height:1.5}
-.nl-form select{flex:1 1 100%;font:inherit;padding:12px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+.nl-form select{flex:1 1 100%;font:inherit;padding:12px 44px 12px 16px;appearance:none;-webkit-appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M3 3l8 8 8-8' fill='none' stroke='%23262830' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:16px auto;cursor:pointer;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
 /* Filter: ruhige Liste – alle Einträge gleich hoch, eine Zeile, Anzahl rechts, lange Listen aufklappbar */
 .filters .opts.lang{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .filters .opts.lang .pill{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:40px;padding:0 14px;text-align:left;box-sizing:border-box}
