@@ -38,6 +38,27 @@
   var side = document.querySelector('[data-filters]');
   if (side) {
     var tg = side.querySelector('.ftoggle'); if (tg && window.matchMedia('(max-width:720px)').matches) tg.open = false;
+    if (tg) {
+      var mob = window.matchMedia('(max-width:720px)');
+      var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'fab-filter'; fab.textContent = '🔎 Filter';
+      var bg = document.createElement('div'); bg.className = 'sheet-bg';
+      var done = document.createElement('button'); done.type = 'button'; done.className = 'sheet-done'; done.textContent = 'Fertig';
+      tg.querySelector('.fbody').appendChild(done);
+      document.body.appendChild(bg); document.body.appendChild(fab);
+      function sheet(on) {
+        side.classList.toggle('sheet', on); document.body.classList.toggle('sheet-open', on); tg.open = on || !mob.matches;
+        if (on) side.scrollTop = 0;
+      }
+      fab.addEventListener('click', function () { sheet(true); });
+      bg.addEventListener('click', function () { sheet(false); });
+      done.addEventListener('click', function () { sheet(false); window.scrollTo({ top: document.querySelector('.results').getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' }); });
+      tg.querySelector('summary').addEventListener('click', function (ev) { if (side.classList.contains('sheet')) { ev.preventDefault(); sheet(false); } });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') sheet(false); });
+      var sichtbar = true;
+      function zeigen() { fab.classList.toggle('show', mob.matches && !sichtbar); }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; zeigen(); }).observe(side);
+      mob.addEventListener && mob.addEventListener('change', function () { sheet(false); zeigen(); });
+    }
     var params = new URLSearchParams(location.search);
     var st = { stufe: params.get('stufe') || 'alle', preis: 'alle', fach: [], klasse: [], art: [], thema: [] };
     if (params.get('thema')) st.thema = params.get('thema').split(',').filter(Boolean);
