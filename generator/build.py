@@ -370,7 +370,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="themen"><div class="wrap themen-box">
 <div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
 <div class="themen">{themen_html}</div>
-<p style="margin:18px 0 0"><b>Ratgeber:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a></p></div>
+<p style="margin:18px 0 0"><b>Ratgeber:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a></p></div>
 <img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
 
@@ -804,6 +804,12 @@ THEMA_EXTRA = {
 <p>{_lk(BY['2604136'])} (Klasse 7/8): Die Klasse plant eine Silvestersendung, prüft Quellen und rechnet Ortszeiten mit UTC. Das passt zu Klassen, die schon selbstständig mit Texten und Quellen arbeiten.</p>
 <p>Mehr Ideen für die letzten Schultage findest du im <a href="/ratgeber/silvester.html">Ratgeber: Silvester im Unterricht</a>. Das Frühlingsfest in China behandelt der <a href="/ratgeber/fruehlingsfest.html">Ratgeber zum Chinesischen Neujahr</a>.</p></div></section>
 ''',
+    'vertretung': '''<section class="sec"><div class="wrap desc"><p>Tipps zum Ablauf und welche Mappe zu welcher Klasse passt: <a href="/ratgeber/vertretungsstunde.html">Ratgeber: Vertretungsstunde ohne Vorbereitung</a>.</p></div></section>
+''',
+    'winter': '''<section class="sec"><div class="wrap desc"><p>Ideen für Januar und Februar nach Klassenstufe: <a href="/ratgeber/winter.html">Ratgeber: Winter im Unterricht</a>.</p></div></section>
+''',
+    'muttertag': '''<section class="sec"><div class="wrap desc"><p>Tipps für Muttertag und Vatertag, auch für Kinder in anderen Familienformen: <a href="/ratgeber/muttertag.html">Ratgeber: Muttertag in der Grundschule</a>.</p></div></section>
+''',
     'ostern': '''<section class="sec"><div class="wrap desc"><p>Ideen für die Zeit vor und nach den Osterferien: <a href="/ratgeber/ostern.html">Ratgeber: Ostern im Unterricht</a>.</p></div></section>
 ''',
 }
@@ -870,6 +876,55 @@ RATGEBER = {
         ],
         ids=['1926532', '1940860', '1954502'],
         mehr=('/thema/ostern.html', 'Alle Materialien zu Frühling & Ostern')),
+    'vertretungsstunde': dict(
+        titel='Vertretungsstunde ohne Vorbereitung: Material für Klasse 1 bis 10',
+        desc='Vertretungsstunde ohne Vorbereitung: fertige Notfallmappen für Klasse 5 bis 9, Rätselpakete für die Grundschule und Tipps für den Ablauf. Sofort als PDF.',
+        intro='Kurzfristig Vertretung, und niemand hat Zeit für Vorbereitung. Mit etwas Material im Notfallordner läuft die Stunde trotzdem ruhig und sinnvoll. Hier steht, worauf es ankommt und welche fertigen Hefte dafür gemacht sind.',
+        abschnitte=[
+            ('Was eine gute Vertretungsstunde braucht', [
+                'Klare Aufgaben auf einem Blatt, ein kurzer Ablauf für die Vertretungskraft und eine Lösungsseite zum Nachsehen. Ohne Technik und ohne Fachwissen, denn oft unterrichtet jemand fachfremd. Bewährt hat sich: erst eine ruhige Einzelaufgabe, dann ein Rätsel oder Partnerspiel als Abschluss.']),
+            ('Klasse 5 bis 9: Notfallmappen mit 16 Stunden', [
+                'Für die Klassen 5, 6, 7, 8 und 9 gibt es je eine Notfallmappe mit 16 fertigen Stunden für Deutsch, Mathe, Englisch und fächerübergreifende Aufgaben. Jede Stunde besteht aus zwei Kopiervorlagen, einem Laufzettel mit Ablauf in drei Schritten und einer Lösungsseite. In der Mappe für Klasse 7 gehört zu jeder Stunde ein QR-Code zu einem kurzen Erklärvideo, die Aufgaben funktionieren aber auch ohne Technik.',
+                'Die Mappen für Klasse 5/6 und 8/9 gibt es auch als Paket mit 32 Stunden, das ist günstiger als einzeln.']),
+            ('Grundschule: Rätsel für eine ruhige Stunde', [
+                'In der Grundschule funktionieren Rätsel besonders gut, weil Kinder sie selbstständig lösen und sich dabei konzentrieren. Die Rätselpakete für Klasse 2 bis 4 enthalten viele Rätselarten in zwei Niveaus mit Lösungen, so kann die ganze Klasse am gleichen Thema arbeiten. Zum Ausprobieren gibt es einen kostenlosen Rätselmix mit zehn Rätselarten.']),
+            ('Tipp für den Ordner', [
+                'Leg die Mappen für deine Klassenstufe in den Vertretungsordner im Lehrerzimmer und gib Kolleginnen und Kollegen Bescheid, wo er liegt. Dann ist bei Ausfall in zwei Minuten alles kopiert.']),
+        ],
+        ids=['2443125', '2443144', '2443151', '2443160', '2443163', '2444207', '2444217', '2438004', '2433934'],
+        mehr=('/thema/vertretung.html', 'Alle Materialien für Vertretungsstunden')),
+    'winter': dict(
+        titel='Winter im Unterricht: Ideen für Januar und Februar',
+        desc='Winter im Unterricht: Tiere im Winter, Schnee und Eis, Basteln und Rätsel für Klasse 1 bis 10. Mit vielen kostenlosen Arbeitsblättern zum Ausdrucken.',
+        intro='Nach den Weihnachtsferien beginnt die lange Winterzeit. Januar und Februar eignen sich gut für Sachunterricht und Biologie, für Basteln und für Rätsel, wenn die Konzentration schwankt. Hier sind Ideen für verschiedene Klassenstufen.',
+        abschnitte=[
+            ('Klasse 1 und 2: Tiere im Winter, Basteln und Malen', [
+                'Die Jüngsten lernen am besten mit den Händen. Wintertiere lassen sich basteln, ausmalen und mit Mustern gestalten. Dazu gibt es ein Sachunterrichtsblatt, das kindgerecht erklärt, wie Tiere durch den Winter kommen, und ein Rätselheft mit 30 Winterrätseln.']),
+            ('Klasse 3 und 4: Schnee, Eis und Pflanzen erforschen', [
+                'Warum knirscht Schnee? Wie überleben Pflanzen und Vögel im Winter? Mit kleinen Forscheraufgaben und Versuchen, etwa mit Salzkristallen und Papierflocken, wird aus dem Winter ein Sachthema. Zum Abschluss passt ein Basteltag mit Schneeflocken und Laternen.']),
+            ('Klasse 5 bis 7: Biologie, Sport und Projekte', [
+                'In der Orientierungsstufe passen Wintertiere und Wintervögel zum Biologieunterricht, dazu ein Sport-Arbeitsheft und ein Winterprojekt aus drei Fachheften. Auch Lichterfeste weltweit lassen sich im Januar noch gut mit Weltkunde und Religion verbinden.']),
+            ('Klasse 7 bis 10: Knobeln statt Langeweile', [
+                'Für ältere Klassen gibt es Winter-Suchsel und Logicals in drei Niveaus. Sie eignen sich für Vertretungsstunden, Freiarbeit oder als Belohnung nach einer Klassenarbeit.']),
+            ('Alles auf einen Blick: das Winter-Rätselpaket', [
+                'Wer ein Paket für beide Monate sucht: Das Winter-Rätselpaket für Klasse 1 bis 10 enthält 14 Materialien für Januar und Februar.']),
+        ],
+        ids=['2554938', '2572046', '2531500', '2548861', '2572034', '2485961', '2492976', '2492991', '2602991', '2531495', '2559806', '2559807', '2560038', '2610477', '2437987', '2438000', '2546537'],
+        mehr=('/thema/winter.html', 'Alle Materialien zum Winter')),
+    'muttertag': dict(
+        titel='Muttertag in der Grundschule: Basteln, Schreiben, Geschenke',
+        desc='Muttertag in der Grundschule: Bastelvorlagen, Steckbriefe und Ausmalbilder als Geschenk. Mit Tipps, wie du den Tag offen für alle Familien gestaltest.',
+        intro='Muttertag ist 2027 am 9. Mai. Viele Klassen basteln dazu kleine Geschenke. Hier sind Ideen, die in einer oder zwei Stunden fertig werden, und ein Hinweis, wie der Tag für alle Kinder passt.',
+        abschnitte=[
+            ('Basteln und Schreiben in einer Stunde', [
+                'Beliebt sind ein Steckbrief, in dem das Kind seine Mama beschreibt, ein kleiner Blumenstrauß zum Ausfüllen oder eine Box zum Befüllen. Die Vorlagen sind druckfertig, die Kinder schneiden, kleben und schreiben. Das übt nebenbei Feinmotorik und Schreiben.']),
+            ('Offen für alle Familien', [
+                'Nicht jedes Kind wohnt mit einer Mama zusammen. Biete deshalb an, das Geschenk für eine andere wichtige Person zu gestalten, zum Beispiel Oma, Papa oder eine Tante. Die Vorlagen lassen sich dafür gut abwandeln. Zum Vatertag gibt es ebenfalls Ausmalbilder.']),
+            ('Projekttag mit mehreren Stationen', [
+                'Für einen längeren Vormittag eignet sich das XXL-Paket mit Buddy Book, Ausmalbildern, Steckbrief, Box und Blumen im Topf. Die Kinder wechseln zwischen Schreib- und Bastelstationen.']),
+        ],
+        ids=['1978821', '1979920', '1971059', '1974790', '1991509'],
+        mehr=('/thema/muttertag.html', 'Alle Materialien zu Muttertag und Vatertag')),
 }
 RATGEBER_DATUM = '2026-12-16'
 for _slug, _r in RATGEBER.items():
