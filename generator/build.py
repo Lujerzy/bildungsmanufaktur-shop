@@ -117,7 +117,7 @@ def thema_url(k):
 
 
 NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/sparpakete.html', 'Sparpakete'),
-       ('/gratis.html', 'Gratis'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
+       ('/gratis.html', 'Gratis'), ('/ratgeber.html', 'Ratgeber'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
 
 
 BASE = 'https://bildungsmanufaktur.shop'  # Hauptadresse ohne www
@@ -370,7 +370,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="themen"><div class="wrap themen-box">
 <div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
 <div class="themen">{themen_html}</div>
-<p style="margin:18px 0 0"><b>Ratgeber:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a></p></div>
+<p style="margin:18px 0 0"><b><a href="/ratgeber.html">Ratgeber</a>:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a></p></div>
 <img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
 
@@ -926,13 +926,33 @@ RATGEBER = {
         ids=['1978821', '1979920', '1971059', '1974790', '1991509'],
         mehr=('/thema/muttertag.html', 'Alle Materialien zu Muttertag und Vatertag')),
 }
+RATGEBER_BILDER = {
+    'silvester': [['2563316', '2602987', '2603052'], ['2442083', '2603964', '2604136'], ['2489934', '2490669'], ['2599371']],
+    'fruehlingsfest': [['2437573'], ['2604178'], ['2604199'], ['2442036']],
+    'ostern': [['1926532', '1940860'], [], ['1954502']],
+    'vertretungsstunde': [[], ['2443125', '2443151', '2444207'], ['2433934', '2438004'], []],
+    'winter': [['2572046', '2531500', '2548861'], ['2572034', '2485961', '2492991'], ['2531495', '2559807', '2560038'], ['2437987', '2438000', '2546537'], ['2554938']],
+    'muttertag': [['1979920', '1971059'], ['1991509'], ['1978821']],
+}
+RATGEBER_CSS = ('<style>.rg-sec{display:flex;gap:26px;align-items:flex-start;margin:0 0 8px}.rg-txt{flex:1 1 auto;min-width:0}'
+    '.rg-bilder{display:flex;gap:12px;flex:0 0 auto}.rg-bilder a{display:block;width:112px;text-align:center;font-size:12px;line-height:1.25;color:inherit;text-decoration:none}'
+    '.rg-bilder img{display:block;width:112px;height:auto;border:2px solid #232733;border-radius:10px;background:#fff;margin-bottom:5px}'
+    '@media(max-width:760px){.rg-sec{flex-direction:column;gap:6px}.rg-bilder{flex-wrap:wrap}}'
+    '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}'
+    '.rg-karte{display:flex;flex-direction:column;gap:10px;background:#fff;border:2px solid #232733;border-radius:16px;padding:16px;text-decoration:none;color:inherit}'
+    '.rg-karte img{width:100%;height:190px;object-fit:contain;background:#FFF6E5;border-radius:10px}.rg-karte h2{font-size:22px;margin:0}.rg-karte p{margin:0}</style>')
 RATGEBER_DATUM = '2026-12-16'
 for _slug, _r in RATGEBER.items():
     _pfad = f'ratgeber/{_slug}.html'
-    _abs = ''.join(f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) for h, ts in _r['abschnitte'])
+    _sb = RATGEBER_BILDER.get(_slug, [])
+    def _bilder(n):
+        ids = _sb[n] if n < len(_sb) else []
+        if not ids: return ''
+        return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="112" loading="lazy">{E(BY[i]["titel"][:38])}</a>' for i in ids) + '</div>'
+    _abs = RATGEBER_CSS + ''.join(f'<div class="rg-sec"><div class="rg-txt"><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
     _karten = ''.join(card(BY[i]) for i in _r['ids'])
     _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
-<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/materialien.html">Materialien</a> › <span>{E(_r['titel'])}</span></nav>
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
 <img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap desc">{_abs}</div></section>
@@ -946,10 +966,21 @@ for _slug, _r in RATGEBER.items():
          'url': adresse(_pfad), 'author': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'publisher': {'@id': BASE + '/#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Materialien', 'item': adresse('materialien.html')},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Ratgeber', 'item': adresse('ratgeber.html')},
             {'@type': 'ListItem', 'position': 3, 'name': _r['titel'], 'item': adresse(_pfad)}]}]}
     assert len(_r['desc']) <= 160, _slug
-    page(_pfad, _r['titel'], _r['desc'], _body, 'Materialien', daten=jsonld(_ld))
+    page(_pfad, _r['titel'], _r['desc'], _body, 'Ratgeber', daten=jsonld(_ld))
+
+# Ratgeber-Übersicht (Reiter im Hauptmenü)
+_reihe = ['winter', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
+_kart = ''.join(f'<a class="rg-karte" href="/ratgeber/{k}.html"><img src="{BY[RATGEBER[k]["ids"][0]]["thumb"]}" alt="" loading="lazy"><h2>{E(RATGEBER[k]["titel"])}</h2><p>{E(RATGEBER[k]["desc"])}</p></a>' for k in _reihe)
+_rb = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Ratgeber</span></nav>
+<h1>Ratgeber für den Unterricht</h1><p class="lead">Ideen für die Jahreszeit, für Vertretungsstunden und für Feste, mit passendem Material zum Ausdrucken.</p></div>
+<img src="/assets/img/liest.webp" alt="" width="120"></div></section>
+<section class="sec"><div class="wrap">{RATGEBER_CSS}<div class="rg-liste">{_kart}</div></div></section>
+<section class="sec"><div class="wrap">{nl_box()}</div></section>"""
+page('ratgeber.html', 'Ratgeber: Ideen für den Unterricht', 'Ratgeber für Lehrkräfte: Ideen für Winter, Ostern, Muttertag und Silvester, Tipps für Vertretungsstunden und passendes Unterrichtsmaterial als PDF.', _rb, 'Ratgeber')
 
 # ---------------- Warenkorb ----------------
 katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis']}
