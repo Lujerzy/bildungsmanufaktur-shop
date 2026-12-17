@@ -315,7 +315,7 @@ def card(m):
     else:
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
-    return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
+    return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-klassen="{' '.join(str(k) for k in klassen_von(m))}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
 {b}<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span><span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
@@ -520,7 +520,8 @@ body = f'''<section class="page-head dots"><div class="wrap"><div class="txt">
 <img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
 <div class="wrap shop">
 <aside class="filters" aria-label="Filter" data-filters><details class="ftoggle" open><summary>Filter</summary><div class="fbody">
-<fieldset><legend>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10')])}</div></fieldset>
+<fieldset><legend><span class="li" aria-hidden="true">🎒</span>Klassenstufe</legend><div class="opts">{opts('stufe', [('alle', 'Alle'), ('gs', 'Grundschule 1–4'), ('sek', 'Sek I 5–10')])}</div></fieldset>
+<fieldset><legend><span class="li" aria-hidden="true">✏️</span>Klasse</legend><div class="opts">{opts('klasse', [(str(n), str(n)) for n in KLASSEN if n <= 10])}</div></fieldset>
 <fieldset><legend>Fach</legend><div class="opts lang">{opts('fach', fach_opts)}</div></fieldset>
 <fieldset><legend>Preis</legend><div class="opts">{opts('preis', [('alle', 'Alle'), ('gratis', 'Gratis'), ('bezahlt', 'Kostenpflichtig')])}</div></fieldset>
 <fieldset><legend>Materialart</legend><div class="opts lang">{opts('art', [(a, a) for a in ['Arbeitsheft', 'Arbeitsblätter', 'Sparpaket', 'Rätsel', 'Spiele', 'Ausmalbilder', 'Basteln & Deko', 'Bewegung & Spiele']])}</div></fieldset>
