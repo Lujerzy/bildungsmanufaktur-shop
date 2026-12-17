@@ -285,6 +285,10 @@ def vorschau(m, klein=False):
 def umfang_kurz(m):
     """Seitenangabe wie im Katalog; bei Paketen die Zahl der Materialien, die Käufer wirklich bekommen."""
     if m['eduki'] in PAKETE:
+        kinder = [BY[k] for k in PAKETE[m['eduki']] if k in BY]
+        zahlen = [re.match(r'(\d+) Seiten', k['umfang']) for k in kinder]
+        if kinder and all(zahlen):
+            return f'{sum(int(z.group(1)) for z in zahlen)} Seiten'
         n = len(PAKETE[m['eduki']])
         return f'{n} Materialien' if n != 1 else '1 Material'
     return m['umfang']
@@ -312,7 +316,7 @@ def card(m):
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
-<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span>{b}<span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
+{b}<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span><span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
 <div class="foot">{price}{act}</div></div>
