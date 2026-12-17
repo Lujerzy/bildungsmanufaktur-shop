@@ -285,6 +285,10 @@ def vorschau(m, klein=False):
 def umfang_kurz(m):
     """Seitenangabe wie im Katalog; bei Paketen die Zahl der Materialien, die Käufer wirklich bekommen."""
     if m['eduki'] in PAKETE:
+        kinder = [BY[k] for k in PAKETE[m['eduki']] if k in BY]
+        zahlen = [re.match(r'(\d+) Seiten', k['umfang']) for k in kinder]
+        if kinder and all(zahlen):
+            return f'{sum(int(z.group(1)) for z in zahlen)} Seiten'
         n = len(PAKETE[m['eduki']])
         return f'{n} Materialien' if n != 1 else '1 Material'
     return m['umfang']
