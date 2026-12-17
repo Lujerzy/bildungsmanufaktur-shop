@@ -87,9 +87,9 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 
 /* Karten */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px}
-.card{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh-m);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:var(--sh-m);margin-top:36px;position:relative;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card[hidden]{display:none}
-.card .pic{display:block;padding:0;border-bottom:2px solid var(--ink);position:relative}
+.card .pic{display:block;padding:0;border-radius:16px 16px 0 0;overflow:hidden;border-bottom:2px solid var(--ink);position:relative}
 .card .pic img{width:100%;aspect-ratio:210/297;object-fit:cover;display:block}
 .card .ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .card .ctrack::-webkit-scrollbar{display:none}
@@ -97,7 +97,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .card .cdots{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.6);display:flex;justify-content:center;gap:5px;pointer-events:none}
 .card .cdots i{width:7px;height:7px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);opacity:.85}
 .card .cdots i.on{background:var(--orange)}
-.card .badge{position:absolute;top:10px;right:10px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:14px;color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;transform:rotate(4deg)}
+.card .badge{position:absolute;top:-34px;left:0;font-family:"Fredoka",sans-serif;font-weight:700;font-size:14px;color:#fff;border-radius:8px;padding:4px 12px;line-height:1.3}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3 a{color:var(--ink);text-decoration:none}
 .card p{margin:0;font-size:14px;color:var(--grey)}
