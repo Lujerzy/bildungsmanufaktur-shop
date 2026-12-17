@@ -1047,7 +1047,7 @@ page('404.html', 'Seite nicht gefunden', 'Seite nicht gefunden',
 
 if INDEXIEREN:
     open(os.path.join(OUT, 'robots.txt'), 'w').write(
-        'User-agent: *\n' + ''.join(f'Disallow: {p}\n' for p in ('/api/', '/d/', '/f/', '/k/', '/kf/', '/gratis/'))
+        'User-agent: *\n' + ''.join(f'Disallow: {p}\n' for p in ('/api/', '/d/', '/f/', '/k/', '/kf/'))
         + f'\nSitemap: {BASE}/sitemap.xml\n')
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
