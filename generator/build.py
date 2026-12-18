@@ -965,7 +965,7 @@ for _slug, _r in RATGEBER.items():
         return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="150" loading="lazy"><span>{E(BY[i]["titel"])}</span></a>' for i in ids) + '</div>'
     _inh = '<nav class="rg-inhalt" aria-label="Inhalt">' + ''.join(f'<a href="#abschnitt-{n+1}">{E(h)}</a>' for n, (h, ts) in enumerate(_r['abschnitte'])) + '</nav>' if len(_r['abschnitte']) > 2 else ''
     _abs = RATGEBER_CSS + _inh + ''.join(f'<div class="rg-sec c{n % 4}{" ohne" if n >= len(_sb) or not _sb[n] else ""}" id="abschnitt-{n+1}"><div class="rg-txt"><span class="rg-nr">{n+1}</span><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
-    _karten = ''.join(card(BY[i]) for i in _r['ids'])
+    _karten = ''.join(card(BY[i]) for i in _r['ids'][:8])
     _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
