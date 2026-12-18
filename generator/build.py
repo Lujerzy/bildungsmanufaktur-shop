@@ -934,28 +934,43 @@ RATGEBER_BILDER = {
     'winter': [['2572046', '2531500', '2548861'], ['2572034', '2485961', '2492991'], ['2531495', '2559807', '2560038'], ['2437987', '2438000', '2546537'], ['2554938']],
     'muttertag': [['1979920', '1971059'], ['1991509'], ['1978821']],
 }
-RATGEBER_CSS = ('<style>.rg-sec{display:flex;gap:26px;align-items:flex-start;margin:0 0 8px}.rg-txt{flex:1 1 auto;min-width:0}'
-    '.rg-bilder{display:flex;gap:12px;flex:0 0 auto}.rg-bilder a{display:block;width:112px;text-align:center;font-size:12px;line-height:1.25;color:inherit;text-decoration:none}'
-    '.rg-bilder img{display:block;width:112px;height:auto;border:2px solid #232733;border-radius:10px;background:#fff;margin-bottom:5px}'
-    '@media(max-width:760px){.rg-sec{flex-direction:column;gap:6px}.rg-bilder{flex-wrap:wrap}}'
+RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
+    '.rg-inhalt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.rg-inhalt a{display:inline-block;font-weight:700;font-size:14px;padding:6px 13px;border:2px solid #232733;border-radius:999px;background:#fff;color:#232733;text-decoration:none}.rg-inhalt a:hover{background:#FFE9C7}'
+    '.rg-sec{display:flex;gap:30px;align-items:center;margin:0 0 24px;padding:26px 28px;border:2px solid #232733;border-radius:22px;box-shadow:5px 5px 0 #232733;scroll-margin-top:90px}'
+    '.rg-sec.c0{background:#FFF0D2}.rg-sec.c1{background:#DDF1EC}.rg-sec.c2{background:#FADDE8}.rg-sec.c3{background:#E3E8FB}'
+    '.rg-txt{flex:1 1 300px;min-width:0}.rg-txt h2{font-size:27px;line-height:1.15;margin:0 0 12px;hyphens:manual}'
+    '.rg-txt p{font-size:17px;line-height:1.65;margin:0 0 10px}'
+    '.rg-nr{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#232733;color:#fff;font-family:"Titan One",sans-serif;font-size:18px;margin:0 0 10px}'
+    '.rg-bilder{display:flex;gap:16px;flex:0 0 auto}'
+    '.rg-bilder a{display:block;width:150px;text-align:center;font-size:13px;line-height:1.3;font-weight:600;color:#232733;text-decoration:none}'
+    '.rg-bilder img{display:block;width:150px;height:auto;border:2px solid #232733;border-radius:12px;background:#fff;margin-bottom:8px;box-shadow:3px 3px 0 rgba(35,39,51,.25);transition:transform .15s}'
+    '.rg-bilder a:nth-child(odd) img{transform:rotate(-1.5deg)}.rg-bilder a:nth-child(even) img{transform:rotate(1.5deg)}.rg-bilder a:hover img{transform:translateY(-4px) rotate(0)}'
+    '.rg-bilder span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    '.rg-lampi{flex:0 0 auto;width:110px;height:auto}@media(max-width:860px){.rg-lampi{display:none}}'
+    '@media(max-width:860px){.rg-sec{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;box-shadow:4px 4px 0 #232733}.rg-txt h2{font-size:23px}'
+    '.rg-bilder{gap:10px;justify-content:space-between}.rg-bilder a{width:calc((100% - 20px)/3);max-width:150px;font-size:12px}.rg-bilder img{width:100%}}'
     '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}'
     '.rg-karte{display:flex;flex-direction:column;gap:10px;background:#fff;border:2px solid #232733;border-radius:16px;padding:16px;text-decoration:none;color:inherit}'
     '.rg-karte img{width:100%;height:190px;object-fit:contain;background:#FFF6E5;border-radius:10px}.rg-karte h2{font-size:22px;margin:0}.rg-karte p{margin:0}</style>')
+RATGEBER_LAMPI = {'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
 RATGEBER_DATUM = '2026-12-16'
 for _slug, _r in RATGEBER.items():
     _pfad = f'ratgeber/{_slug}.html'
     _sb = RATGEBER_BILDER.get(_slug, [])
     def _bilder(n):
         ids = _sb[n] if n < len(_sb) else []
-        if not ids: return ''
-        return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="112" loading="lazy">{E(BY[i]["titel"][:38])}</a>' for i in ids) + '</div>'
-    _abs = RATGEBER_CSS + ''.join(f'<div class="rg-sec"><div class="rg-txt"><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
+        if not ids:
+            _po = ['daumen', 'zeigt', 'winkt', 'liest'][n % 4]
+            return f'<img class="rg-lampi" src="/assets/img/{_po}.webp" alt="" width="110" loading="lazy">'
+        return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="150" loading="lazy"><span>{E(BY[i]["titel"])}</span></a>' for i in ids) + '</div>'
+    _inh = '<nav class="rg-inhalt" aria-label="Inhalt">' + ''.join(f'<a href="#abschnitt-{n+1}">{E(h)}</a>' for n, (h, ts) in enumerate(_r['abschnitte'])) + '</nav>' if len(_r['abschnitte']) > 2 else ''
+    _abs = RATGEBER_CSS + _inh + ''.join(f'<div class="rg-sec c{n % 4}{" ohne" if n >= len(_sb) or not _sb[n] else ""}" id="abschnitt-{n+1}"><div class="rg-txt"><span class="rg-nr">{n+1}</span><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
     _karten = ''.join(card(BY[i]) for i in _r['ids'])
     _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
-<img src="/assets/img/zeigt.webp" alt="" width="120"></div></section>
-<section class="sec"><div class="wrap desc">{_abs}</div></section>
+<img src="/assets/img/{RATGEBER_LAMPI.get(_slug, 'zeigt.webp')}" alt="" width="120"></div></section>
+<section class="sec"><div class="wrap rg-wrap">{_abs}</div></section>
 <section class="sec"><div class="wrap"><h2>Passende Materialien</h2>
 <div class="cards">{_karten}</div>
 <p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
