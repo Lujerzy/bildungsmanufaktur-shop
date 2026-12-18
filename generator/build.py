@@ -949,9 +949,13 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rg-lampi{flex:0 0 auto;width:110px;height:auto}@media(max-width:860px){.rg-lampi{display:none}}'
     '@media(max-width:860px){.rg-sec{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;box-shadow:4px 4px 0 #232733}.rg-txt h2{font-size:23px}'
     '.rg-bilder{gap:10px;justify-content:space-between}.rg-bilder a{width:calc((100% - 20px)/3);max-width:150px;font-size:12px}.rg-bilder img{width:100%}}'
-    '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}'
-    '.rg-karte{display:flex;flex-direction:column;gap:10px;background:#fff;border:2px solid #232733;border-radius:16px;padding:16px;text-decoration:none;color:inherit}'
-    '.rg-karte img{width:100%;height:190px;object-fit:contain;background:#FFF6E5;border-radius:10px}.rg-karte h2{font-size:22px;margin:0}.rg-karte p{margin:0}</style>')
+    '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}'
+    '.rg-karte{display:flex;flex-direction:column;background:#fff;border:2px solid #232733;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:5px 5px 0 #232733;transition:transform .15s}.rg-karte:hover{transform:translateY(-4px)}'
+    '.rk-bild{position:relative;height:210px;display:flex;justify-content:center;align-items:flex-end;padding:0 16px;border-bottom:2px solid #232733;overflow:hidden}'
+    '.rk-bild>img{width:104px;height:auto;border:2px solid #232733;border-radius:10px;background:#fff;margin:0 -6px -34px;box-shadow:3px 3px 0 rgba(35,39,51,.25)}'
+    '.rk-bild .rk-c0{transform:rotate(-6deg) translateY(-6px)}.rk-bild .rk-c1{transform:translateY(-22px);z-index:2;width:116px}.rk-bild .rk-c2{transform:rotate(6deg) translateY(-6px)}'
+    '.rk-bild>.rk-lampi{position:absolute;right:8px;top:8px;width:78px;border:0;border-radius:0;background:none;box-shadow:none;margin:0;transform:none}'
+    '.rk-txt{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}.rk-txt h2{font-size:21px;line-height:1.2;margin:0}.rk-txt p{margin:0;font-size:15.5px;line-height:1.55}.rk-txt .btn{align-self:flex-start;margin-top:auto}</style>')
 RATGEBER_LAMPI = {'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
 RATGEBER_DATUM = '2026-12-16'
 for _slug, _r in RATGEBER.items():
@@ -988,7 +992,15 @@ for _slug, _r in RATGEBER.items():
 
 # Ratgeber-Übersicht (Reiter im Hauptmenü)
 _reihe = ['winter', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
-_kart = ''.join(f'<a class="rg-karte" href="/ratgeber/{k}.html"><img src="{BY[RATGEBER[k]["ids"][0]]["thumb"]}" alt="" loading="lazy"><h2>{E(RATGEBER[k]["titel"])}</h2><p>{E(RATGEBER[k]["desc"])}</p></a>' for k in _reihe)
+_FARBEN = ['#FFF0D2', '#DDF1EC', '#FADDE8', '#E3E8FB']
+def _rg_karte(n, k):
+    _r = RATGEBER[k]
+    _ids = [i for g in RATGEBER_BILDER.get(k, []) for i in g][:3] or _r['ids'][:3]
+    _cov = ''.join(f'<img class="rk-c{j}" src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="120" loading="lazy">' for j, i in enumerate(_ids))
+    return (f'<a class="rg-karte" href="/ratgeber/{k}.html"><div class="rk-bild" style="background:{_FARBEN[n % 4]}">{_cov}'
+            f'<img class="rk-lampi" src="/assets/img/{RATGEBER_LAMPI.get(k, "zeigt.webp")}" alt="" width="84" loading="lazy"></div>'
+            f'<div class="rk-txt"><h2>{E(_r["titel"])}</h2><p>{E(_r["desc"])}</p><span class="btn small">Ratgeber lesen</span></div></a>')
+_kart = ''.join(_rg_karte(n, k) for n, k in enumerate(_reihe))
 _rb = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Ratgeber</span></nav>
 <h1>Ratgeber für den Unterricht</h1><p class="lead">Ideen für die Jahreszeit, für Vertretungsstunden und für Feste, mit passendem Material zum Ausdrucken.</p></div>
