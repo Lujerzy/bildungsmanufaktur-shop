@@ -678,10 +678,20 @@ for m in P:
     beschr = _re.sub(_EMO, '', x['text'] if x else (m['lead'] or m['info'])).strip()
     # Bild zum Teilen: Deckblatt als JPG/PNG (WhatsApp & Co. zeigen kein WebP zuverlässig)
     angebot = {'@type': 'Offer', 'url': adresse(pfad), 'priceCurrency': 'EUR', 'price': f"{m['preis']:.2f}",
-               'availability': 'https://schema.org/InStock', 'seller': {'@id': BASE + '/#org'}}
+               'availability': 'https://schema.org/InStock', 'seller': {'@id': BASE + '/#org'},
+               # Digitaler Download: kein Versand, sofort per Link; Rückgabe nicht möglich, Widerruf siehe Widerrufsbelehrung
+               'shippingDetails': {'@type': 'OfferShippingDetails',
+                                   'shippingRate': {'@type': 'MonetaryAmount', 'value': '0', 'currency': 'EUR'},
+                                   'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'DE'},
+                                   'deliveryTime': {'@type': 'ShippingDeliveryTime',
+                                                    'handlingTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY'},
+                                                    'transitTime': {'@type': 'QuantitativeValue', 'minValue': 0, 'maxValue': 0, 'unitCode': 'DAY'}}},
+               'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'DE',
+                                           'returnPolicyCategory': 'https://schema.org/MerchantReturnNotPermitted',
+                                           'merchantReturnLink': adresse('widerrufsbelehrung.html')}}
     produkt = {'@type': 'Product', 'name': m['titel'], 'description': beschr, 'sku': m['eduki'], 'url': adresse(pfad),
                'image': [absolut(b) for b, _ in bilder[:3]], 'brand': {'@type': 'Brand', 'name': 'Bildungsmanufaktur'},
-               'category': f"Unterrichtsmaterial › {m['fach']}", 'audience': {'@type': 'EducationalAudience', 'educationalRole': 'teacher'},
+               'category': f"Unterrichtsmaterial › {m['fach']}", 'audience': {'@type': 'PeopleAudience', 'audienceType': 'Lehrkräfte'},
                'offers': angebot}
     krumen = {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
