@@ -37,7 +37,9 @@
 <div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
 <p class="lead">Danke! Ab jetzt bekommst du neue Freebies, Saisonmaterial und Rabatte zuerst ins Postfach.</p>
-<p style="margin-top:20px"><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/1965098">Vier Waldtier-Arbeitsblätter herunterladen</a> <a class="btn" href="/materialien">Alle Materialien</a></p></div></main>
+<div data-gutschein hidden style="max-width:460px;margin:26px auto 0;background:var(--gelb);border:2px dashed var(--ink);border-radius:16px;padding:18px"><b style="font-family:Fredoka,sans-serif;font-size:20px">Dein Willkommensgutschein: 10 % Rabatt</b><p style="font-family:Titan One,sans-serif;font-size:28px;letter-spacing:2px;margin:10px 0" data-gutschein-code></p><p class="small" style="margin:0">Einmal einlösbar, 30 Tage gültig. Gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Ich habe ihn dir auch per E-Mail geschickt.</p></div>
+<p style="margin-top:20px"><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/1965098">Vier Waldtier-Arbeitsblätter herunterladen</a> <a class="btn" href="/materialien">Alle Materialien</a></p></div>
+<script>(function(){var q=new URLSearchParams(location.search),e=q.get('e'),g=q.get('g');if(!e||!g)return;fetch('/api/gutschein',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:e,g:g})}).then(function(r){return r.json();}).then(function(d){if(!d.code)return;var b=document.querySelector('[data-gutschein]');b.querySelector('[data-gutschein-code]').textContent=d.code;b.hidden=false;history.replaceState(null,'',location.pathname);}).catch(function(){});})();</script></main>
 <footer class="site-foot">
 <div class="wrap cols">
 <div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 10.</p></div>
