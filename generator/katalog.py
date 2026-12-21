@@ -196,7 +196,7 @@ def laden(alle=False):
             fach = NEU[eid]['fach']
             art = art_von(titel, umfang, seiten, fach)
         if eid in FIX: fach, art = FIX[eid][0], FIX[eid][2]
-        slug = slugify(re.sub(r'\s*\|\s*Grundschule$', '', titel))
+        slug = 'sportverletzungen-erste-hilfe-kl-7-8' if eid == '2501751' else slugify(re.sub(r'\s*\|\s*Grundschule$', '', titel))
         while slug in slugs: slug += '-2'
         slugs.add(slug)
         if cov.startswith('c/'): src = 'https://eduki.com/covers/de/' + cov[2:]
@@ -207,6 +207,7 @@ def laden(alle=False):
             src, thumb = f'/assets/cover/{eid}.webp', f'/assets/cover/{eid}_t.webp'  # selbst ausgeliefert statt von eduki geladen
         if eid in LOKAL: src = thumb = '/assets/img/' + LOKAL[eid]
         if eid in LOKAL: og = src
+        if eid == '2501751': og = '/assets/img/2501751-cover.jpg'
         anzahl = umfang.split()[0]
         info = (f'Sparpaket mit {anzahl} Materialien – günstiger als einzeln.' if art == 'Sparpaket'
                 else f'{umfang} als PDF zum Ausdrucken und sofort Einsetzen.')

@@ -40,6 +40,12 @@ def beschreibung(eid):
     """liefert (unterzeile, lead, html, kurztext)"""
     d = DESC.get(eid)
     if not d: return '', '', '', ''
+    if eid == '2501751':
+        lead, rest = d['text'].split('\n\n', 1)
+        list_block, outro = rest.split('\n\n', 1)
+        heading, *items = list_block.splitlines()
+        html_ = f'<p>{E(heading)}</p><ul class="ticks">' + ''.join(f'<li>{E(z.removeprefix("• "))}</li>' for z in items) + f'</ul><p>{E(outro)}</p>'
+        return '', lead, html_, lead[:146].rsplit(" ", 1)[0] + " …"
     zs = [_clean(z) for z in d['text'].split('\n')]
     zs = [z for z in zs if z and not z.startswith('⭐') and 'Folge der Bildungsmanufaktur' not in z]
     out = []
@@ -633,8 +639,8 @@ for m in P:
     if x:
         details = ''
     else:
-        zeilen = [('Klasse', m['stufe'].replace('Kl. ', '')), ('Fach', m['fach']), ('Materialart', m['art']),
-                  ('Umfang', umfang_kurz(m)), ('Format', m['format'] + (' zum Ausdrucken' if m['format'] == 'PDF' else '')),
+        zeilen = [('Klasse', m['stufe'].replace('Kl. ', '')), ('Fach', 'Sport, Biologie' if m['eduki'] == '2501751' else m['fach']), ('Materialart', m['art']),
+                  ('Umfang', '21 Seiten Heft + 78 Folien' if m['eduki'] == '2501751' else umfang_kurz(m)), ('Format', 'PDF, DOCX (Klassenarbeiten)' if m['eduki'] == '2501751' else m['format'] + (' zum Ausdrucken' if m['format'] == 'PDF' else '')),
                   ('Lizenz', 'kostenlos für deinen Unterricht' if m['gratis'] else 'Einzel- oder Schullizenz')]
         details = '<div class="details"><h2>Produktdetails</h2><dl>' + ''.join(f'<dt>{E(a)}</dt><dd>{E(b)}</dd>' for a, b in zeilen) + '</dl></div>'
     paket_html = ''
@@ -646,7 +652,8 @@ for m in P:
             boxen.append(f'<a class="paket-tipp" href="/material/{p["id"]}.html"><img src="{p["thumb"]}" alt="" loading="lazy"><span><span class="t">{E(p["titel"])}</span><span class="small muted">{n} Materialien im Paket</span><span class="pp">{preis}</span></span></a>')
         if boxen:
             paket_html = '<div class="pakete-mit"><h2>Auch im Sparpaket</h2>' + ''.join(boxen) + '</div>'
-    passend = [p for p in P if p['id'] != m['id'] and p['fach'] == m['fach'] and set(p['st'].split()) & set(m['st'].split())][:4]
+    passend = ([BY[k] for k in ('2494915', '2548503', '2560055') if k in BY] if m['eduki'] == '2501751'
+               else [p for p in P if p['id'] != m['id'] and p['fach'] == m['fach'] and set(p['st'].split()) & set(m['st'].split())][:4])
     kl = klassen_von(m)
     mehr = ''.join([f'<a class="btn small light" href="{fach_url(m["fach"])}">Alles für {E(m["fach"])}</a>']
                    + [f'<a class="btn small light" href="{klasse_url(n)}">Material für Klasse {n}</a>' for n in kl if n in KLASSEN][:4]

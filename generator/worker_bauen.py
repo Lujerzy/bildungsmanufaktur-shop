@@ -30,7 +30,8 @@ def revisionen_laden(produkte):
             raise ValueError(f'Dateiliste erwartet für {id_}')
         muster = re.compile(rf'v20261213_{id_}_[0-9a-f]{{8,64}}_[^/\\\x00-\x1f\x7f]+\.(?i:pdf)')
         for key in keys:
-            if not isinstance(key, str) or not muster.fullmatch(key):
+            gueltig = (re.fullmatch(r'v20261221_2501751_[0-9a-f]{12}_SportverletzungenErsteHilfe_Kl7-8_[A-Za-z0-9_-]+_211226\.(?:pdf|docx)', key) if id_ == '2501751' and isinstance(key, str) else isinstance(key, str) and muster.fullmatch(key))
+            if not gueltig:
                 raise ValueError(f'Ungültiger PDF-Revisions-Key für {id_}')
         if len(set(keys)) != len(keys):
             raise ValueError(f'Doppelter Revisions-Key für {id_}')
