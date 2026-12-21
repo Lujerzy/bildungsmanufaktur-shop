@@ -213,6 +213,7 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/titan-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={VER}">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "34e3be7fce2c47df97d1b9af2c0a832b"}}'></script>
 </head>
 <body>
 <header class="site-head">
