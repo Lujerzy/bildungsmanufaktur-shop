@@ -117,7 +117,7 @@ def thema_url(k):
 
 
 NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/sparpakete.html', 'Sparpakete'),
-       ('/gratis.html', 'Gratis'), ('/ratgeber.html', 'Ratgeber'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
+       ('/gratis.html', 'Gratis'), ('/ratgeber.html', 'Ratgeber'), ('/newsletter.html', 'Newsletter'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
 
 
 BASE = 'https://bildungsmanufaktur.shop'  # Hauptadresse ohne www
@@ -238,7 +238,7 @@ FOOT = '''</main>
 <footer class="site-foot">
 <div class="wrap cols">
 <div class="brand"><span><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur" width="900" height="339"></span><p style="margin:0">Unterrichtsmaterial mit Köpfchen – für Klasse 1 bis 10.</p></div>
-<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/fuer-klassenlehrkraefte.html">Für Klassenlehrkräfte</a><a href="/#ueber">Über mich</a></nav>
+<nav aria-label="Shop"><b>Shop</b><a href="/materialien.html">Alle Materialien</a><a href="/sparpakete.html">Sparpakete</a><a href="/gratis.html">Gratis</a><a href="/newsletter.html">Newsletter</a><a href="/klasse/grundschule.html">Grundschule</a><a href="/klasse/sekundarstufe-1.html">Sekundarstufe I</a><a href="/fuer-klassenlehrkraefte.html">Für Klassenlehrkräfte</a><a href="/#ueber">Über mich</a></nav>
 <nav aria-label="Rechtliches"><b>Rechtliches</b><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB &amp; Nutzungsrechte</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a class="widerruf-link" href="/widerruf.html">Vertrag widerrufen</a></nav>
 <nav aria-label="Hilfe"><b>Hilfe</b><a href="/meine-materialien.html">Meine Materialien</a><a href="/agb.html#lizenzen">Einzel- &amp; Schullizenz</a><a href="/kontakt.html">Kontakt &amp; Schulbestellung</a><a href="https://www.instagram.com/diebildungsmanufaktur">Instagram</a></nav>
 </div>
@@ -1165,8 +1165,38 @@ fetch('/api/konto',{method:'POST',headers:{'Content-Type':'application/json'},bo
 .then(function(r){return r.json();}).then(function(d){if(!d.ok)throw new Error(d.fehler||'Fehler');f.innerHTML='<h3 style="margin:0">Schau in dein Postfach!</h3><p style="margin-bottom:0">Wenn es zu dieser Adresse Käufe gibt, ist der Zugangslink jetzt unterwegs (bitte auch im Spam-Ordner nachsehen).</p>';})
 .catch(function(err){b.disabled=false;b.textContent='Zugangslink schicken';m.style.color='#C0392B';m.textContent='Das hat nicht geklappt. Bitte versuch es gleich noch einmal oder schreib an kontakt@bildungsmanufaktur.shop.';});});})();</script>'''
 page('meine-materialien.html', 'Meine Materialien', 'Alle gekauften Materialien jederzeit erneut herunterladen.', body, 'Meine Materialien')
-body = '<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150"><h1 style="margin:14px 0">Newsletter</h1><p class="lead">Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat, jederzeit abbestellbar.</p><div style="max-width:520px;margin:auto;text-align:left">' + nl_form() + '</div></div>'
-page('newsletter.html', 'Newsletter', 'Newsletter der Bildungsmanufaktur', body)
+body = f'''<section class="nl-hero"><div class="wrap">
+<div class="box banner dots nl-box" style="background-color:var(--tuerkis)">
+<img class="nl-lampi" src="/assets/img/winkt.webp" alt="Lampi, das Maskottchen der Bildungsmanufaktur, winkt" width="200" height="320">
+<div class="txt"><span class="chip t">Newsletter für Lehrkräfte</span>
+<h1>Gratis-Material für deinen Unterricht – und die Vorbereitung gleich mit</h1>
+<p class="lead">Etwa einmal im Monat schreibe ich dir persönlich: neue Freebies, Material für die nächste Jahreszeit und Rabatte, bevor es alle anderen sehen. Als Dankeschön bekommst du sofort vier Waldtier-Arbeitsblätter.</p>
+{nl_form('Gratis-Geschenk sichern')}
+</div></div></div></section>
+
+<section class="sec"><div class="wrap">
+<h2 style="text-align:center">Das bekommst du</h2>
+<div class="nl-cards">
+<div class="box nl-card" style="background:var(--gelb)"><img src="/assets/img/waldtiere.jpg" alt="Deckblatt der vier Waldtier-Arbeitsblätter" width="497" height="702" loading="lazy"><h3>Willkommensgeschenk</h3><p>Vier Waldtier-Arbeitsblätter zum Ausdrucken, sofort nach der Bestätigung.</p></div>
+<div class="box nl-card" style="background:var(--koralle)"><img src="/assets/img/zeigt.webp" alt="" width="420" height="521" loading="lazy"><h3>Neues zuerst</h3><p>Neue Freebies und Material erfährst du, bevor es im Shop ganz oben steht.</p></div>
+<div class="box nl-card" style="background:var(--gruen)"><img src="/assets/img/daumen.webp" alt="" width="420" height="588" loading="lazy"><h3>Saison im Voraus</h3><p>Weihnachten, Ostern, Schulstart: rechtzeitig Ideen, damit du nicht spät abends kopierst.</p></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+<h2 style="text-align:center">So einfach geht es</h2>
+<ol class="nl-steps">
+<li><b>1</b><span>E-Mail eintragen. Wenn du magst, sag mir noch, ob du Grundschule oder Sek I unterrichtest.</span></li>
+<li><b>2</b><span>Kurz in der Bestätigungsmail auf den Link klicken. Das schützt dich vor fremden Anmeldungen.</span></li>
+<li><b>3</b><span>Dein Geschenk herunterladen. Fertig. Abbestellen geht jederzeit mit einem Klick.</span></li>
+</ol></div></section>
+
+<section class="sec"><div class="wrap">
+<div class="box banner dots nl-box" style="background-color:var(--gelb)">
+<div class="txt"><h2>Kein Spam, versprochen</h2>
+<p class="lead">Ich bin Lukas und mache die Materialien der Bildungsmanufaktur selbst. Ich schreibe nur, wenn ich wirklich etwas für dich habe, und gebe deine Adresse nie weiter.</p>
+{nl_form('Jetzt anmelden')}
+</div><img class="nl-lampi" src="/assets/img/daumen.webp" alt="" width="170" loading="lazy"></div></div></section>'''
+page('newsletter.html', 'Newsletter mit Gratis-Material für Lehrkräfte', 'Newsletter der Bildungsmanufaktur: vier Waldtier-Arbeitsblätter als Geschenk, neue Freebies und Saisonmaterial zuerst.', body, 'Newsletter')
 
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
