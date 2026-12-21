@@ -4,7 +4,7 @@ const MANIFEST = __MANIFEST__; // { dateien: {eduki: [key,...]}, pakete: {eduki:
 const TAGE = 36500; // Kauf-Links bleiben dauerhaft gültig
 const SHOP = 'https://bildungsmanufaktur.shop';
 
-const anzeige = (k) => { const d = k.split('/').pop().replace(/^(?:v20261213_\d+_[0-9a-f]{8,64}_|\d+_)/, ''); const m = d.match(/^(.*)\.([A-Za-z0-9]+)$/); const n = (m ? m[1] : d).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); return `<span>${esc(n)}</span>` + (m ? `<i>${esc(m[2].toUpperCase())}</i>` : ''); };
+const anzeige = (k) => { const d = k.split('/').pop().replace(/^(?:v202612(?:13|21)_\d+_[0-9a-f]{8,64}_|\d+_)/, ''); const m = d.match(/^(.*)\.([A-Za-z0-9]+)$/); const n = (m ? m[1] : d).replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); return `<span>${esc(n)}</span>` + (m ? `<i>${esc(m[2].toUpperCase())}</i>` : ''); };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const seite = (titel, inhalt, status = 200) => new Response(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(titel)} | Bildungsmanufaktur</title>
 <style>body{font-family:system-ui,sans-serif;background:#FFF8EC;color:#262830;margin:0;padding:32px 16px}main{max-width:720px;margin:auto;background:#fff;border:2.5px solid #262830;border-radius:18px;box-shadow:4px 4px 0 #262830;padding:28px}h1{margin-top:0;font-size:28px}ul{padding:0;list-style:none}li{margin:14px 0;padding:14px;border:2px solid #262830;border-radius:12px}a.btn{display:flex;justify-content:space-between;align-items:center;gap:10px;box-sizing:border-box;max-width:100%;margin-top:8px;background:#E07A2E;color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.3;padding:10px 16px;border-radius:14px;border:2px solid #262830;overflow-wrap:anywhere}a.btn i{font-style:normal;font-size:12px;background:#fff;color:#262830;border-radius:6px;padding:2px 7px;flex-shrink:0}small{color:#666}</style></head><body><main>${inhalt}<p><small><a href="${SHOP}">Zurück zum Shop</a> · Fragen? kontakt@bildungsmanufaktur.shop</small></p></main></body></html>`, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
@@ -113,7 +113,7 @@ export default {
 };
 
 function dateiErlaubt(id, key) {
-  if (Object.hasOwn(MANIFEST.dateien, id)) return MANIFEST.dateien[id].includes(key);
+  if (Object.hasOwn(MANIFEST.dateien, id)) return MANIFEST.dateien[id].includes(key) || (id === '2501751' && key.startsWith('2501751_')); // Alte direkte Kaufdateilinks bleiben für berechtigte Käufer gültig.
   return key.startsWith(id + '_');
 }
 
@@ -129,7 +129,8 @@ async function datei(env, key) {
   const h = new Headers();
   o.writeHttpMetadata(h);
   h.set('content-type', (ARTEN[endung(key)] || [])[0] || 'application/octet-stream');
-  h.set('content-disposition', `attachment; filename="${key.split('/').pop().replace(/"/g, '')}"`);
+  const name = key.split('/').pop().replace(/^v20261221_2501751_[0-9a-f]{12}_/, '').replace(/"/g, '');
+  h.set('content-disposition', `attachment; filename="${name}"`);
   h.set('cache-control', 'private, no-store');
   return new Response(o.body, { headers: h });
 }
