@@ -117,7 +117,7 @@ def thema_url(k):
 
 
 NAV = [('/', 'Start'), ('/materialien.html', 'Materialien'), ('/sparpakete.html', 'Sparpakete'),
-       ('/gratis.html', 'Gratis'), ('/ratgeber.html', 'Ratgeber'), ('/meine-materialien.html', 'Meine Materialien'), ('/#ueber', 'Über mich')]
+       ('/gratis.html', 'Gratis'), ('/ratgeber.html', 'Ratgeber'), ('/newsletter.html', 'Newsletter'), ('/#ueber', 'Über mich')]
 
 
 BASE = 'https://bildungsmanufaktur.shop'  # Hauptadresse ohne www
@@ -1165,8 +1165,42 @@ fetch('/api/konto',{method:'POST',headers:{'Content-Type':'application/json'},bo
 .then(function(r){return r.json();}).then(function(d){if(!d.ok)throw new Error(d.fehler||'Fehler');f.innerHTML='<h3 style="margin:0">Schau in dein Postfach!</h3><p style="margin-bottom:0">Wenn es zu dieser Adresse Käufe gibt, ist der Zugangslink jetzt unterwegs (bitte auch im Spam-Ordner nachsehen).</p>';})
 .catch(function(err){b.disabled=false;b.textContent='Zugangslink schicken';m.style.color='#C0392B';m.textContent='Das hat nicht geklappt. Bitte versuch es gleich noch einmal oder schreib an kontakt@bildungsmanufaktur.shop.';});});})();</script>'''
 page('meine-materialien.html', 'Meine Materialien', 'Alle gekauften Materialien jederzeit erneut herunterladen.', body, 'Meine Materialien')
-body = '<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150"><h1 style="margin:14px 0">Newsletter</h1><p class="lead">Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat, jederzeit abbestellbar.</p><div style="max-width:520px;margin:auto;text-align:left">' + nl_form() + '</div></div>'
-page('newsletter.html', 'Newsletter', 'Newsletter der Bildungsmanufaktur', body)
+NL_CSS = ('<style>.nl-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}'
+    '.nl-geschenk{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;text-align:center;box-shadow:var(--sh-m);transform:rotate(1.5deg)}'
+    '.nl-geschenk img{width:100%;max-width:230px;height:auto;border:2px solid var(--ink);border-radius:10px;background:#fff}'
+    '.nl-geschenk b{display:block;font-family:"Fredoka",sans-serif;font-size:20px;margin-top:10px}'
+    '.nl-geschenk .nl-fahne{position:absolute;top:-14px;left:-10px;background:var(--orange);color:#fff;font-family:"Fredoka",sans-serif;font-weight:600;padding:5px 14px;border-radius:999px;border:2px solid var(--ink);transform:rotate(-6deg)}'
+    '.nl-vorteile{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}'
+    '.nl-v{border:2px solid var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}'
+    '.nl-v .nl-zahl{font-family:"Titan One",sans-serif;font-size:34px;line-height:1}.nl-v h3{margin:0;font-size:21px}.nl-v p{margin:0}'
+    '.nl-schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}'
+    '.nl-schritte div{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 16px 16px 58px;position:relative}'
+    '.nl-schritte div:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}'
+    '.nl-faq details{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:10px}.nl-faq summary{font-weight:700;cursor:pointer}.nl-faq p{margin:8px 0 0}'
+    '@media(max-width:820px){.nl-hero{grid-template-columns:1fr}.nl-geschenk{max-width:300px;margin:0 auto}}</style>')
+body = f"""<section class="page-head dots" style="background-color:var(--tuerkis)"><div class="wrap nl-hero" style="align-items:center"><div class="txt">
+<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Newsletter</span></nav>
+<h1>Gratis-Material, bevor es alle haben</h1>
+<p class="lead">Einmal im Monat ein Freebie, Saisonmaterial rechtzeitig zur Jahreszeit und Rabatte zuerst. Dazu schenke ich dir vier Waldtier-Arbeitsblätter, sobald du deine Adresse bestätigt hast.</p>
+<div style="max-width:560px">{nl_form('Geschenk sichern')}</div></div>
+<div class="nl-geschenk"><span class="nl-fahne">Willkommensgeschenk</span><img src="/assets/cover/1965098.webp" alt="Deckblatt Waldtiere zuordnen und ausmalen, 4 Arbeitsblätter" width="230" loading="eager"><b>Vier Waldtier-Arbeitsblätter</b><span class="small">Zuordnen und ausmalen, ab Klasse 1</span></div></div></section>
+<section class="sec"><div class="wrap">{NL_CSS}<h2>Das bekommst du</h2>
+<div class="nl-vorteile">
+<div class="nl-v" style="background:var(--gruen)"><span class="nl-zahl">1</span><h3>Neue Freebies zuerst</h3><p>Etwa einmal im Monat ein kostenloses Material für deinen Unterricht. Du bekommst es vor allen anderen.</p></div>
+<div class="nl-v" style="background:var(--gelb)"><span class="nl-zahl">2</span><h3>Saison rechtzeitig</h3><p>Ich schicke dir Material zu Silvester, Ostern, Muttertag und Co. früh genug, damit du es in Ruhe vorbereiten kannst.</p></div>
+<div class="nl-v" style="background:var(--koralle)"><span class="nl-zahl">3</span><h3>Rabatte zuerst</h3><p>Aktionen und Preisvorteile für Sparpakete erfährst du als Erste oder Erster.</p></div>
+</div></div></section>
+<section class="sec"><div class="wrap"><h2>So einfach geht es</h2>
+<div class="nl-schritte"><div><b>E-Mail eintragen</b><br>Optional sagst du, ob du Grundschule oder Sekundarstufe I unterrichtest.</div><div><b>Adresse bestätigen</b><br>Du bekommst eine Mail mit einem Bestätigungslink.</div><div><b>Geschenk laden</b><br>Danach kommen die vier Waldtier-Arbeitsblätter direkt per Link.</div></div></div></section>
+<section class="sec"><div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="/assets/img/lampi/winter.webp" alt="" width="150" style="flex:0 0 auto"><div style="flex:1 1 320px"><h2 style="margin-top:0">Von einem Lehrer, für Lehrkräfte</h2>
+<p>Ich bin Lukas, selbst Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte, und schicke dir nur, was im Unterricht wirklich hilft. Keine Werbeflut, höchstens etwa eine Mail im Monat.</p></div></div></section>
+<section class="sec"><div class="wrap nl-faq"><h2>Häufige Fragen</h2>
+<details><summary>Was kostet der Newsletter?</summary><p>Nichts. Er ist kostenlos und du kannst ihn jederzeit mit einem Klick abbestellen.</p></details>
+<details><summary>Wie oft bekomme ich Mails?</summary><p>Etwa einmal im Monat, in der Saison manchmal etwas öfter.</p></details>
+<details><summary>Was passiert mit meiner Adresse?</summary><p>Sie wird nur für den Newsletter genutzt. Der Versand läuft über Brevo, einen Anbieter aus Berlin. Details stehen in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p></details>
+<details><summary>Warum fragt ihr nach der Schulform?</summary><p>Damit ich dir passendes Material schicke. Die Angabe ist freiwillig.</p></details>
+</div></section>"""
+page('newsletter.html', 'Newsletter: Gratis-Material für Lehrkräfte', 'Gratis-Material für Lehrkräfte per E-Mail: vier Waldtier-Arbeitsblätter zum Start, neue Freebies, Saisonmaterial und Rabatte zuerst. Etwa einmal im Monat.', body, 'Newsletter')
 
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
