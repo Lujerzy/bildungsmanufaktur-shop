@@ -103,10 +103,25 @@ for _m in P:
     for _t in _m['themen']: TANZ[_t] = TANZ.get(_t, 0) + 1
 THEMEN_AKTIV = [(k, n) for k, n, _ in THEMEN if TANZ.get(k, 0) >= 2]
 # Themen, die gerade in der Saison sind, zuerst (Startseite)
+# Phase nach Datum (BM_DATUM=2027-01-10 zum Ausprobieren). Weihnachtsmaterial rückt nach den Weihnachtsferien nach hinten.
 import datetime as _dt0
-THEMEN_JETZT = {1: ['fasching', 'silvester', 'winter'], 2: ['fasching', 'winter'], 3: ['ostern'], 4: ['ostern'], 5: ['muttertag'], 6: ['sommer', 'muttertag'],
+_HEUTE = _dt0.date.fromisoformat(os.environ['BM_DATUM']) if os.environ.get('BM_DATUM') else _dt0.date.today()
+
+
+def _phase(d):
+    md = (d.month, d.day)
+    if (12, 24) <= md or md < (1, 7): return 'ferien'          # 24.12. bis 6.1.: Silvester und Winter
+    if md < (2, 7): return 'fruehlingsfest'                      # 7.1. bis 6.2.: Frühlingsfest (Chinesisches Neujahr)
+    if md < (3, 1): return 'fasching'                            # 7.2. bis 28.2.: Fasching, dann Frühling
+    if md < (4, 16): return 'ostern'                             # 1.3. bis 15.4.: Frühling und Ostern
+    return 'monat'                                               # sonst nach Monat
+
+
+PHASE = _phase(_HEUTE)
+THEMEN_JETZT = {'ferien': ['silvester', 'winter'], 'fruehlingsfest': ['silvester', 'fasching', 'winter'], 'fasching': ['fasching', 'ostern', 'winter'],
+                'ostern': ['ostern', 'muttertag']}.get(PHASE) or {5: ['muttertag'], 6: ['sommer', 'muttertag'],
                 7: ['sommer'], 8: ['schulstart'], 9: ['schulstart', 'herbst'], 10: ['herbst'], 11: ['weihnachten', 'herbst'],
-                12: ['weihnachten', 'silvester', 'winter']}.get(_dt0.date.today().month, [])
+                12: ['weihnachten', 'silvester', 'winter'], 4: ['ostern']}.get(_HEUTE.month, [])
 # Lampi im Themen-Kostüm (site/assets/img/lampi, gebaut mit generator/lampi/posen_bauen.py)
 THEMA_LAMPI = {'weihnachten': 'lampi/weihnachten.webp', 'silvester': 'lampi/silvester.webp', 'winter': 'lampi/winter.webp'}
 THEMA_FARBE = ['var(--koralle)', 'var(--gelb)', 'var(--tuerkis)', 'var(--gruen)', 'var(--lila)', 'var(--pink)', 'var(--blau)']
@@ -328,6 +343,14 @@ AUTOR_BOX = '<div class="autor-box"><img src="/assets/img/liest.webp" alt="" wid
 
 # ---------------- Startseite ----------------
 home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
+# Je nach Phase nach vorn: Frühlingsfest, Ostern. Weihnachtsmaterial (Pakete, Advent, Dezember) fällt nach den Ferien heraus.
+_VORN = {'fruehlingsfest': ['2604178', '2604199', '2603964', '2604136'], 'fasching': ['2604178', '2604199', '1926532', '1940860'],
+         'ostern': ['1926532', '1940860', '1954502', '2604178']}
+_WEIHN = ('2438493', '2437611', '2437941', '2437586')
+if PHASE in _VORN:
+    home_ids = _VORN[PHASE] + [i for i in home_ids if i not in _VORN[PHASE] and i not in _WEIHN]
+# Drei Hefte im Hauptbild (je Phase)
+HERO = {'ostern': ['1926532', '1940860', '1954502'], 'fasching': ['2604178', '2604199', '1926532'], 'fruehlingsfest': ['2604178', '2604199', '2603964']}.get(PHASE, ['2604178', '2602954', '2603964'])
 faecher_html = '\n'.join(
     f'<a class="fach" href="{fach_url(n)}"><span class="i" style="background:{bg}"><img src="/assets/img/{i}" alt="" width="64" height="64"></span><span>{E(n)}<small>{FANZ.get(n, 0)} {"Material" if FANZ.get(n, 0) == 1 else "Materialien"}</small></span></a>'
     for n, i, bg in FAECHER if n != 'Saison & Feste')
@@ -346,9 +369,9 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 <div class="collage" aria-hidden="true">
 <span class="blob"></span>
-<img class="c1" src="{BY['2604178']['thumb']}" alt="">
-<img class="c2" src="{BY['2602954']['thumb']}" alt="">
-<img class="c3" src="{BY['2603964']['thumb']}" alt="">
+<img class="c1" src="{BY[HERO[0]]['thumb']}" alt="">
+<img class="c2" src="{BY[HERO[1]]['thumb']}" alt="">
+<img class="c3" src="{BY[HERO[2]]['thumb']}" alt="">
 <img class="fig" src="/assets/img/winkt.webp" alt="">
 </div>
 </div></section>
@@ -462,8 +485,10 @@ META_TEXT = {
 assert all(len(t) <= 155 for t in META_TEXT.values())
 # Reihenfolge „Empfohlen“: Highlights, Pakete, Arbeitshefte, aktuelle Saison, Rest nach Preis, Gratis zuletzt
 import datetime as _dt
-_monat = _dt.date.today().month
-_SAISON_JETZT = {11: r'Advent|Weihnacht|Nikolaus|Winter|Silvester|Neujahr|Lebkuchen|Plätzchen', 12: r'Advent|Weihnacht|Nikolaus|Winter|Silvester|Neujahr|Lebkuchen|Plätzchen',
+_monat = _HEUTE.month
+_SAISON_PHASE = {'ferien': r'Silvester|Neujahr|Winter|Schnee', 'fruehlingsfest': r'Frühlingsfest|Chinesisch|Neujahr|Fasching|Karneval|Winter',
+                'fasching': r'Fasching|Karneval|Frühling|Ostern|Valentin', 'ostern': r'Ostern|Frühling|Muttertag'}
+_SAISON_JETZT = _SAISON_PHASE.get(PHASE) or {11: r'Advent|Weihnacht|Nikolaus|Winter|Silvester|Neujahr|Lebkuchen|Plätzchen', 12: r'Advent|Weihnacht|Nikolaus|Winter|Silvester|Neujahr|Lebkuchen|Plätzchen',
                  1: r'Winter|Silvester|Neujahr|Schnee', 2: r'Fasching|Karneval|Valentin|Winter', 3: r'Ostern|Frühling', 4: r'Ostern|Frühling', 5: r'Muttertag|Frühling|Sommer',
                  6: r'Sommer|Vatertag|Ferien', 7: r'Sommer|Ferien', 8: r'Schulstart|Einschulung|Schuljahr', 9: r'Herbst|Schulstart|Schuljahr', 10: r'Herbst|Halloween|Laterne|St\.? Martin'}.get(_monat, r'$^')
 def _rang(m):
