@@ -956,6 +956,8 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rg-bilder img{display:block;width:150px;height:auto;border:2px solid #232733;border-radius:12px;background:#fff;margin-bottom:8px;box-shadow:3px 3px 0 rgba(35,39,51,.25);transition:transform .15s}'
     '.rg-bilder a:nth-child(odd) img{transform:rotate(-1.5deg)}.rg-bilder a:nth-child(even) img{transform:rotate(1.5deg)}.rg-bilder a:hover img{transform:translateY(-4px) rotate(0)}'
     '.rg-bilder span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    '.rg-foto{display:block;width:100%;max-width:520px;height:auto;margin:14px 0 4px;border:2px solid #232733;border-radius:14px;box-shadow:3px 3px 0 rgba(35,39,51,.25)}'
+    '.rg-foto-lampi{display:block;width:150px;height:auto;margin:10px 0 0}'
     '.rg-lampi{flex:0 0 auto;width:110px;height:auto}@media(max-width:860px){.rg-lampi{display:none}}'
     '@media(max-width:860px){.rg-sec{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;box-shadow:4px 4px 0 #232733}.rg-txt h2{font-size:23px}'
     '.rg-bilder{gap:10px;justify-content:center}.rg-bilder a{flex:1 1 0;min-width:0;max-width:none;width:auto;font-size:12px}.rg-bilder a:only-child{flex:0 1 72%;font-size:14px}.rg-bilder a:first-child:nth-last-child(2),.rg-bilder a:last-child:nth-child(2){flex:0 1 46%}.rg-bilder img{width:100%}}@media(min-width:861px){.rg-bilder a:only-child,.rg-bilder a:only-child img{width:210px}}'
@@ -966,6 +968,8 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rk-bild .rk-c0{transform:rotate(-6deg) translateY(-6px)}.rk-bild .rk-c1{transform:translateY(-22px);z-index:2;width:38cqw}.rk-bild .rk-c2{transform:rotate(6deg) translateY(-6px)}'
     '.rk-bild>.rk-lampi{position:absolute;right:8px;top:8px;width:78px;border:0;border-radius:0;background:none;box-shadow:none;margin:0;transform:none}'
     '.rk-txt{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}.rk-txt h2{font-size:21px;line-height:1.2;margin:0}.rk-txt p{margin:0;font-size:15.5px;line-height:1.55}.rk-txt .btn{align-self:flex-start;margin-top:auto}</style>')
+RATGEBER_FOTO = {('winter', 1): ('ratgeber-schneeflocke.jpg', 'Gefaltete Papierschneeflocke am Fenster', 'rg-foto'),
+                 ('muttertag', 0): ('lampi/bastelt.webp', 'Lampi schneidet einen Stern aus Papier', 'rg-foto-lampi')}
 RATGEBER_LAMPI = {'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
 RATGEBER_DATUM = '2026-12-16'
 for _slug, _r in RATGEBER.items():
@@ -977,8 +981,11 @@ for _slug, _r in RATGEBER.items():
             _po = ['daumen', 'zeigt', 'winkt', 'liest'][n % 4]
             return f'<img class="rg-lampi" src="/assets/img/{_po}.webp" alt="" width="110" loading="lazy">'
         return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="150" loading="lazy"><span>{E(BY[i]["titel"])}</span></a>' for i in ids) + '</div>'
+    def _foto(n):
+        f = RATGEBER_FOTO.get((_slug, n))
+        return f'<img class="{f[2]}" src="/assets/img/{f[0]}" alt="{E(f[1])}" loading="lazy">' if f else ''
     _inh = '<nav class="rg-inhalt" aria-label="Inhalt">' + ''.join(f'<a href="#abschnitt-{n+1}">{E(h)}</a>' for n, (h, ts) in enumerate(_r['abschnitte'])) + '</nav>' if len(_r['abschnitte']) > 2 else ''
-    _abs = RATGEBER_CSS + _inh + ''.join(f'<div class="rg-sec c{n % 4}{" ohne" if n >= len(_sb) or not _sb[n] else ""}" id="abschnitt-{n+1}"><div class="rg-txt"><span class="rg-nr">{n+1}</span><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
+    _abs = RATGEBER_CSS + _inh + ''.join(f'<div class="rg-sec c{n % 4}{" ohne" if n >= len(_sb) or not _sb[n] else ""}" id="abschnitt-{n+1}"><div class="rg-txt"><span class="rg-nr">{n+1}</span><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + _foto(n) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
     _karten = ''.join(card(BY[i]) for i in _r['ids'][:8])
     _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
