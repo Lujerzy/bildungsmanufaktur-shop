@@ -229,6 +229,7 @@ async function api(req, env, pfad) {
     if (pfad === 'checkout') return await apiCheckout(req, env);
     if (pfad === 'stripe-webhook') return await apiWebhook(req, env);
     if (pfad === 'newsletter') return await apiNewsletter(req, env);
+    if (pfad === 'gutschein') return await apiGutschein(req, env);
     if (pfad === 'konto') return await apiKonto(req, env);
     if (pfad === 'widerruf') return await apiWiderruf(req, env);
   } catch (e) {
@@ -249,6 +250,7 @@ async function apiCheckout(req, env) {
   const origin = new URL(req.url).origin;
   const p = new URLSearchParams();
   p.set('mode', 'payment'); p.set('customer_email', email); p.set('locale', 'de');
+  p.set('allow_promotion_codes', 'true');
   p.set('success_url', `${origin}/danke.html?session_id={CHECKOUT_SESSION_ID}`);
   p.set('cancel_url', `${origin}/warenkorb.html`);
   p.set('payment_intent_data[description]', 'Bildungsmanufaktur – digitale Unterrichtsmaterialien');
@@ -443,7 +445,7 @@ async function apiNewsletter(req, env) {
   }
   // Freiwillige Angabe: Schulform (Feld SCHULFORM in Brevo wird bei Bedarf angelegt)
   const stufe = { gs: 'Grundschule', sek: 'Sekundarstufe I', beides: 'Beides' }[String(d.stufe || '')] || '';
-  const body = { email, includeListIds: [nlListe], templateId: 1, redirectionUrl: SHOP_URL + '/newsletter-bestaetigt.html' };
+  const body = { email, includeListIds: [nlListe], templateId: 1, redirectionUrl: SHOP_URL + '/newsletter-bestaetigt.html?e=' + encodeURIComponent(email) + '&g=' + (await gutscheinSignatur(env, email)) };
   if (stufe) {
     await brevo(env, '/contacts/attributes/normal/SCHULFORM', { method: 'POST', body: JSON.stringify({ type: 'text' }) });
     body.attributes = { SCHULFORM: stufe };
@@ -451,6 +453,67 @@ async function apiNewsletter(req, env) {
   const r = await brevo(env, '/contacts/doubleOptinConfirmation', { method: 'POST', body: JSON.stringify(body) });
   if (!r.ok && r.status !== 204) throw new Error('DOI ' + r.status + ' ' + (await r.text()).slice(0, 150));
   return json(200, { ok: true });
+}
+
+// ---------- Willkommensgutschein: 10 %, einmalig, persönlicher Code, 30 Tage ----------
+const GUTSCHEIN_KUPFER = 'newsletter-10';
+const GUTSCHEIN_TAGE = 30;
+async function gutscheinSignatur(env, email) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.STRIPE_WEBHOOK_SECRET || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return hex(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode('nl-gutschein|' + email))).slice(0, 40);
+}
+const stripe = (env, pfad, opt = {}) => fetch('https://api.stripe.com/v1' + pfad, { ...opt, headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'Content-Type': 'application/x-www-form-urlencoded' } });
+function zufallsCode() {
+  const z = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', b = crypto.getRandomValues(new Uint8Array(6));
+  return 'WILLKOMMEN-' + [...b].map((x) => z[x % z.length]).join('');
+}
+async function gutscheinErstellen(env) {
+  let g = await stripe(env, '/coupons/' + GUTSCHEIN_KUPFER);
+  if (g.status === 404) {
+    g = await stripe(env, '/coupons', { method: 'POST', body: new URLSearchParams({ id: GUTSCHEIN_KUPFER, percent_off: '10', duration: 'once', name: 'Newsletter-Willkommensgutschein 10 %' }) });
+  }
+  if (!g.ok) throw new Error('Stripe-Gutschein ' + g.status + ' ' + (await g.text()).slice(0, 150));
+  const code = zufallsCode();
+  const basis = { code, max_redemptions: '1', expires_at: String(Math.floor(Date.now() / 1000) + GUTSCHEIN_TAGE * 86400) };
+  let r = await stripe(env, '/promotion_codes', { method: 'POST', body: new URLSearchParams({ ...basis, coupon: GUTSCHEIN_KUPFER }) });
+  if (!r.ok) {
+    const t = await r.text();
+    if (!/promotion/i.test(t)) throw new Error('Stripe-Code ' + r.status + ' ' + t.slice(0, 150));
+    r = await stripe(env, '/promotion_codes', { method: 'POST', body: new URLSearchParams({ ...basis, 'promotion[type]': 'coupon', 'promotion[coupon]': GUTSCHEIN_KUPFER }) });
+    if (!r.ok) throw new Error('Stripe-Code ' + r.status + ' ' + (await r.text()).slice(0, 150));
+  }
+  return code;
+}
+function gutscheinMail(code) {
+  const betreff = 'Dein Gutschein: 10 % auf deine erste Bestellung';
+  const html = rahmen(`<h2 style="margin-top:0">Danke für deine Anmeldung!</h2><p>Als Willkommensgeschenk bekommst du <b>10 % Rabatt</b> auf deine nächste Bestellung im Shop.</p><p style="text-align:center;font-size:24px;letter-spacing:2px;font-weight:bold;background:#FFF0CC;border:2px dashed #262830;border-radius:12px;padding:14px">${code}</p><p>So löst du ihn ein: Leg Materialien in den Warenkorb und gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Der Code gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.</p>${knopf(SHOP_URL + '/materialien.html', 'Materialien ansehen')}`);
+  const text = `Danke für deine Anmeldung!\n\nDein Willkommensgeschenk: 10 % Rabatt auf deine nächste Bestellung.\nCode: ${code}\n\nGib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Er gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.\n${SHOP_URL}/materialien.html`;
+  return { betreff, html, text };
+}
+async function apiGutschein(req, env) {
+  let d; try { d = await req.json(); } catch { return json(400, { fehler: 'Ungültige Anfrage.' }); }
+  const email = String(d.e || '').trim().toLowerCase().slice(0, 200);
+  const g = String(d.g || '');
+  if (!MAIL_RE.test(email) || !env.STRIPE_WEBHOOK_SECRET || g !== (await gutscheinSignatur(env, email))) return json(403, { fehler: 'Dieser Link ist ungültig.' });
+  const c = await brevo(env, '/contacts/' + encodeURIComponent(email));
+  if (!c.ok) return json(403, { fehler: 'Bitte bestätige zuerst deine Anmeldung.' });
+  const kontakt = await c.json();
+  if (!nlListe) {
+    const l = await brevo(env, '/contacts/lists?limit=50');
+    nlListe = (((await l.json()).lists || []).find((x) => x.name === 'Shop-Newsletter') || {}).id;
+  }
+  if (kontakt.emailBlacklisted || !(kontakt.listIds || []).includes(nlListe)) return json(403, { fehler: 'Bitte bestätige zuerst deine Anmeldung.' });
+  const vorhanden = (kontakt.attributes || {}).GUTSCHEIN;
+  if (vorhanden) return json(200, { code: vorhanden, bekannt: true });
+  const code = await gutscheinErstellen(env);
+  await brevo(env, '/contacts/attributes/normal/GUTSCHEIN', { method: 'POST', body: JSON.stringify({ type: 'text' }) });
+  const u = await brevo(env, '/contacts', { method: 'POST', body: JSON.stringify({ email, updateEnabled: true, attributes: { GUTSCHEIN: code } }) });
+  if (!u.ok && u.status !== 204) throw new Error('Brevo-Gutschein ' + u.status);
+  try {
+    const m = gutscheinMail(code);
+    await sendeMail(env, { an: email, betreff: m.betreff, html: m.html, text: m.text });
+  } catch (e) { console.error('Gutschein-Mail', e.message); }
+  return json(200, { code });
 }
 
 async function kontoToken(env, email) {
