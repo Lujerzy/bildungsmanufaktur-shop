@@ -23,7 +23,8 @@
   }
   await Promise.all(Array.from({ length: 12 }, lade));
   log('geladen');
-  const api = (p, o = {}) => fetch('/api/v4/accounts/' + A + p, { credentials: 'include', ...o });
+  const atok = (window.bootstrap && window.bootstrap.atok) || '';
+  const api = (p, o = {}) => fetch('/api/v4/accounts/' + A + p, { credentials: 'include', ...o, headers: { 'x-atok': atok, ...(o.headers || {}) } });
   const s = await (await api(`/workers/scripts/${W}/assets-upload-session`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ manifest }) })).json();
   if (!s.success) { log('Session-Fehler ' + JSON.stringify(s.errors)); return; }
   let fertigJwt = s.result.jwt;
