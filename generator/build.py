@@ -177,6 +177,18 @@ def kurztext(t, n=155):
     return t if len(t) <= n else t[:n - 2].rsplit(' ', 1)[0].rstrip(',;:–-') + ' …'
 
 
+def google_titel(t, n=65):
+    """Zu lange Produkttitel für den Seitentitel kürzen: Untertitel weglassen, Klasse behalten."""
+    if len(t) <= n: return t
+    kl = re.search(r'(?:Kl\.|Klasse)\s*\d+(?:\s*[–/-]\s*\d+)?|Grundschule', t)
+    kopf = re.split(r'\s*[:|]\s+|\s+[–—]\s+', t)[0]
+    if len(kopf) < 15: kopf = t
+    zusatz = f' – {kl.group(0)}' if kl and kl.group(0) not in kopf else ''
+    if len(kopf) + len(zusatz) > n:
+        kopf = kopf[:n - len(zusatz) - 1].rsplit(' ', 1)[0].rstrip(' ,;:–-&+') + '…'
+    return kopf + zusatz
+
+
 def jsonld(daten):
     return '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
 
@@ -186,7 +198,8 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
         f'<a href="{h}"{" class=gratis" if l == "Gratis" else ""}{" aria-current=page" if l == active else ""}>{l}</a>'
         for h, l in NAV)
     # Google zeigt etwa 60 Zeichen: bei langen Titeln den Namen weglassen, damit der Inhalt sichtbar bleibt
-    voll = title if ('Bildungsmanufaktur' in title or len(title) > 46) else f'{title} | Bildungsmanufaktur'
+    # Name nur anhängen, wenn der Titel samt Zusatz höchstens 65 Zeichen lang bleibt
+    voll = title if ('Bildungsmanufaktur' in title or len(title) > 43) else f'{title} | Bildungsmanufaktur'
     if INDEXIEREN and path not in NICHT_INDEXIEREN:
         url = adresse(path)
         meta = '\n'.join([
@@ -446,7 +459,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 ORG = {'@type': 'Organization', '@id': BASE + '/#org', 'name': 'Bildungsmanufaktur', 'url': BASE + '/',
        'logo': BASE + '/apple-touch-icon.png', 'email': 'kontakt@bildungsmanufaktur.shop',
        'founder': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'sameAs': ['https://www.instagram.com/diebildungsmanufaktur']}
-page('index.html', 'Bildungsmanufaktur – Unterrichtsmaterial für Klasse 1 bis 10 als PDF',
+page('index.html', 'Bildungsmanufaktur – Unterrichtsmaterial Klasse 1 bis 10 als PDF',
      'Arbeitsblätter, Arbeitshefte, Rätsel und Sparpakete für Grundschule und Sekundarstufe I – differenziert, mit Lösungen, sofort als PDF zum Download. Von einem Lehrer.', body, 'Start',
      daten=jsonld({'@context': 'https://schema.org', '@graph': [ORG, {'@type': 'WebSite', 'name': 'Bildungsmanufaktur', 'url': BASE + '/', 'inLanguage': 'de',
                    'publisher': {'@id': BASE + '/#org'}}]}))
@@ -579,6 +592,7 @@ def stufe_link(m):
     return klasse_url(kl[0]) if kl else '/materialien.html'
 
 
+META_VERGEBEN, TITEL_VERGEBEN = set(), set()
 for m in P:
     x = VS_EXTRA if m['eduki'] == '2425910' else None
     bilder = [(m['src'], 'Deckblatt')]
@@ -701,7 +715,13 @@ for m in P:
         {'@type': 'ListItem', 'position': 4, 'name': m['titel'], 'item': adresse(pfad)}]}
     fs = FACH_IM_SATZ.get(m['fach'], m['fach'])
     meta = META_TEXT.get(m['eduki']) or kurztext(f"{ART_TXT.get(m['art'], m['art'])}{' für ' + fs if fs else ''}, {stufe_lang(m)}. {beschr}")
-    page(pfad, seitentitel(m), meta, body, 'Materialien', bild=m['og'], og_typ='product',
+    if meta in META_VERGEBEN:  # gleiche Anfänge: dann mit dem Materialnamen beginnen
+        meta = kurztext(f"{m['titel']}: {beschr}")
+    META_VERGEBEN.add(meta)
+    gt = google_titel(seitentitel(m))
+    if gt in TITEL_VERGEBEN: gt = seitentitel(m)  # Kürzung wäre doppelt
+    TITEL_VERGEBEN.add(gt)
+    page(pfad, gt, meta, body, 'Materialien', bild=m['og'], og_typ='product',
          daten=jsonld({'@context': 'https://schema.org', '@graph': [produkt, krumen]}))
 
 # ---------------- Fach-, Klassen- und Paketseiten ----------------
@@ -775,7 +795,7 @@ _KL = [m for m in P if m['fach'] == 'Klassenleben' or {'schulstart', 'vertretung
 if len(_KL) >= 6:
     _t = ('Klassenlehrkräfte: Kennenlernen, Klassenleben und Vertretungsstunde. Fertige Materialien für Klassenleitung, Klassenrat, den ersten Schultag, '
           'Vertretungsstunden und die letzte Stunde vor den Ferien – als PDF zum Ausdrucken, mit Lösungen.')
-    landing('fuer-klassenlehrkraefte.html', 'Für Klassenlehrkräfte', 'Material für Klassenlehrkräfte: Kennenlernen, Klassenleben &amp; Vertretung',
+    landing('fuer-klassenlehrkraefte.html', 'Für Klassenlehrkräfte', 'Klassenlehrkräfte: Kennenlernen, Klassenleben &amp; Vertretung',
             E(_t), _KL, [('Materialien', '/materialien.html')], _t)
 
 for n in KLASSEN:
