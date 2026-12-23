@@ -285,6 +285,9 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 '''
 
 
+# Zahlungsarten: nur was das Stripe-Bezahlfenster wirklich anbietet (abgelesen 23.12.2026). Kein PayPal.
+ZAHLARTEN = ['Visa', 'Mastercard', 'American Express', 'Klarna', 'Apple Pay', 'Amazon Pay']
+ZAHL_HTML = '<ul class="zahlarten" aria-label="Zahlungsarten">' + ''.join(f'<li>{z}</li>' for z in ZAHLARTEN) + '</ul>'
 FOOT = '''</main>
 <footer class="site-foot">
 <div class="wrap cols">
@@ -293,13 +296,14 @@ FOOT = '''</main>
 <nav aria-label="Rechtliches"><b>Rechtliches</b><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/agb.html">AGB &amp; Nutzungsrechte</a><a href="/widerrufsbelehrung.html">Widerrufsbelehrung</a><a class="widerruf-link" href="/widerruf.html">Vertrag widerrufen</a></nav>
 <nav aria-label="Hilfe"><b>Hilfe</b><a href="/meine-materialien.html">Meine Materialien</a><a href="/agb.html#lizenzen">Einzel- &amp; Schullizenz</a><a href="/kontakt.html">Kontakt &amp; Schulbestellung</a><a href="https://www.instagram.com/diebildungsmanufaktur">Instagram</a></nav>
 </div>
+<div class="wrap foot-zahl"><b>Bezahlen mit</b>{ZAHL}</div>
 <div class="wrap bottom"><span>© 2026 Bildungsmanufaktur · Lukas Jaskolka</span><span>Alle Preise sind Endpreise. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span></div>
 </footer>
 <script src="/assets/js/site.js?v={VER}" defer></script>
 </body>
 </html>
 '''
-FOOT = FOOT.replace('{VER}', VER)
+FOOT = FOOT.replace('{VER}', VER).replace('{ZAHL}', ZAHL_HTML)
 
 
 NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Versand über Brevo, das auch misst, ob du den Newsletter öffnest und welche Links du anklickst. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
@@ -375,7 +379,10 @@ def card(m):
 </article>'''
 
 
-AUTOR_BOX = '<div class="autor-box"><img src="/assets/img/liest.webp" alt="" width="64" height="64" loading="lazy"><p><b>Von Lukas</b> – Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte. <a href="/#ueber">Mehr über mich</a></p></div>'
+AUTOR_BOX = ('<div class="autor-box entstehen"><img src="/assets/img/liest.webp" alt="" width="64" height="64" loading="lazy"><div><h2>So entstehen unsere Hefte</h2><ul>'
+             '<li><b>Von einem Lehrer:</b> Lukas unterrichtet in Schleswig-Holstein und baut das Material, das er sich selbst gewünscht hätte.</li>'
+             '<li><b>Für deinen Unterricht:</b> fertig zum Ausdrucken, viele Hefte in Niveaus und mit Lösungen. Was drin ist, steht in der Beschreibung.</li>'
+             '<li><b>Fehler gefunden?</b> <a href="/kontakt.html">Schreib mir</a>.</li></ul><a href="/#ueber">Mehr über mich</a></div></div>')
 
 # ---------------- Startseite ----------------
 home_ids = ['2603964', '2604136', '2604178', '2604199', '2602954', '2602957', '2438493', '2437611', '2425910', '2441649', '2437941', '2433934', '2442098', '2419366', '2437586', '2442712', '2441758', '2437963']
@@ -412,7 +419,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 </div></section>
 
-<section class="beweis"><div class="wrap"><p><b>Über 7.000 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
+<section class="beweis"><div class="wrap"><p><b>Über 7.800 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
 
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
@@ -430,7 +437,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="themen"><div class="wrap themen-box">
 <div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
 <div class="themen">{themen_html}</div>
-<p style="margin:18px 0 0"><b><a href="/ratgeber.html">Ratgeber</a>:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a></p></div>
+<p style="margin:18px 0 0"><b><a href="/ratgeber.html">Ratgeber</a>:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a> · <a href="/ratgeber/klassendienste.html">Klassendienste</a> · <a href="/ratgeber/routinen.html">Routinen</a> · <a href="/ratgeber/geburtstagskiste.html">Geburtstagskiste</a></p></div>
 <img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
 
@@ -683,7 +690,8 @@ for m in P:
 <label><input type="radio" name="lizenz" value="Schullizenz"><span><span class="n">Schullizenz</span><span class="d">Für alle Lehrkräfte deiner Schule</span></span><span class="p">{euro(m["schul"])}</span></label>
 </fieldset>
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button type="button" class="btn" data-add="{m['id']}">In den Warenkorb</button><span class="small muted">Sofort-Download {'als PDF und Präsentation' if mit_praesi(m) else 'als PDF'} nach dem Kauf</span></div>
-<p class="small muted" style="margin:0">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>'''
+<p class="small muted" style="margin:0">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
+{ZAHL_HTML}'''
     ticks = ''.join(f'<li>{E(t)}</li>' for t in x['ticks']) if x else ''
     bausteine = ''
     if x:
@@ -1004,8 +1012,63 @@ RATGEBER = {
         ],
         ids=['1978821', '1979920', '1971059', '1974790', '1991509'],
         mehr=('/thema/muttertag.html', 'Alle Materialien zu Muttertag und Vatertag')),
+    'klassendienste': dict(
+        titel='Klassendienste einführen: Ämter verteilen, die wirklich laufen',
+        desc='Klassendienste und Klassenämter einführen: Welche Dienste sinnvoll sind, wie du sie fair verteilst und sichtbar machst. Mit Material für Klasse 5/6.',
+        intro='Tafel wischen, lüften, Material holen: Klassendienste nehmen dir Kleinigkeiten ab und geben Kindern Verantwortung. Damit das nicht nach zwei Wochen einschläft, braucht es wenige klare Dienste, einen sichtbaren Plan und einen festen Moment zum Wechseln.',
+        abschnitte=[
+            ('Lieber wenige Dienste, die gebraucht werden', [
+                'Sammle mit der Klasse, was im Alltag wirklich anfällt. Typisch sind Tafel, Lüften, Ordnung und Müll, Material austeilen, Blumen, Licht und Geräte. Jeder Dienst bekommt einen Satz, der sagt, was genau zu tun ist und wann.',
+                'Ein Dienst, den niemand braucht, wird schnell vergessen. Streich ihn dann lieber.']),
+            ('Fair verteilen', [
+                'Zwei Kinder pro Dienst helfen, wenn jemand fehlt. Wechselt an einem festen Tag, zum Beispiel montags, und rückt im Plan eine Stelle weiter. So kommt jedes Kind an jede Aufgabe.',
+                'In höheren Klassen kann man sich auf ein Amt auch bewerben. Dann begründen die Kinder kurz, warum es zu ihnen passt.']),
+            ('Sichtbar machen', [
+                'Häng den Plan auf Augenhöhe auf, mit Namenskarten zum Umstecken. Wer nachsehen kann, muss nicht fragen. Plane am Ende der Woche zwei Minuten ein: Was hat geklappt, was fehlt?']),
+            ('Fertiges Material für Klasse 5/6', [
+                'Das Starterpaket Klassenregeln und Rituale enthält 12 Ämterkarten, einen Ämterplan und eine Bewerbung für ein Klassenamt, dazu Regelplakate, Klassenvertrag und Ruhesignal-Karten.']),
+        ],
+        ids=['2446006'],
+        mehr=('/fuer-klassenlehrkraefte.html', 'Alle Materialien für Klassenlehrkräfte')),
+    'routinen': dict(
+        titel='Routinen im Unterricht: Weniger ansagen, mehr lernen',
+        desc='Routinen im Unterricht einführen: Stundenbeginn, Ruhesignal, Lautstärke und Stundenende. Konkrete Tipps und passendes Material zum Ausdrucken.',
+        intro='Wenn die Klasse weiß, wie eine Stunde beginnt, wie es leise wird und wie sie endet, musst du weniger erklären. Routinen brauchen am Anfang Zeit und zahlen sie später zurück. Fang mit einer an und nimm die nächste erst dazu, wenn die erste sitzt.',
+        abschnitte=[
+            ('Ankommen und anfangen', [
+                'Eine feste Startaufgabe an der Tafel oder auf dem Platz gibt allen sofort etwas zu tun. Sie darf klein sein: drei Aufgaben zur Wiederholung, ein Rätsel oder eine Frage zum Thema.']),
+            ('Ein Ruhesignal für alle', [
+                'Wähle ein Signal und bleib dabei, zum Beispiel die erhobene Hand. Übt es wie eine kleine Aufgabe und vereinbart, was dann jedes Kind tut: still sein, Stift weg, nach vorn schauen.']),
+            ('Lautstärke sichtbar machen', [
+                'Eine Skala von 0 bis 4 zeigt vor jeder Arbeitsphase, wie laut es sein darf, von Stillarbeit bis Gruppengespräch. Das Starterpaket für Klasse 5/6 enthält dazu ein Plakat und 8 Ruhesignal-Karten.']),
+            ('Ein klares Stundenende', [
+                'Zwei Minuten reichen: aufräumen, ein Satz dazu, was heute hängen geblieben ist, dann verabschieden. So endet die Stunde nicht im Zusammenpacken.']),
+            ('Wenn jemand anderes unterrichtet', [
+                'Routinen helfen auch in der Vertretung. Die Notfallmappen haben zu jeder Stunde einen Laufzettel mit Ablauf in drei Schritten.']),
+        ],
+        ids=['2446006', '2443125', '2443144'],
+        mehr=('/fuer-klassenlehrkraefte.html', 'Alle Materialien für Klassenlehrkräfte')),
+    'geburtstagskiste': dict(
+        titel='Geburtstagskiste in der Grundschule: Feiern ohne Stress',
+        desc='Geburtstagskiste für die Grundschule: Was hineinkommt, wie ein kurzes Ritual abläuft und wie jedes Kind drankommt. Mit Geburtstagskalender zum Basteln.',
+        intro='Jedes Kind möchte an seinem Geburtstag gesehen werden. Eine Kiste, in der alles bereitliegt, sorgt dafür, dass das auch an vollen Tagen klappt. Einmal packen, das ganze Schuljahr nutzen.',
+        abschnitte=[
+            ('Was in die Kiste kommt', [
+                'Zum Beispiel eine Krone oder ein Anhänger, eine Kerze mit Batterie, eine vorbereitete Karte, die Liste mit allen Geburtstagen und eine kleine Wahlkarte: Spiel, Lied oder Geschichte.']),
+            ('Ein kurzes Ritual', [
+                'Stuhlkreis, Glückwunsch, das Geburtstagskind wählt von der Wahlkarte. Wer mag, bekommt von drei Kindern je einen netten Satz. Zehn Minuten genügen.']),
+            ('Niemanden vergessen', [
+                'Feiert Geburtstage aus den Ferien an einem festen Tag nach. Manche Familien feiern keinen Geburtstag: Frag vorher und biete an, stattdessen einen eigenen Ehrentag zu wählen.']),
+            ('Der Kalender an der Wand', [
+                'Mit einem Geburtstagskalender sehen alle, wer wann dran ist. Es gibt eine Wimpelkette und 12 Monatstorten mit Kerzen zum Beschriften, einzeln oder zusammen im Paket. Im Kennenlern-Paket sind beide mit Steckbrief und Selbstporträt dabei.']),
+        ],
+        ids=['2440153', '2018260', '2037029', '2440159', '2026438'],
+        mehr=('/fach/klassenleben.html', 'Alle Materialien zum Klassenleben')),
 }
 RATGEBER_BILDER = {
+    'klassendienste': [[], [], [], ['2446006']],
+    'routinen': [[], [], ['2446006'], [], ['2443125', '2443144']],
+    'geburtstagskiste': [[], [], [], ['2018260', '2037029', '2440159']],
     'silvester': [['2563316', '2602987', '2603052'], ['2442083', '2603964', '2604136'], ['2489934', '2490669'], ['2599371']],
     'fruehlingsfest': [['2437573'], ['2604178'], ['2604199'], ['2442036']],
     'ostern': [['1926532', '1940860'], [], ['1954502']],
@@ -1039,8 +1102,9 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rk-txt{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}.rk-txt h2{font-size:21px;line-height:1.2;margin:0}.rk-txt p{margin:0;font-size:15.5px;line-height:1.55}.rk-txt .btn{align-self:flex-start;margin-top:auto}</style>')
 RATGEBER_FOTO = {('winter', 1): ('ratgeber-schneeflocke.jpg', 'Gefaltete Papierschneeflocke am Fenster', 'rg-foto'),
                  ('muttertag', 0): ('lampi/bastelt.webp', 'Lampi schneidet einen Stern aus Papier', 'rg-foto-lampi')}
-RATGEBER_LAMPI = {'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
+RATGEBER_LAMPI = {'klassendienste': 'daumen.webp', 'routinen': 'zeigt.webp', 'geburtstagskiste': 'winkt.webp', 'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
 RATGEBER_DATUM = '2026-12-16'
+RATGEBER_NEU = {'klassendienste', 'routinen', 'geburtstagskiste'}  # erschienen am 23.12.
 for _slug, _r in RATGEBER.items():
     _pfad = f'ratgeber/{_slug}.html'
     _sb = RATGEBER_BILDER.get(_slug, [])
@@ -1067,7 +1131,7 @@ for _slug, _r in RATGEBER.items():
 <section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern()}"""
     _ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': _r['titel'], 'description': _r['desc'], 'inLanguage': 'de', 'datePublished': RATGEBER_DATUM,
+        {'@type': 'Article', 'headline': _r['titel'], 'description': _r['desc'], 'inLanguage': 'de', 'datePublished': '2026-12-23' if _slug in RATGEBER_NEU else RATGEBER_DATUM,
          'url': adresse(_pfad), 'author': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'publisher': {'@id': BASE + '/#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
@@ -1077,7 +1141,7 @@ for _slug, _r in RATGEBER.items():
     page(_pfad, _r['titel'], _r['desc'], _body, 'Ratgeber', daten=jsonld(_ld))
 
 # Ratgeber-Übersicht (Reiter im Hauptmenü)
-_reihe = ['winter', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
+_reihe = ['winter', 'klassendienste', 'routinen', 'geburtstagskiste', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
 _FARBEN = ['#FFF0D2', '#DDF1EC', '#FADDE8', '#E3E8FB']
 def _rg_karte(n, k):
     _r = RATGEBER[k]
@@ -1089,7 +1153,7 @@ def _rg_karte(n, k):
 _kart = ''.join(_rg_karte(n, k) for n, k in enumerate(_reihe))
 _rb = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Ratgeber</span></nav>
-<h1>Ratgeber für den Unterricht</h1><p class="lead">Ideen für die Jahreszeit, für Vertretungsstunden und für Feste, mit passendem Material zum Ausdrucken.</p></div>
+<h1>Ratgeber für den Unterricht</h1><p class="lead">Ideen für die Jahreszeit, für den Klassenalltag, für Vertretungsstunden und für Feste, mit passendem Material zum Ausdrucken.</p></div>
 <img src="/assets/img/liest.webp" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap">{RATGEBER_CSS}<div class="rg-liste">{_kart}</div></div></section>
 <section class="sec"><div class="wrap">{nl_box()}</div></section>"""
@@ -1113,7 +1177,8 @@ body = '''<div class="wrap" style="padding-top:28px"><nav class="crumbs"><a href
 <label class="consent"><input type="checkbox" data-consent><span>Ich stimme ausdrücklich zu, dass der Download vor Ablauf der Widerrufsfrist beginnt. Mir ist bekannt, dass ich dadurch mein Widerrufsrecht verliere.</span></label>
 <p class="small" style="margin:0">Es gelten die <a href="/agb.html">AGB</a> und die <a href="/datenschutz.html">Datenschutzerklärung</a>.</p>
 <button type="button" class="btn" data-checkout>Zahlungspflichtig bestellen</button>
-<p class="small muted" style="margin:0;text-align:center" data-checkout-msg>Sichere Bezahlung über Stripe: Karte, Apple Pay, Google Pay, PayPal.</p>
+<p class="small muted" style="margin:0;text-align:center" data-checkout-msg>Sichere Bezahlung über Stripe.</p>
+''' + ZAHL_HTML + '''
 </aside></div>
 '''
 page('warenkorb.html', 'Warenkorb', 'Dein Warenkorb bei der Bildungsmanufaktur.', body, '',
