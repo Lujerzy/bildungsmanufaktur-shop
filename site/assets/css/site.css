@@ -398,3 +398,43 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
   .filters.sheet .ftoggle summary::after{content:"✕"}
   .filters.sheet .sheet-done{display:block;position:sticky;bottom:-20px;margin-top:18px;width:100%;height:48px;box-shadow:0 0 0 14px #fff;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;cursor:pointer}
 }
+
+/* Icons und leise Seitenhintergründe (generator/icons_bauen.py) */
+.stufe-ico{position:absolute;top:18px;right:20px;width:72px;height:72px}
+.thema .ti{width:30px;height:30px;margin-left:-6px;flex:0 0 auto}
+@media (max-width:720px){.stufe-ico{width:60px;height:60px}.thema .ti{width:26px;height:26px}}
+body.bg-start{background-image:url(/assets/img/bg/start.svg)}
+body.bg-weihnachten{background-image:url(/assets/img/bg/weihnachten.svg)}
+body.bg-silvester{background-image:url(/assets/img/bg/silvester.svg)}
+body.bg-winter{background-image:url(/assets/img/bg/winter.svg)}
+body.bg-fasching{background-image:url(/assets/img/bg/fasching.svg)}
+body.bg-herbst{background-image:url(/assets/img/bg/herbst.svg)}
+body.bg-ostern{background-image:url(/assets/img/bg/ostern.svg)}
+body.bg-muttertag{background-image:url(/assets/img/bg/muttertag.svg)}
+body.bg-sommer{background-image:url(/assets/img/bg/sommer.svg)}
+body.bg-schulstart{background-image:url(/assets/img/bg/schulstart.svg)}
+body.bg-tiere{background-image:url(/assets/img/bg/tiere.svg)}
+body.bg-natur{background-image:url(/assets/img/bg/natur.svg)}
+body.bg-welt{background-image:url(/assets/img/bg/welt.svg)}
+body.bg-medien{background-image:url(/assets/img/bg/medien.svg)}
+body.bg-geld{background-image:url(/assets/img/bg/geld.svg)}
+body.bg-maerchen{background-image:url(/assets/img/bg/maerchen.svg)}
+body.bg-vertretung{background-image:url(/assets/img/bg/vertretung.svg)}
+body.bg-schule{background-image:url(/assets/img/bg/schule.svg)}
+body.bg-f-deutsch{background-image:url(/assets/img/bg/f-deutsch.svg)}
+body.bg-f-mathematik{background-image:url(/assets/img/bg/f-mathematik.svg)}
+body.bg-f-sachunterricht{background-image:url(/assets/img/bg/f-sachunterricht.svg)}
+body.bg-f-verbraucherbildung{background-image:url(/assets/img/bg/f-verbraucherbildung.svg)}
+body.bg-f-sport{background-image:url(/assets/img/bg/f-sport.svg)}
+body.bg-f-ernaehrung-gesundheit{background-image:url(/assets/img/bg/f-ernaehrung-gesundheit.svg)}
+body.bg-f-weltkunde-geschichte{background-image:url(/assets/img/bg/f-weltkunde-geschichte.svg)}
+body.bg-f-englisch{background-image:url(/assets/img/bg/f-englisch.svg)}
+body.bg-f-ethik-religion{background-image:url(/assets/img/bg/f-ethik-religion.svg)}
+body.bg-f-klassenleben{background-image:url(/assets/img/bg/f-klassenleben.svg)}
+body.bg-f-kunst-basteln{background-image:url(/assets/img/bg/f-kunst-basteln.svg)}
+body.bg-f-raetsel-spiele{background-image:url(/assets/img/bg/f-raetsel-spiele.svg)}
+body.bg-f-naturwissenschaften{background-image:url(/assets/img/bg/f-naturwissenschaften.svg)}
+body.bg-f-musik{background-image:url(/assets/img/bg/f-musik.svg)}
+body.bg-f-franzoesisch{background-image:url(/assets/img/bg/f-franzoesisch.svg)}
+body.bg-f-medien-informatik{background-image:url(/assets/img/bg/f-medien-informatik.svg)}
+body.bg-f-saison-feste{background-image:url(/assets/img/bg/f-saison-feste.svg)}

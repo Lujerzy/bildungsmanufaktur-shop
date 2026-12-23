@@ -100,6 +100,8 @@ FAECHER = [('Deutsch', 'feder_tinte.webp', '#FBE1DF'), ('Mathematik', 'geodreiec
            ('Naturwissenschaften', 'liest.webp', '#DDF2E5'), ('Musik', 'winkt.webp', '#ECE3F8'),
            ('Französisch', 'sprechblase.webp', '#DFE8F8'), ('Medien & Informatik', 'tablet.webp', '#DAF0F2'),
            ('Saison & Feste', 'buecherstapel.webp', '#FBE1DF')]
+from katalog import slugify as _slug
+FAECHER = [(n, f'ico/{_slug(n)}.svg', bg) for n, _, bg in FAECHER]  # gezeichnete Icons: generator/icons_bauen.py
 FANZ = {}
 for _m in P: FANZ[_m['fach']] = FANZ.get(_m['fach'], 0) + 1
 
@@ -199,6 +201,21 @@ def jsonld(daten):
     return '<script type="application/ld+json">' + json.dumps(daten, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>\n'
 
 
+def hintergrund(path):
+    """Welches leise Hintergrundmuster zur Seite gehört (Dateien: assets/img/bg/<name>.svg)."""
+    p = path.replace('.html', '')
+    teile = p.split('/')
+    if teile[0] == 'thema' and len(teile) > 1:
+        return teile[1] if os.path.exists(os.path.join(OUT, 'assets', 'img', 'bg', teile[1] + '.svg')) else 'start'
+    if teile[0] == 'fach' and len(teile) > 1:
+        return 'f-' + teile[1]
+    if teile[0] == 'ratgeber' and len(teile) > 1:
+        return {'fruehlingsfest': 'ostern', 'vertretungsstunde': 'vertretung'}.get(teile[1], teile[1]) if os.path.exists(os.path.join(OUT, 'assets', 'img', 'bg', {'fruehlingsfest': 'ostern', 'vertretungsstunde': 'vertretung'}.get(teile[1], teile[1]) + '.svg')) else 'start'
+    if teile[0] in ('klasse', 'fuer-klassenlehrkraefte'):
+        return 'schule'
+    return 'start'
+
+
 def head(title, desc, active='', path='', bild=None, og_typ='website', daten=''):
     nav = '\n'.join(
         f'<a href="{h}"{" class=gratis" if l == "Gratis" else ""}{" aria-current=page" if l == active else ""}>{l}</a>'
@@ -234,7 +251,7 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 <link rel="stylesheet" href="/assets/css/site.css?v={VER}">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "34e3be7fce2c47df97d1b9af2c0a832b"}}'></script>
 </head>
-<body>
+<body class="bg-{hintergrund(path)}">
 <header class="site-head">
 <div class="wrap">
 <a class="logo" href="/"><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur – zur Startseite" width="900" height="339"></a>
@@ -352,7 +369,7 @@ faecher_html = '\n'.join(
     for n, i, bg in FAECHER if n != 'Saison & Feste')
 _th = sorted(THEMEN_AKTIV, key=lambda t: (THEMEN_JETZT.index(t[0]) if t[0] in THEMEN_JETZT else 99))
 themen_html = ''.join(
-    f'<a class="thema" href="{thema_url(k)}" style="background:{THEMA_FARBE[i % len(THEMA_FARBE)]}">{E(n)}<small>{TANZ[k]}</small></a>'
+    f'<a class="thema" href="{thema_url(k)}" style="background:{THEMA_FARBE[i % len(THEMA_FARBE)]}"><img class="ti" src="/assets/img/ico/{k}.svg" alt="" width="30" height="30">{E(n)}<small>{TANZ[k]}</small></a>'
     for i, (k, n) in enumerate(_th))
 body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
@@ -377,9 +394,9 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
 <div class="grid3">
-<a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
-<a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
-<a class="stufe" href="/fuer-klassenlehrkraefte.html" style="background:var(--gelb)"><span class="big-num" style="color:var(--petrol)">KL</span><b>Klassenlehrkräfte</b><span>Kennenlernen, Klassenrat, Vertretungsstunde und die letzte Stunde vor den Ferien – fertig zum Ausdrucken.</span></a>
+<a class="stufe" href="{stufe_url('gs')}" style="background:var(--gruen)"><img class="stufe-ico" src="/assets/img/ico/gs.svg" alt="" width="72" height="72"><span class="big-num" style="color:var(--green)">1–4</span><b>Grundschule</b><span>Jahreskreis, Sachthemen, Rätsel, Ausmalbilder und Bewegung – groß, bunt und kindgerecht.</span></a>
+<a class="stufe" href="{stufe_url('sek')}" style="background:var(--tuerkis)"><img class="stufe-ico" src="/assets/img/ico/sek.svg" alt="" width="72" height="72"><span class="big-num" style="color:var(--petrol)">5–10</span><b>Sekundarstufe I</b><span>Arbeitshefte mit Bausteinen, Klassenarbeit A/B, Lösungen und Präsentation – ESA und MSA.</span></a>
+<a class="stufe" href="/fuer-klassenlehrkraefte.html" style="background:var(--gelb)"><img class="stufe-ico" src="/assets/img/ico/kl.svg" alt="" width="72" height="72"><span class="big-num" style="color:var(--petrol)">KL</span><b>Klassenlehrkräfte</b><span>Kennenlernen, Klassenrat, Vertretungsstunde und die letzte Stunde vor den Ferien – fertig zum Ausdrucken.</span></a>
 </div></div></section>
 
 <section class="sec" id="faecher"><div class="wrap">
