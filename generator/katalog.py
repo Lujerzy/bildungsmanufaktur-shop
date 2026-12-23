@@ -25,7 +25,7 @@ LOKAL = {
     '2437963': 'silvester.jpg',
     '2436197': 'merkspiel.jpg', '2436182': 'schattenbilder.jpg', '2435973': 'wimmelbilder.jpg', '1993749': 'hummel.jpg',
     '1938314': 'bauernhof.jpg', '2442509': 'speedmeeting.jpg',
-    '2444344': '2444344.jpg', '2444235': '2444235.jpg', '2444602': '2444602.jpg', '2444619': '2444619.jpg', '2444685': '2444685.jpg', '2445521': '2445521.jpg', '2444389': '2444389.jpg', '2443151': '2443151.jpg', '2438924': '2438924.jpg', '2442036': '2442036.jpg', '2442069': '2442069.jpg', '2442083': '2442083.jpg',
+    '2444344': '2444344.jpg', '2444235': '2444235.jpg', '2444602': '2444602.jpg', '2444619': '2444619.jpg', '2444685': '2444685.jpg', '2445521': '2445521.jpg', '2444389': '2444389.jpg', '2443151': '2443151.jpg', '2678753': '2678753.jpg', '2438924': '2438924.jpg', '2442036': '2442036.jpg', '2442069': '2442069.jpg', '2442083': '2442083.jpg',
 }
 
 # Stufe, wo der Titel sie nicht verrät (abgeleitet aus Reihe/Paket)
@@ -51,6 +51,7 @@ FIX = {
     '2442492': ('Kunst & Basteln', '1–6', 'Spiele'), '2442509': ('Klassenleben', '5–8', 'Spiele'),
     '2442518': ('Kunst & Basteln', '1–6', 'Spiele'), '2442532': ('Klassenleben', '3–10', 'Arbeitsblätter'),
     '2442553': ('Kunst & Basteln', '1–4', 'Basteln & Deko'), '2442563': ('Deutsch', '2–6', 'Spiele'),
+    '2678753': ('Klassenleben', '4', 'Arbeitsheft'),
     '2443125': ('Klassenleben', '5', 'Arbeitsheft'), '2443144': ('Klassenleben', '6', 'Arbeitsheft'),
     '2443160': ('Klassenleben', '8', 'Arbeitsheft'), '2443163': ('Klassenleben', '9', 'Arbeitsheft'),
     '2444207': ('Klassenleben', '5/6', 'Sparpaket'), '2444217': ('Klassenleben', '8/9', 'Sparpaket'),
