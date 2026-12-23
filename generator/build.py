@@ -5,6 +5,12 @@ import html, json, os, re, shutil
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'site')
 shutil.copytree(os.path.join(os.path.dirname(__file__), 'vorschau'),
                 os.path.join(OUT, 'assets', 'vorschau'), dirs_exist_ok=True)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vorschau_pruefen
+_kaputt = vorschau_pruefen.fehler_liste()
+if _kaputt:
+    raise SystemExit('Kaputte Vorschaubilder, Bauen abgebrochen:\n  ' + '\n  '.join(_kaputt))
 PREIS_FEHLT = 'Preis folgt'
 import hashlib
 VER = hashlib.md5(b''.join(open(os.path.join(OUT, 'assets', p), 'rb').read() for p in ('css/site.css', 'js/site.js'))).hexdigest()[:8]
