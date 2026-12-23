@@ -336,7 +336,7 @@ def card(m):
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-klassen="{' '.join(str(k) for k in klassen_von(m))}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
-{b}<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="" loading="lazy" decoding="async">' for v in vorschau(m, True))}</span><span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
+{b}<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="Vorschau Seite {k+2}: {E(m['titel'])}" loading="lazy" decoding="async">' for k, v in enumerate(vorschau(m, True)))}</span><span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
 <h3><a href="{url}">{E(m['titel'])}</a></h3><p>{E(m['info'])}</p>
 <div class="foot">{price}{act}</div></div>
