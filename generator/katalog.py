@@ -142,6 +142,10 @@ THEMA_FIX = {}
 SAISON = r'Fasching|Karneval|Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|Dezember|Winter|Herbst|Halloween|Ostern|Frühling|Muttertag|Vatertag|Sommerferien|Plätzchen|Barbara|Lucia|Chanukka|Sternsinger|Jul|Wichteln|Wunschzettel|Geschenk'
 
 
+# Adresse behalten, wenn sich nur der Titel ändert
+SLUG_FEST = {'2445521': 'food-profi-kl-7-ernaehrung-in-12-stationen'}
+
+
 def slugify(t):
     t = t.replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('Ä', 'ae').replace('Ö', 'oe').replace('Ü', 'ue').replace('ß', 'ss')
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
@@ -199,6 +203,7 @@ def laden(alle=False):
             art = art_von(titel, umfang, seiten, fach)
         if eid in FIX: fach, art = FIX[eid][0], FIX[eid][2]
         slug = slugify(re.sub(r'\s*\|\s*Grundschule$', '', titel))
+        slug = SLUG_FEST.get(eid, slug)
         while slug in slugs: slug += '-2'
         slugs.add(slug)
         if cov.startswith('c/'): src = 'https://eduki.com/covers/de/' + cov[2:]
