@@ -355,7 +355,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <p class="lead">Heute Abend kaufen, morgen früh kopieren: durchdachte Arbeitshefte, Rätsel und Saisonmaterial für Klasse 1 bis 10 – differenziert, mit Lösungen und sofort als PDF einsetzbar.</p>
 <div class="hero-btns"><a class="btn" href="/materialien.html">Materialien entdecken</a><a class="btn light" href="/gratis.html">Gratis-Material</a></div>
 <p style="margin:14px 0 0"><a href="/fuer-klassenlehrkraefte.html"><b>Für Klassenlehrkräfte:</b> Kennenlernen, Klassenleben, Vertretung →</a></p>
-<ul class="stickers"><li style="background:var(--gelb)">Sofort als PDF</li><li style="background:var(--tuerkis)">★ ★★ ★★★ differenziert</li><li style="background:var(--pink)">Immer mit Lösungen</li></ul>
+<ul class="stickers"><li style="background:var(--gelb)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0-4-4m4 4 4-4M5 19h14"/></svg></span>Sofort als PDF</li><li style="background:var(--tuerkis)"><span class="lvl" aria-hidden="true"><i>★</i><i>★</i><i>★</i></span>in 3 Niveaus</li><li style="background:var(--pink)"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Immer mit Lösungen</li></ul>
 </div>
 <div class="collage" aria-hidden="true">
 <span class="blob"></span>
