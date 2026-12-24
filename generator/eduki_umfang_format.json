@@ -771,12 +771,12 @@
    "format": "PDF"
   },
   "2442098": {
-   "umfang": "70 Seiten",
-   "format": "PDF"
+   "umfang": "191 Seiten",
+   "format": "PDF, DOCX"
   },
   "2442108": {
-   "umfang": "19 Seiten",
-   "format": "PDF"
+   "umfang": "131 Seiten",
+   "format": "PDF, DOCX"
   },
   "2442492": {
    "umfang": "11 Seiten",
@@ -835,8 +835,8 @@
    "format": "PDF"
   },
   "2443354": {
-   "umfang": "35 Seiten",
-   "format": "PDF"
+   "umfang": "179 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444204": {
    "umfang": "110 Seiten",
@@ -863,28 +863,28 @@
    "format": "PDF, Word"
   },
   "2444327": {
-   "umfang": "52 Seiten",
-   "format": "PDF"
+   "umfang": "125 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444344": {
-   "umfang": "52 Seiten",
-   "format": "PDF"
+   "umfang": "104 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444367": {
-   "umfang": "48 Seiten",
-   "format": "PDF"
+   "umfang": "99 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444389": {
    "umfang": "49 Seiten",
    "format": "PDF"
   },
   "2444416": {
-   "umfang": "20 Seiten",
-   "format": "PDF"
+   "umfang": "98 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444477": {
-   "umfang": "49 Seiten",
-   "format": "PDF"
+   "umfang": "103 Seiten",
+   "format": "PDF, DOCX"
   },
   "2444602": {
    "umfang": "48 Seiten",
@@ -935,28 +935,28 @@
    "format": "PDF"
   },
   "2445467": {
-   "umfang": "49 Seiten",
-   "format": "PDF"
+   "umfang": "113 Seiten",
+   "format": "PDF, DOCX"
   },
   "2445521": {
    "umfang": "218 Seiten",
    "format": "PDF, Word"
   },
   "2445952": {
-   "umfang": "63 Seiten",
-   "format": "PDF"
+   "umfang": "102 Seiten",
+   "format": "PDF, DOCX"
   },
   "2445958": {
-   "umfang": "66 Seiten",
-   "format": "PDF"
+   "umfang": "130 Seiten",
+   "format": "PDF, DOCX"
   },
   "2445962": {
-   "umfang": "69 Seiten",
-   "format": "PDF"
+   "umfang": "106 Seiten",
+   "format": "PDF, DOCX"
   },
   "2445964": {
-   "umfang": "68 Seiten",
-   "format": "PDF"
+   "umfang": "109 Seiten",
+   "format": "PDF, DOCX"
   },
   "2445984": {
    "umfang": "23 Seiten",
@@ -1064,6 +1064,202 @@
   },
   "2681700": {
    "umfang": "3 Materialien",
+   "format": ""
+  },
+  "2688289": {
+   "umfang": "2 Materialien",
+   "format": ""
+  },
+  "2688306": {
+   "umfang": "3 Materialien",
+   "format": ""
+  },
+  "2688322": {
+   "umfang": "2 Materialien",
+   "format": ""
+  },
+  "2688338": {
+   "umfang": "3 Materialien",
+   "format": ""
+  },
+  "2688350": {
+   "umfang": "5 Materialien",
+   "format": ""
+  },
+  "2688356": {
+   "umfang": "2 Materialien",
+   "format": ""
+  },
+  "2688363": {
+   "umfang": "2 Materialien",
+   "format": ""
+  },
+  "2683554": {
+   "umfang": "131 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2683793": {
+   "umfang": "130 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2687032": {
+   "umfang": "11 Seiten",
+   "format": "PDF"
+  },
+  "2687047": {
+   "umfang": "23 Seiten",
+   "format": "PDF"
+  },
+  "2635031": {
+   "umfang": "24 Seiten",
+   "format": "PDF"
+  },
+  "2483333": {
+   "umfang": "127 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2485656": {
+   "umfang": "155 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2483695": {
+   "umfang": "186 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446423": {
+   "umfang": "81 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446435": {
+   "umfang": "78 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446444": {
+   "umfang": "81 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2447084": {
+   "umfang": "80 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2454828": {
+   "umfang": "4 Materialien",
+   "format": ""
+  },
+  "2454814": {
+   "umfang": "4 Materialien",
+   "format": ""
+  },
+  "2487488": {
+   "umfang": "16 Materialien",
+   "format": ""
+  },
+  "2688481": {
+   "umfang": "67 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2631619": {
+   "umfang": "30 Seiten",
+   "format": "PDF"
+  },
+  "2683649": {
+   "umfang": "131 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2683883": {
+   "umfang": "130 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446349": {
+   "umfang": "99 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446357": {
+   "umfang": "88 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446368": {
+   "umfang": "88 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2483611": {
+   "umfang": "104 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2483642": {
+   "umfang": "101 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2483664": {
+   "umfang": "100 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2501725": {
+   "umfang": "120 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2501751": {
+   "umfang": "99 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2583609": {
+   "umfang": "107 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2628876": {
+   "umfang": "24 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2688654": {
+   "umfang": "104 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2683682": {
+   "umfang": "110 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2683766": {
+   "umfang": "109 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2683906": {
+   "umfang": "109 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2687077": {
+   "umfang": "24 Seiten",
+   "format": "PDF"
+  },
+  "2501375": {
+   "umfang": "206 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2615394": {
+   "umfang": "30 Seiten",
+   "format": "PDF"
+  },
+  "2446373": {
+   "umfang": "114 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446378": {
+   "umfang": "110 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446385": {
+   "umfang": "102 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2446388": {
+   "umfang": "97 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2501616": {
+   "umfang": "143 Seiten",
+   "format": "PDF, DOCX"
+  },
+  "2454855": {
+   "umfang": "4 Materialien",
    "format": ""
   }
  },
