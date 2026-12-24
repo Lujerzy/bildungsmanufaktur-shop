@@ -25,7 +25,7 @@ LOKAL = {
     '2437963': 'silvester.jpg',
     '2436197': 'merkspiel.jpg', '2436182': 'schattenbilder.jpg', '2435973': 'wimmelbilder.jpg', '1993749': 'hummel.jpg',
     '1938314': 'bauernhof.jpg', '2442509': 'speedmeeting.jpg',
-    '2444344': '2444344.jpg', '2444235': '2444235.jpg', '2444602': '2444602.jpg', '2444619': '2444619.jpg', '2444685': '2444685.jpg', '2445521': '2445521.jpg', '2444389': '2444389.jpg', '2443125': '2443125_231226b.jpg', '2443144': '2443144_231226b.jpg', '2443151': '2443151_231226b.jpg', '2443160': '2443160_231226b.jpg', '2443163': '2443163_231226b.jpg', '2678753': '2678753.jpg', '2678974': '2678974.jpg', '2438924': '2438924.jpg', '2442036': '2442036.jpg', '2442069': '2442069.jpg', '2442083': '2442083.jpg',
+    '2444344': '2444344.jpg', '2444235': '2444235.jpg', '2444602': '2444602.jpg', '2444619': '2444619.jpg', '2444685': '2444685.jpg', '2445521': '2445521.jpg', '2444389': '2444389.jpg', '2680198': '2680198.jpg', '2681700': '2681700.jpg', '2443125': '2443125_231226b.jpg', '2443144': '2443144_231226b.jpg', '2443151': '2443151_231226b.jpg', '2443160': '2443160_231226b.jpg', '2443163': '2443163_231226b.jpg', '2678753': '2678753.jpg', '2678974': '2678974.jpg', '2438924': '2438924.jpg', '2442036': '2442036.jpg', '2442069': '2442069.jpg', '2442083': '2442083.jpg',
 }
 
 # Stufe, wo der Titel sie nicht verrät (abgeleitet aus Reihe/Paket)
@@ -55,6 +55,7 @@ FIX = {
     '2678974': ('Klassenleben', '1/2', 'Basteln & Deko'),
     '2443125': ('Klassenleben', '5', 'Arbeitsheft'), '2443144': ('Klassenleben', '6', 'Arbeitsheft'),
     '2443160': ('Klassenleben', '8', 'Arbeitsheft'), '2443163': ('Klassenleben', '9', 'Arbeitsheft'),
+    '2680198': ('Klassenleben', '4–6', 'Sparpaket'), '2681700': ('Klassenleben', '7–9', 'Sparpaket'),
     '2444207': ('Klassenleben', '5/6', 'Sparpaket'), '2444217': ('Klassenleben', '8/9', 'Sparpaket'),
     '2443354': ('Verbraucherbildung', '7/8', 'Arbeitsheft'), '2444416': ('Verbraucherbildung', '7', 'Arbeitsblätter'),
     '2444204': ('Verbraucherbildung', '7/8', 'Arbeitsheft'), '2444259': ('Verbraucherbildung', '7/8', 'Arbeitsheft'),
@@ -93,7 +94,7 @@ import json as _json
 NEU = _json.load(open(os.path.join(HIER, 'zuordnung_neu.json'), encoding='utf-8'))
 
 # Nicht mehr im Shop anzeigen (bei eduki offline, 16.11.) – Dateien bleiben für ältere Pakete erhalten
-VERSTECKT = {'1949562', '2213674'}  # 16.12.: die vier Gratis-Suchsel sind auf eduki wieder online (gratis) und daher wieder sichtbar
+VERSTECKT = {'1949562', '2213674', '2444207', '2444217'}  # 16.12.: die vier Gratis-Suchsel sind auf eduki wieder online (gratis) und daher wieder sichtbar
 
 SEK_REIHEN = ('Erste eigene Wohnung', 'Versicherungen', 'Endlich 18', 'Werbung', 'Führerschein', 'Ausbildung')
 
@@ -143,7 +144,7 @@ SAISON = r'Fasching|Karneval|Weihnacht|Advent|Nikolaus|Silvester|Neujahr|Christ|
 
 
 # Adresse behalten, wenn sich nur der Titel ändert
-SLUG_FEST = {'2445521': 'food-profi-kl-7-ernaehrung-in-12-stationen'}
+SLUG_FEST = {'2680198': 'notfallmappen-kl-4-6-vertretungsstunden-paket', '2681700': 'notfallmappen-kl-7-9-vertretungsstunden-paket', '2445521': 'food-profi-kl-7-ernaehrung-in-12-stationen'}
 
 
 def slugify(t):

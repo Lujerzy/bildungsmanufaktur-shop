@@ -965,20 +965,20 @@ RATGEBER = {
         mehr=('/thema/ostern.html', 'Alle Materialien zu Frühling & Ostern')),
     'vertretungsstunde': dict(
         titel='Vertretungsstunde ohne Vorbereitung: Material für Klasse 1 bis 10',
-        desc='Vertretungsstunde ohne Vorbereitung: fertige Notfallmappen für Klasse 5 bis 9, Rätselpakete für die Grundschule und Tipps für den Ablauf. Sofort als PDF.',
+        desc='Vertretungsstunde ohne Vorbereitung: fertige Notfallmappen für Klasse 4 bis 9, Rätselpakete für die Grundschule und Tipps für den Ablauf. Sofort als PDF.',
         intro='Kurzfristig Vertretung, und niemand hat Zeit für Vorbereitung. Mit etwas Material im Notfallordner läuft die Stunde trotzdem ruhig und sinnvoll. Hier steht, worauf es ankommt und welche fertigen Hefte dafür gemacht sind.',
         abschnitte=[
             ('Was eine gute Vertretungsstunde braucht', [
                 'Klare Aufgaben auf einem Blatt, ein kurzer Ablauf für die Vertretungskraft und eine Lösungsseite zum Nachsehen. Ohne Technik und ohne Fachwissen, denn oft unterrichtet jemand fachfremd. Bewährt hat sich: erst eine ruhige Einzelaufgabe, dann ein Rätsel oder Partnerspiel als Abschluss.']),
-            ('Klasse 5 bis 9: Notfallmappen mit 16 Stunden', [
-                'Für die Klassen 5, 6, 7, 8 und 9 gibt es je eine Notfallmappe mit 16 fertigen Stunden für Deutsch, Mathe, Englisch und fächerübergreifende Aufgaben. Jede Stunde besteht aus zwei Kopiervorlagen, einem Laufzettel mit Ablauf in drei Schritten und einer Lösungsseite. In der Mappe für Klasse 7 gehört zu jeder Stunde ein QR-Code zu einem kurzen Erklärvideo, die Aufgaben funktionieren aber auch ohne Technik.',
-                'Die Mappen für Klasse 5/6 und 8/9 gibt es auch als Paket mit 32 Stunden, das ist günstiger als einzeln.']),
+            ('Klasse 4 bis 9: Notfallmappen', [
+                'Für die Klassen 4, 5, 6, 7, 8 und 9 gibt es je eine Notfallmappe mit Arbeitsblättern für Deutsch, Mathe, Englisch und fächerübergreifende Aufgaben, mit Lösungen und einer Übersicht zum Abhaken. In der Mappe für Klasse 7 gibt es zusätzlich freiwillige QR-Filme.',
+                'Die Mappen für Klasse 4 bis 6 und 7 bis 9 gibt es auch als Paket, das ist günstiger als einzeln.']),
             ('Grundschule: Rätsel für eine ruhige Stunde', [
                 'In der Grundschule funktionieren Rätsel besonders gut, weil Kinder sie selbstständig lösen und sich dabei konzentrieren. Die Rätselpakete für Klasse 2 bis 4 enthalten viele Rätselarten in zwei Niveaus mit Lösungen, so kann die ganze Klasse am gleichen Thema arbeiten. Zum Ausprobieren gibt es einen kostenlosen Rätselmix mit zehn Rätselarten.']),
             ('Tipp für den Ordner', [
                 'Leg die Mappen für deine Klassenstufe in den Vertretungsordner im Lehrerzimmer und gib Kolleginnen und Kollegen Bescheid, wo er liegt. Dann ist bei Ausfall in zwei Minuten alles kopiert.']),
         ],
-        ids=['2443125', '2443144', '2443151', '2443160', '2443163', '2444207', '2444217', '2438004', '2433934'],
+        ids=['2443125', '2443144', '2443151', '2443160', '2443163', '2680198', '2681700', '2438004', '2433934'],
         mehr=('/thema/vertretung.html', 'Alle Materialien für Vertretungsstunden')),
     'winter': dict(
         titel='Winter im Unterricht: Ideen für Januar und Februar',
@@ -1072,7 +1072,7 @@ RATGEBER_BILDER = {
     'silvester': [['2563316', '2602987', '2603052'], ['2442083', '2603964', '2604136'], ['2489934', '2490669'], ['2599371']],
     'fruehlingsfest': [['2437573'], ['2604178'], ['2604199'], ['2442036']],
     'ostern': [['1926532', '1940860'], [], ['1954502']],
-    'vertretungsstunde': [[], ['2443125', '2443151', '2444207'], ['2433934', '2438004'], []],
+    'vertretungsstunde': [[], ['2443125', '2443151', '2680198'], ['2433934', '2438004'], []],
     'winter': [['2572046', '2531500', '2548861'], ['2572034', '2485961', '2492991'], ['2531495', '2559807', '2560038'], ['2437987', '2438000', '2546537'], ['2554938']],
     'muttertag': [['1979920', '1971059'], ['1991509'], ['1978821']],
 }

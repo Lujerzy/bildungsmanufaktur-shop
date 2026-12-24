@@ -105,6 +105,8 @@ export default {
     }
     if (env.ASSETS && url.hostname !== 'bm-downloads.lukas-jaskolka.workers.dev') {
       if (url.hostname === 'www.bildungsmanufaktur.shop') return Response.redirect(SHOP + url.pathname + url.search, 301);
+      const paket = url.pathname.match(/^\/material\/notfallmappen-kl-(5-6|8-9)-32-vertretungsstunden/);
+      if (paket) return Response.redirect(SHOP + '/material/notfallmappen-kl-' + (paket[1] === '5-6' ? '4-6' : '7-9') + '-vertretungsstunden-paket', 301);
       const nf = await env.ASSETS.fetch(new Request(url.origin + '/404.html'));
       return new Response(nf.body, { status: 404, headers: nf.headers });
     }
