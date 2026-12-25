@@ -385,7 +385,7 @@ def card(m):
 </article>'''
 
 
-AUTOR_BOX = ('<div class="autor-box entstehen"><img src="/assets/img/liest.webp" alt="" width="64" height="64" loading="lazy"><div><h2>So entstehen unsere Hefte</h2><ul>'
+AUTOR_BOX = ('<div class="autor-box entstehen"><img src="/assets/img/lukas-hantel.webp" alt="Lukas als Comicfigur" width="120" height="84" style="width:120px;height:auto" loading="lazy"><div><h2>So entstehen unsere Hefte</h2><ul>'
              '<li><b>Von einem Lehrer:</b> Lukas unterrichtet in Schleswig-Holstein und baut das Material, das er sich selbst gewünscht hätte.</li>'
              '<li><b>Für deinen Unterricht:</b> fertig zum Ausdrucken, viele Hefte in Niveaus und mit Lösungen. Was drin ist, steht in der Beschreibung.</li>'
              '<li><b>Fehler gefunden?</b> <a href="/kontakt.html">Schreib mir</a>.</li></ul><a href="/#ueber">Mehr über mich</a></div></div>')
@@ -508,7 +508,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div></section>
 
 <section class="sec" id="ueber"><div class="wrap about">
-<div class="portrait"><div><img src="/assets/img/liest.webp" alt="Glühbirnen-Maskottchen liest ein Buch"></div></div>
+<div class="portrait"><div class="ich"><img src="/assets/img/lukas-hantel.webp" alt="Lukas als Comicfigur beim Gewichtheben" width="640" height="450" loading="lazy"></div></div>
 <div class="txt"><span class="badge-tag">Hinter der Bildungsmanufaktur</span><h2>Hallo, ich bin Lukas!</h2>
 <p>Ich bin Lehrer in Schleswig-Holstein und weiß, wie viele Abende in gute Vorbereitung fließen. Mit der Bildungsmanufaktur baue ich das Material, das ich mir selbst gewünscht hätte: klar aufgebaut, schön gestaltet und so vollständig, dass du es morgen früh kopieren kannst.</p>
 <p>Vorher war ich Soldat bei der Marine und habe ein eigenes Fitnessstudio aufgebaut – deshalb steckt in vielen Materialien auch Bewegung und echter Lebensweltbezug.</p>
