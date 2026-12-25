@@ -112,6 +112,7 @@ MAP = {
  '2445422': ('N8 – Fensterkerzen', None, 1), '2445443': ('N5 – Lolli', None, 1),
  '2678753': ('Notfallmappe Klasse 4', None, 1),
  '2678974': ('F08 Schulalltag/Tagesablauf-Signalkarten', None, 1),
+ '2703294': ('F08 Schulalltag/Positivrunde_Warme-Dusche_Kl3-6_251226/eduki', None, 1),
  '2443125': ('Notfallmappe Klasse 5', None, 1), '2443144': ('Notfallmappe Klasse 6', None, 1),
  '2443160': ('Notfallmappe Klasse 8', None, 1), '2443163': ('Notfallmappe Klasse 9', None, 1),
  '2443354': ('Geld-Werkstatt – Stationenlernen', None, 1), '2444416': ('Geld, Konsum & ich – Filmstunden', None, 1),
