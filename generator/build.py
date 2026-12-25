@@ -419,7 +419,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 </div>
 </div></section>
 
-<section class="beweis"><div class="wrap"><p><b>Über 7.800 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
+<section class="beweis"><div class="wrap"><p><b>Über 8.000 Lehrkräfte</b> folgen der Bildungsmanufaktur auf eduki · <a href="https://eduki.com/de/autor/936835/bildungsmanufaktur" rel="noopener">Profil auf eduki ansehen</a></p></div></section>
 
 <section class="sec" id="stufen"><div class="wrap">
 <h2>Für welche Klasse suchst du?</h2><p class="lead" style="margin-bottom:28px">Wähle deine Stufe – alles ist nach Klassen sortiert.</p>
