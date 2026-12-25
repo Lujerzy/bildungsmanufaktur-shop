@@ -257,8 +257,8 @@ async function apiNewsletter(req, env) {
   return json(200, { ok: true });
 }
 
-// ---------- Willkommensgutschein: 10 %, einmalig, persönlicher Code, 30 Tage ----------
-const GUTSCHEIN_KUPFER = 'newsletter-10';
+// ---------- Willkommensgutschein: 20 %, einmalig, persönlicher Code, 30 Tage ----------
+const GUTSCHEIN_KUPFER = 'newsletter-20';
 const GUTSCHEIN_TAGE = 30;
 async function gutscheinSignatur(env, email) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.STRIPE_WEBHOOK_SECRET || ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -272,7 +272,7 @@ function zufallsCode() {
 async function gutscheinErstellen(env) {
   let g = await stripe(env, '/coupons/' + GUTSCHEIN_KUPFER);
   if (g.status === 404) {
-    g = await stripe(env, '/coupons', { method: 'POST', body: new URLSearchParams({ id: GUTSCHEIN_KUPFER, percent_off: '10', duration: 'once', name: 'Newsletter-Willkommensgutschein 10 %' }) });
+    g = await stripe(env, '/coupons', { method: 'POST', body: new URLSearchParams({ id: GUTSCHEIN_KUPFER, percent_off: '20', duration: 'once', name: 'Newsletter-Willkommensgutschein 20 %' }) });
   }
   if (!g.ok) throw new Error('Stripe-Gutschein ' + g.status + ' ' + (await g.text()).slice(0, 150));
   const code = zufallsCode();
@@ -287,9 +287,9 @@ async function gutscheinErstellen(env) {
   return code;
 }
 function gutscheinMail(code) {
-  const betreff = 'Dein Gutschein: 10 % auf deine erste Bestellung';
-  const html = rahmen(`<h2 style="margin-top:0">Danke für deine Anmeldung!</h2><p>Als Willkommensgeschenk bekommst du <b>10 % Rabatt</b> auf deine nächste Bestellung im Shop.</p><p style="text-align:center;font-size:24px;letter-spacing:2px;font-weight:bold;background:#FFF0CC;border:2px dashed #262830;border-radius:12px;padding:14px">${code}</p><p>So löst du ihn ein: Leg Materialien in den Warenkorb und gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Der Code gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.</p>${knopf(SHOP_URL + '/materialien.html', 'Materialien ansehen')}`);
-  const text = `Danke für deine Anmeldung!\n\nDein Willkommensgeschenk: 10 % Rabatt auf deine nächste Bestellung.\nCode: ${code}\n\nGib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Er gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.\n${SHOP_URL}/materialien.html`;
+  const betreff = 'Dein Gutschein: 20 % auf deine nächste Bestellung';
+  const html = rahmen(`<h2 style="margin-top:0">Danke für deine Anmeldung!</h2><p>Als Willkommensgeschenk bekommst du <b>20 % Rabatt</b> auf deine nächste Bestellung im Shop.</p><p style="text-align:center;font-size:24px;letter-spacing:2px;font-weight:bold;background:#FFF0CC;border:2px dashed #262830;border-radius:12px;padding:14px">${code}</p><p>So löst du ihn ein: Leg Materialien in den Warenkorb und gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Der Code gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.</p>${knopf(SHOP_URL + '/materialien.html', 'Materialien ansehen')}`);
+  const text = `Danke für deine Anmeldung!\n\nDein Willkommensgeschenk: 20 % Rabatt auf deine nächste Bestellung.\nCode: ${code}\n\nGib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Er gilt einmal und ${GUTSCHEIN_TAGE} Tage lang.\n${SHOP_URL}/materialien.html`;
   return { betreff, html, text };
 }
 async function apiGutschein(req, env) {
@@ -305,11 +305,11 @@ async function apiGutschein(req, env) {
     nlListe = (((await l.json()).lists || []).find((x) => x.name === 'Shop-Newsletter') || {}).id;
   }
   if (kontakt.emailBlacklisted || !(kontakt.listIds || []).includes(nlListe)) return json(403, { fehler: 'Bitte bestätige zuerst deine Anmeldung.' });
-  const vorhanden = (kontakt.attributes || {}).GUTSCHEIN;
+  const vorhanden = (kontakt.attributes || {}).GUTSCHEIN20;
   if (vorhanden) return json(200, { code: vorhanden, bekannt: true });
   const code = await gutscheinErstellen(env);
-  await brevo(env, '/contacts/attributes/normal/GUTSCHEIN', { method: 'POST', body: JSON.stringify({ type: 'text' }) });
-  const u = await brevo(env, '/contacts', { method: 'POST', body: JSON.stringify({ email, updateEnabled: true, attributes: { GUTSCHEIN: code } }) });
+  await brevo(env, '/contacts/attributes/normal/GUTSCHEIN20', { method: 'POST', body: JSON.stringify({ type: 'text' }) });
+  const u = await brevo(env, '/contacts', { method: 'POST', body: JSON.stringify({ email, updateEnabled: true, attributes: { GUTSCHEIN20: code } }) });
   if (!u.ok && u.status !== 204) throw new Error('Brevo-Gutschein ' + u.status);
   try {
     const m = gutscheinMail(code);

@@ -306,11 +306,11 @@ FOOT = '''</main>
 FOOT = FOOT.replace('{VER}', VER).replace('{ZAHL}', ZAHL_HTML)
 
 
-NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Versand über Brevo, das auch misst, ob du den Newsletter öffnest und welche Links du anklickst. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
+NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu bekommen. Bestätige zuerst deine E-Mail-Adresse. Danach bekommst du einmalig einen Gutschein über 20 %. Versand über Brevo, das auch misst, ob du den Newsletter öffnest und welche Links du anklickst. Details in der <a href="/datenschutz.html">Datenschutzerklärung</a>. Jederzeit abbestellbar.'
 def nl_form(btn='Anmelden'):
     return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><select name="stufe" aria-label="Ich unterrichte (freiwillig)"><option value="">Ich unterrichte … (freiwillig)</option><option value="gs">Grundschule</option><option value="sek">Sekundarstufe I</option><option value="beides">Beides</option></select><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
-def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekomme vier Waldtier-Arbeitsblätter als Willkommensgeschenk. Danach: neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat.'):
+def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekomme einmalig 20 % Rabatt. Danach: neue Freebies und Saisonmaterial – etwa einmal im Monat.'):
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
@@ -489,7 +489,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 <div class="box banner dots" style="background-color:var(--tuerkis)">
 <img src="/assets/img/daumen.webp" alt="" width="170" style="flex:0 0 auto">
 <div class="txt"><h2>Gratis-Material direkt ins Postfach</h2>
-<p class="lead">Neue Freebies, Saisonmaterial und Rabatte zuerst – etwa einmal im Monat, jederzeit abbestellbar.</p>
+<p class="lead">Zur Anmeldung einmalig 20 % Rabatt. Dazu neue Freebies und Saisonmaterial, etwa einmal im Monat, jederzeit abbestellbar.</p>
 {nl_form()}
 </div></div></div></section>
 
@@ -1189,7 +1189,7 @@ body = f'''<section class="page-head dots" style="background-color:var(--gruen)"
 <nav class="crumbs"><a href="/">Start</a> › <span>Gratis</span></nav><h1>Gratis-Material zum Ausprobieren</h1>
 <p class="lead">Suchsel, Ausmalbilder und kleine Spiele – kostenlos. So lernst du die Bildungsmanufaktur kennen.</p></div>
 <img src="/assets/img/winkt.webp" alt="" width="130"></div></section>
-<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box('Mehr Gratis-Material?', 'Melde dich an: Du bekommst vier Waldtier-Arbeitsblätter als Willkommensgeschenk und danach neue Freebies zuerst – etwa einmal im Monat.')}</div></section>
+<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box('Mehr Gratis-Material?', 'Melde dich an: Du bekommst einmalig 20 % Rabatt und danach neue Freebies zuerst – etwa einmal im Monat.')}</div></section>
 '''
 page('gratis.html', 'Kostenloses Unterrichtsmaterial – gratis als PDF',
      'Kostenloses Unterrichtsmaterial zum Ausdrucken: Suchsel, Ausmalbilder, Rätsel und kleine Spiele für die Grundschule und Klasse 5 bis 10 – ohne Anmeldung als PDF.', body, 'Gratis')
@@ -1280,7 +1280,7 @@ body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/im
 <p><a class="btn green" data-dl href="#" style="font-size:20px">Zu deinen Downloads</a></p>
 <p class="small muted">Der Link bleibt gültig – und unter <a href="/meine-materialien.html">Meine Materialien</a> kannst du alle deine Käufe jederzeit wieder herunterladen. Die Rechnung kommt per E-Mail.</p>
 <p class="small muted">Keine Mail da? Schau bitte im Spam-Ordner nach oder schreib an <a href="mailto:kontakt@bildungsmanufaktur.shop">kontakt@bildungsmanufaktur.shop</a>.</p>
-<p style="margin-top:20px"><a class="btn" href="/materialien.html">Weiter stöbern</a></p>''' + nl_box('Neues Material zuerst erfahren?', 'Melde dich zum Newsletter an: neue Freebies, Saisonmaterial und Rabatte – etwa einmal im Monat.') + '''</div>
+<p style="margin-top:20px"><a class="btn" href="/materialien.html">Weiter stöbern</a></p>''' + nl_box('Neues Material zuerst erfahren?', 'Melde dich zum Newsletter an: einmalig 20 % Rabatt, dazu neue Freebies und Saisonmaterial – etwa einmal im Monat.') + '''</div>
 <script>try{localStorage.removeItem('bm-warenkorb')}catch(e){}
 var sid=new URLSearchParams(location.search).get('session_id');var a=document.querySelector('[data-dl]');
 if(sid&&/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){a.href='https://bm-downloads.lukas-jaskolka.workers.dev/d/'+sid;}else{a.parentNode.style.display='none';}</script>'''
@@ -1301,7 +1301,7 @@ fetch('/api/konto',{method:'POST',headers:{'Content-Type':'application/json'},bo
 page('meine-materialien.html', 'Meine Materialien', 'Alle gekauften Materialien jederzeit erneut herunterladen.', body, 'Meine Materialien')
 NL_CSS = ('<style>.nl-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}'
     '.nl-geschenk{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;text-align:center;box-shadow:var(--sh-m);transform:rotate(1.5deg)}'
-    '.nl-geschenk img{width:100%;max-width:230px;height:auto;border:2px solid var(--ink);border-radius:10px;background:#fff}'
+    '.nl-geschenk .nl-prozent{display:block;font-family:"Titan One",sans-serif;font-size:76px;line-height:1.1;padding-top:14px}'
     '.nl-geschenk b{display:block;font-family:"Fredoka",sans-serif;font-size:20px;margin-top:10px}'
     '.nl-geschenk .nl-fahne{position:absolute;top:-14px;left:-10px;background:var(--orange);color:#fff;font-family:"Fredoka",sans-serif;font-weight:600;padding:5px 14px;border-radius:999px;border:2px solid var(--ink);transform:rotate(-6deg)}'
     '.nl-vorteile{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}'
@@ -1315,17 +1315,17 @@ NL_CSS = ('<style>.nl-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30p
 body = f"""<section class="page-head dots" style="background-color:var(--tuerkis)"><div class="wrap nl-hero" style="align-items:center"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Newsletter</span></nav>
 <h1>Gratis-Material, bevor es alle haben</h1>
-<p class="lead">Einmal im Monat ein Freebie, Saisonmaterial rechtzeitig zur Jahreszeit und Rabatte zuerst. Dazu schenke ich dir vier Waldtier-Arbeitsblätter und einen persönlichen Gutschein über 10 %, sobald du deine Adresse bestätigt hast.</p>
+<p class="lead">Zur Anmeldung schenke ich dir einmalig 20 % Rabatt, sobald du deine Adresse bestätigt hast. Danach bekommst du etwa einmal im Monat ein Freebie und Saisonmaterial.</p>
 <div style="max-width:560px">{nl_form('Geschenk sichern')}</div></div>
-<div class="nl-geschenk"><span class="nl-fahne">Willkommensgeschenk</span><img src="/assets/cover/1965098.webp" alt="Deckblatt Waldtiere zuordnen und ausmalen, 4 Arbeitsblätter" width="230" loading="eager"><b>Vier Waldtier-Arbeitsblätter</b><span class="small">Zuordnen und ausmalen, ab Klasse 1</span></div></div></section>
+<div class="nl-geschenk"><span class="nl-fahne">Willkommensgeschenk</span><span class="nl-prozent">20 %</span><b>Rabatt auf deine nächste Bestellung</b><span class="small">Einmalig, 30 Tage gültig</span></div></div></section>
 <section class="sec"><div class="wrap">{NL_CSS}<h2>Das bekommst du</h2>
 <div class="nl-vorteile">
 <div class="nl-v" style="background:var(--gruen)"><span class="nl-zahl">1</span><h3>Neue Freebies zuerst</h3><p>Etwa einmal im Monat ein kostenloses Material für deinen Unterricht. Du bekommst es vor allen anderen.</p></div>
 <div class="nl-v" style="background:var(--gelb)"><span class="nl-zahl">2</span><h3>Saison rechtzeitig</h3><p>Ich schicke dir Material zu Silvester, Ostern, Muttertag und Co. früh genug, damit du es in Ruhe vorbereiten kannst.</p></div>
-<div class="nl-v" style="background:var(--koralle)"><span class="nl-zahl">3</span><h3>10 % Willkommensgutschein</h3><p>Dein persönlicher Code gilt einmal für deine nächste Bestellung, 30 Tage lang. Dazu Aktionen zuerst.</p></div>
+<div class="nl-v" style="background:var(--koralle)"><span class="nl-zahl">3</span><h3>Einmalig 20 % Rabatt</h3><p>Dein persönlicher Code gilt einmal für deine nächste Bestellung, 30 Tage lang.</p></div>
 </div></div></section>
 <section class="sec"><div class="wrap"><h2>So einfach geht es</h2>
-<div class="nl-schritte"><div><b>E-Mail eintragen</b><br>Optional sagst du, ob du Grundschule oder Sekundarstufe I unterrichtest.</div><div><b>Adresse bestätigen</b><br>Du bekommst eine Mail mit einem Bestätigungslink.</div><div><b>Geschenk und Gutschein holen</b><br>Danach erscheinen die Waldtier-Arbeitsblätter und dein Code, der auch per Mail kommt.</div></div></div></section>
+<div class="nl-schritte"><div><b>E-Mail eintragen</b><br>Optional sagst du, ob du Grundschule oder Sekundarstufe I unterrichtest.</div><div><b>Adresse bestätigen</b><br>Du bekommst eine Mail mit einem Bestätigungslink.</div><div><b>Gutschein holen</b><br>Danach erscheint dein Code, der auch per Mail kommt.</div></div></div></section>
 <section class="sec"><div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="/assets/img/lampi/winter.webp" alt="" width="150" style="flex:0 0 auto"><div style="flex:1 1 320px"><h2 style="margin-top:0">Von einem Lehrer, für Lehrkräfte</h2>
 <p>Ich bin Lukas, selbst Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte, und schicke dir nur, was im Unterricht wirklich hilft. Keine Werbeflut, höchstens etwa eine Mail im Monat.</p></div></div></section>
 <section class="sec"><div class="wrap nl-faq"><h2>Häufige Fragen</h2>
@@ -1334,13 +1334,13 @@ body = f"""<section class="page-head dots" style="background-color:var(--tuerkis
 <details><summary>Was passiert mit meiner Adresse?</summary><p>Sie wird nur für den Newsletter genutzt. Der Versand läuft über Brevo, einen Anbieter aus Berlin. Details stehen in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p></details>
 <details><summary>Warum fragt ihr nach der Schulform?</summary><p>Damit ich dir passendes Material schicke. Die Angabe ist freiwillig.</p></details>
 </div></section>"""
-page('newsletter.html', 'Newsletter: Gratis-Material für Lehrkräfte', 'Gratis-Material für Lehrkräfte per E-Mail: vier Waldtier-Arbeitsblätter zum Start, neue Freebies, Saisonmaterial und Rabatte zuerst. Etwa einmal im Monat.', body, 'Newsletter')
+page('newsletter.html', 'Newsletter: Gratis-Material für Lehrkräfte', 'Gratis-Material für Lehrkräfte per E-Mail: einmalig 20 % Rabatt zur Anmeldung, dazu neue Freebies und Saisonmaterial. Etwa einmal im Monat.', body, 'Newsletter')
 
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
-<p class="lead">Danke! Ab jetzt bekommst du neue Freebies, Saisonmaterial und Rabatte zuerst ins Postfach.</p>
-<div data-gutschein hidden style="max-width:460px;margin:26px auto 0;background:var(--gelb);border:2px dashed var(--ink);border-radius:16px;padding:18px"><b style="font-family:Fredoka,sans-serif;font-size:20px">Dein Willkommensgutschein: 10 % Rabatt</b><p style="font-family:Titan One,sans-serif;font-size:28px;letter-spacing:2px;margin:10px 0" data-gutschein-code></p><p class="small" style="margin:0">Einmal einlösbar, 30 Tage gültig. Gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Ich habe ihn dir auch per E-Mail geschickt.</p></div>
-<p style="margin-top:20px"><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/1965098">Vier Waldtier-Arbeitsblätter herunterladen</a> <a class="btn" href="/materialien.html">Alle Materialien</a></p></div>
+<p class="lead">Danke! Ab jetzt bekommst du neue Freebies und Saisonmaterial ins Postfach.</p>
+<div data-gutschein hidden style="max-width:460px;margin:26px auto 0;background:var(--gelb);border:2px dashed var(--ink);border-radius:16px;padding:18px"><b style="font-family:Fredoka,sans-serif;font-size:20px">Dein Willkommensgutschein: 20 % Rabatt</b><p style="font-family:Titan One,sans-serif;font-size:28px;letter-spacing:2px;margin:10px 0" data-gutschein-code></p><p class="small" style="margin:0">Einmal einlösbar, 30 Tage gültig. Gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Ich habe ihn dir auch per E-Mail geschickt.</p></div>
+<p style="margin-top:20px"><a class="btn" href="/materialien.html">Alle Materialien</a></p></div>
 <script>(function(){var q=new URLSearchParams(location.search),e=q.get('e'),g=q.get('g');if(!e||!g)return;fetch('/api/gutschein',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:e,g:g})}).then(function(r){return r.json();}).then(function(d){if(!d.code)return;var b=document.querySelector('[data-gutschein]');b.querySelector('[data-gutschein-code]').textContent=d.code;b.hidden=false;history.replaceState(null,'',location.pathname);}).catch(function(){});})();</script>'''
 page('newsletter-bestaetigt.html', 'Anmeldung bestätigt', 'Newsletter-Anmeldung bestätigt', body)
 fk = {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in P if not m['gratis']}
