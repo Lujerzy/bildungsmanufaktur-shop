@@ -126,6 +126,7 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .about .portrait{flex:0 1 300px;display:flex;justify-content:center}
 .about .portrait div{width:260px;height:260px;border-radius:50%;background:var(--beige);border:2px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
 .about .portrait img{width:150px;margin-bottom:-12px}
+.about .portrait div.ich{width:300px;height:300px;align-items:center}.about .portrait .ich img{width:280px;height:auto;margin:0}
 .about .txt{flex:1 1 480px;display:flex;flex-direction:column;gap:14px}
 .about p{margin:0;font-size:18px;line-height:1.6}
 
