@@ -1,5 +1,5 @@
 """Baut cloudflare/worker.js aus worker.template.js + Katalog (Titel, Slugs, Gratis) + pakete.json."""
-import json, os, re, sys
+import html as htmllib, json, os, re, sys
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 from katalog import laden
@@ -37,8 +37,28 @@ def revisionen_laden(produkte):
     return revisionen
 
 
+def rechtstext(datei):
+    """Holt den Artikeltext einer Rechtsseite (ohne Überschrift) für die Kaufmail: HTML mit Inline-Stil und reiner Text."""
+    seite = open(os.path.join(HIER, '..', 'site', datei), encoding='utf-8').read()
+    art = re.search(r'<article>(.*?)</article>', seite, re.S).group(1)
+    art = re.sub(r'<h1[^>]*>.*?</h1>', '', art, flags=re.S).strip()
+    art = re.sub(r'href="/', 'href="https://bildungsmanufaktur.shop/', art)
+    h = re.sub(r'<h3[^>]*>', '<p style="margin:12px 0 4px;font-weight:bold">', art).replace('</h3>', '</p>')
+    h = re.sub(r'<p>', '<p style="margin:0 0 8px">', h)
+    h = re.sub(r'<ul>', '<ul style="margin:0 0 8px;padding-left:20px">', h)
+    t = re.sub(r'<h3[^>]*>(.*?)</h3>', lambda m: '\n\n' + m.group(1).upper() + '\n', art, flags=re.S)
+    t = re.sub(r'<li[^>]*>', '\n- ', t)
+    t = re.sub(r'</p>|</ul>', '\n\n', t)
+    t = re.sub(r'<br\s*/?>', '\n', t)
+    t = re.sub(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', lambda m: m.group(2) + ' (' + m.group(1) + ')', t, flags=re.S)
+    t = htmllib.unescape(re.sub(r'<[^>]+>', '', t))
+    t = re.sub(r'[ \t]*\n[ \t]*', '\n', t)
+    t = re.sub(r'\n{3,}', '\n\n', t).strip()
+    return {'html': h, 'text': t}
+
+
 P = laden(alle=True)
-man = {'dateien': revisionen_laden(P), 'pakete': json.load(open(os.path.join(HIER, '..', 'cloudflare', 'pakete.json'), encoding='utf-8')),
+man = {'recht': {'agb': rechtstext('agb.html'), 'widerruf': rechtstext('widerrufsbelehrung.html')}, 'dateien': revisionen_laden(P), 'pakete': json.load(open(os.path.join(HIER, '..', 'cloudflare', 'pakete.json'), encoding='utf-8')),
        'titel': {m['eduki']: m['titel'] for m in P}, 'slug': {m['id']: m['eduki'] for m in P},
        'gratis': [m['eduki'] for m in P if m['gratis']],
        'preise': {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in laden() if not m['gratis']}}

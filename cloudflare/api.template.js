@@ -144,8 +144,14 @@ function kaufmail({ name, posListe, link }) {
  <p style="margin:0 0 14px">Herzliche Grüße<br><b>Lukas</b> und Lampi</p>
  <p style="margin:0 0 14px;font-size:14px;color:#5B5E66">P.S. Die Rechnung kommt in einer eigenen E-Mail von unserem Zahlungsanbieter Stripe.</p>
 </td></tr>
+<tr><td style="padding:16px 24px 0;border-top:1px solid #EFE6D6;font-family:${F};font-size:13px;line-height:1.5;color:#4A4D55">
+ <p style="margin:0 0 6px;font-size:15px;color:#262830"><b>Widerrufsbelehrung</b></p>
+ ${MANIFEST.recht.widerruf.html}
+ <p style="margin:18px 0 6px;font-size:15px;color:#262830"><b>Allgemeine Geschäftsbedingungen (AGB) und Nutzungsrechte</b></p>
+ ${MANIFEST.recht.agb.html}
+</td></tr>
 <tr><td style="padding:14px 24px 22px;border-top:1px solid #EFE6D6;font-family:${F};font-size:12px;line-height:1.5;color:#6B6E76">
- <p style="margin:0 0 8px">Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die AGB auf bildungsmanufaktur.shop.</p>
+ <p style="margin:0 0 8px">Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die <a href="${SHOP_URL}/agb" style="color:#6B6E76">AGB</a>; die <a href="${SHOP_URL}/widerrufsbelehrung" style="color:#6B6E76">Widerrufsbelehrung</a> steht oben vollständig.</p>
  <p style="margin:0">Bildungsmanufaktur · Lukas Jaskolka · Paul-Klee-Straße 72 · 24539 Neumünster · kontakt@bildungsmanufaktur.shop</p>
 </td></tr>
 </table>
@@ -182,7 +188,15 @@ Lukas und Lampi
 P.S. Die Rechnung kommt in einer eigenen E-Mail von unserem Zahlungsanbieter Stripe.
 
 --
-Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die AGB auf bildungsmanufaktur.shop.
+WIDERRUFSBELEHRUNG
+${MANIFEST.recht.widerruf.text}
+
+--
+ALLGEMEINE GESCHÄFTSBEDINGUNGEN (AGB) UND NUTZUNGSRECHTE
+${MANIFEST.recht.agb.text}
+
+--
+Diese E-Mail ist zugleich deine Vertragsbestätigung. Du hast vor dem Kauf zugestimmt, dass der Download sofort beginnt, und bestätigt, dass dein Widerrufsrecht damit erlischt. Es gelten die AGB (${SHOP_URL}/agb). Die Widerrufsbelehrung steht oben vollständig (${SHOP_URL}/widerrufsbelehrung).
 Bildungsmanufaktur · Lukas Jaskolka · Paul-Klee-Straße 72 · 24539 Neumünster · kontakt@bildungsmanufaktur.shop
 `;
   return { betreff, html, text };
