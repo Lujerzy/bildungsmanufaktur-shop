@@ -897,11 +897,11 @@ THEMA_EXTRA = {
 <p>{_lk(BY['2604136'])} (Klasse 7/8): Die Klasse plant eine Silvestersendung, prüft Quellen und rechnet Ortszeiten mit UTC. Das passt zu Klassen, die schon selbstständig mit Texten und Quellen arbeiten.</p>
 <p>Mehr Ideen für die letzten Schultage findest du im <a href="/ratgeber/silvester.html">Ratgeber: Silvester im Unterricht</a>. Das Frühlingsfest in China behandelt der <a href="/ratgeber/fruehlingsfest.html">Ratgeber zum Chinesischen Neujahr</a>.</p></div></section>
 ''',
-    'vertretung': '''<section class="sec"><div class="wrap desc"><p>Tipps zum Ablauf und welche Mappe zu welcher Klasse passt: <a href="/ratgeber/vertretungsstunde.html">Ratgeber: Vertretungsstunde ohne Vorbereitung</a>.</p></div></section>
+    'vertretung': '''<section class="sec"><div class="wrap desc"><p>Tipps, wie die Vertretungsstunde ruhig bleibt: <a href="/ratgeber/vertretungsstunde.html">Ratgeber: Vertretungsstunde ohne Vorbereitung</a>.</p></div></section>
 ''',
     'winter': '''<section class="sec"><div class="wrap desc"><p>Ideen für Januar und Februar nach Klassenstufe: <a href="/ratgeber/winter.html">Ratgeber: Winter im Unterricht</a>.</p></div></section>
 ''',
-    'muttertag': '''<section class="sec"><div class="wrap desc"><p>Tipps für Muttertag und Vatertag, auch für Kinder in anderen Familienformen: <a href="/ratgeber/muttertag.html">Ratgeber: Muttertag in der Grundschule</a>.</p></div></section>
+    'muttertag': '''<section class="sec"><div class="wrap desc"><p>Tipps für den Muttertag, auch für Kinder in anderen Familienformen: <a href="/ratgeber/muttertag.html">Ratgeber: Muttertag in der Grundschule</a>.</p></div></section>
 ''',
     'ostern': '''<section class="sec"><div class="wrap desc"><p>Ideen für die Zeit vor und nach den Osterferien: <a href="/ratgeber/ostern.html">Ratgeber: Ostern im Unterricht</a>.</p></div></section>
 ''',
@@ -923,165 +923,123 @@ landing('sparpakete.html', 'Sparpakete', 'Sparpakete: ganze Reihen günstiger',
 RATGEBER = {
     'silvester': dict(
         titel='Silvester im Unterricht: Ideen für die letzten Schultage',
-        desc='Ideen für Silvester im Unterricht: Rätsel, Basteln, Weltreisen und Glücksbringer für Klasse 1 bis 8. Mit gratis Material für die letzte Stunde.',
-        intro='Die letzten Schultage vor den Weihnachtsferien und der Wiedereinstieg im Januar brauchen Aufgaben, die ohne lange Vorbereitung klappen. Silvester bietet dafür viel: Rätsel, Basteln, Bräuche aus aller Welt und ein Blick auf das neue Jahr.',
+        desc='Silvester im Unterricht: Jahresrückblick, Bräuche der Welt, Wünsche und Vorsätze. Konkrete Abläufe für die letzten Schultage und den Start im Januar.',
+        intro='Vor und nach den Weihnachtsferien ist die Konzentration wackelig. Der Jahreswechsel ist ein Thema, bei dem alle mitreden können. Diese Ideen kommen mit Papier und Stiften aus und passen auch in den Januar.',
         abschnitte=[
-            ('Klasse 1 bis 4: Rätsel, Basteln und Glück', [
-                'Jüngere Kinder arbeiten gern an Aufgaben, die sich abhaken lassen. Ein Rätselheft mit Lösungen eignet sich für Freiarbeit oder eine Vertretungsstunde. Glücksbringer wie Kleeblatt, Hufeisen und Marienkäfer lassen sich ausmalen, ausschneiden und stecken. Für eine Klassenfeier gibt es Tischdeko zum Basteln.']),
-            ('Klasse 3 bis 8: Bräuche in aller Welt vergleichen', [
-                'Zwölf Trauben in Spanien, Glockenschläge in Japan, ein ganz anderer Termin in China: Silvester zeigt gut, dass Feste überall anders aussehen. Die Silvester-Weltreisen gibt es für Klasse 3/4, 5/6 und 7/8. Sie unterscheiden sich im Anspruch: In Klasse 5/6 wird verglichen, in Klasse 7/8 geht es um Quellen und Ortszeiten.',
-                'Tipp: Lass die Kinder zuerst raten, wo das neue Jahr zuerst beginnt, und dann mit Karte oder Zeitzonen nachprüfen.']),
-            ('Gratis für die letzte Stunde', [
-                'Für die letzte Stunde vor den Ferien gibt es zwei kostenlose Materialien: neun Silvester-Rätsel für Klasse 5/6 und ein Mini-Heft zum Feuerwerk für Klasse 7/8 mit Flammenfärbung, Sicherheit und Pro und Kontra.']),
-            ('Blick nach vorn: Zeitkapsel', [
-                'Zum Jahreswechsel passt eine Zeitkapsel: Die Kinder halten Erinnerungen und Wünsche fest und schreiben an ihr zukünftiges Ich. Öffnen lässt sie sich zum nächsten Jahreswechsel.']),
+            ('Jahresrückblick in drei Fragen', ['Jedes Kind beantwortet auf einem Zettel: Was habe ich gelernt? Was war schön? Was war schwer? Erst allein, dann zu zweit, zum Schluss freiwillig in der Runde.', 'Niemand muss vorlesen. Wer nicht schreiben mag, darf zeichnen.']),
+            ('Vorsätze, die man schafft', ['„Ich will besser werden“ lässt sich nicht prüfen. Hilf den Kindern, klein und konkret zu formulieren: „Ich lese jeden Abend zehn Minuten.“', 'Ein gutes Muster: Was mache ich, wann mache ich es, woran merke ich, dass es klappt. Nach vier Wochen kurz nachschauen.']),
+            ('Bräuche in aller Welt vergleichen', ['Zwölf Trauben in Spanien, 108 Glockenschläge in Japan, in China ein ganz anderer Termin: Feste sehen überall anders aus.', 'Lass zuerst raten, wo das neue Jahr zuerst beginnt, und prüft dann mit Zeitzonenkarte nach. Vorsicht bei „alle Menschen dort“: Besser sagen „viele Menschen“ oder „in manchen Familien“.']),
+            ('Zeitkapsel', ['Die Kinder schreiben an ihr zukünftiges Ich: ein Wunsch, ein Lieblingsding, eine Frage. Alles kommt in einen Umschlag, die Lehrkraft hebt ihn auf.', 'Legt gleich den Öffnungstag im Kalender fest, zum Beispiel den letzten Tag vor den Sommerferien. Sonst gerät die Kapsel in Vergessenheit.']),
+            ('Feuerwerk und Lärm ansprechen', ['Manche Kinder freuen sich, andere haben Angst, und nicht alle dürfen mitfeiern. Fragt offen, wer was mag, ohne zu bewerten.', 'Klärt kurz die Sicherheit: Feuerwerk ist Sache der Erwachsenen, Blindgänger bleiben liegen.']),
         ],
         ids=['2563316', '2602987', '2603052', '2442083', '2603964', '2604136', '2489934', '2490669', '2599371'],
         mehr=('/thema/silvester.html', 'Alle Materialien zu Silvester & Neujahr')),
     'fruehlingsfest': dict(
         titel='Chinesisches Neujahr im Unterricht: Ideen für Klasse 5 bis 8',
-        desc='Frühlingsfest und Chinesisches Neujahr im Unterricht: Mondkalender, Bräuche und Quellenarbeit für Klasse 5 bis 8, mit fertigen Weltreise-Heften.',
-        intro='Das Frühlingsfest, bei uns meist Chinesisches Neujahr genannt, fällt 2027 auf den 6. Februar. Es ist das wichtigste Fest in China und wird auch in Hongkong und in chinesischen Gemeinden auf der ganzen Welt gefeiert. Im Unterricht verbindet es Erdkunde, Mathematik und Sprache.',
+        desc='Chinesisches Neujahr im Unterricht: Mondkalender, Bräuche, Reisewelle und faires Sprechen über andere. Konkrete Stundenideen für Klasse 5 bis 8.',
+        intro='Das Frühlingsfest, bei uns meist Chinesisches Neujahr genannt, fällt 2027 auf den 6. Februar. Es verbindet Erdkunde, Mathematik und Sprache und zeigt, wie man über Feste anderer spricht, ohne alle in einen Topf zu werfen.',
         abschnitte=[
-            ('Warum das Datum jedes Jahr wechselt', [
-                'Das Fest richtet sich nach dem Mondkalender und liegt deshalb jedes Jahr an einem anderen Tag, zwischen Ende Januar und Mitte Februar. Das ist ein guter Einstieg: Die Kinder vergleichen ihren Kalender mit dem Mondkalender und suchen Gründe für den Unterschied.']),
-            ('Klasse 5/6: Das Fest erleben', [
-                'In der Weltreise für Klasse 5/6 reisen die Kinder mit Lin von Peking über Guangzhou und San Francisco nach Hongkong. Sie lernen Festessen am Vorabend, Besuche, gute Wünsche, Parade und Laternenfest kennen.']),
-            ('Klasse 7/8: Daten und Quellen prüfen', [
-                'Die Reisewelle Chunyun gilt als größte jährliche Reisebewegung der Welt. Im Heft für Klasse 7/8 geht es um die Frage, was die Zahlen genau messen: Fahrten oder Personen. Die Klasse liest Diagramme mit und ohne Nullpunkt und vergleicht Quellen zu Hongkong und San Francisco.']),
-            ('Genau formulieren', [
-                'Wichtig im Unterricht: nicht „die Chinesen feiern …“, sondern genau sagen, wer wo wie feiert. Beide Hefte üben das mit Satzanfängen und Beispielen. So bleiben Aussagen über ein Fest richtig und fair.']),
+            ('Einstieg mit dem Kalender', ['Schreib drei Daten des Festes aus verschiedenen Jahren an die Tafel und lass vermuten, warum es wandert.', 'Die Erklärung: Das Fest richtet sich nach dem Mondkalender mit eingeschobenen Monaten und liegt deshalb jedes Jahr zwischen Ende Januar und Mitte Februar.']),
+            ('Bräuche als Stationen', ['Vier Stationen mit je einem kurzen Text: Essen am Vorabend, rote Umschläge, Laternenfest, Tierzeichen. Jede Gruppe stellt ihre Station in zwei Minuten vor.', 'Gebt jeder Station dieselbe Leitfrage: Was ähnelt einem Fest, das du kennst, und was ist anders?']),
+            ('Zahlen kritisch lesen', ['Zur Reisewelle rund um das Fest kursieren riesige Zahlen. Lasst die Klasse prüfen: Werden Fahrten oder Personen gezählt? Wer hat gezählt, und wann?', 'Zeigt ein Diagramm einmal mit und einmal ohne Nullpunkt und vergleicht die Wirkung.']),
+            ('Genau formulieren', ['Statt „Die Chinesen feiern so“ sagt die Klasse, wer wo wie feiert. Das Fest wird auch in Hongkong, in Südostasien und in chinesischen Gemeinden weltweit begangen, und Familien machen es unterschiedlich.', 'Satzanfänge helfen: „Viele Familien …“, „In … ist es üblich …“, „Manche feiern …“.']),
+            ('Kinder mit eigenem Bezug', ['Vielleicht kennt jemand das Fest aus der eigenen Familie. Frag vorher unter vier Augen, ob das Kind erzählen möchte. Niemand soll zum Experten für ein ganzes Land gemacht werden.']),
         ],
         ids=['2604178', '2604199', '2437573', '2442036'],
         mehr=('/thema/silvester.html', 'Alle Materialien zu Silvester & Neujahr')),
     'ostern': dict(
         titel='Ostern im Unterricht: Ideen für die Grundschule',
-        desc='Ostern im Unterricht der Grundschule: Suchsel in drei Niveaus, Frühling und ein guter Einstieg nach den Osterferien. Ideen mit fertigem Material.',
-        intro='Ostersonntag ist 2027 am 28. März. Die Wochen vor den Osterferien und die ersten Tage danach lassen sich gut mit kleinen, fertigen Aufgaben füllen. Hier sind Ideen, die ohne lange Vorbereitung funktionieren.',
+        desc='Ostern im Unterricht der Grundschule: Bräuche besprechen, Frühling beobachten, sanft nach den Ferien starten. Ideen ohne lange Vorbereitung.',
+        intro='Ostersonntag ist 2027 am 28. März. Die Wochen davor und die ersten Tage danach eignen sich für kurze Aufgaben, die draußen und drinnen funktionieren und bei denen alle Kinder mitmachen können.',
         abschnitte=[
-            ('Vor den Ferien: Suchsel in drei Niveaus', [
-                'Ein Suchsel in drei Schwierigkeitsstufen passt zu jeder Lerngruppe: Alle Kinder arbeiten am gleichen Thema, aber auf ihrem Niveau. Das eignet sich für Freiarbeit, Wochenplan oder eine Vertretungsstunde. Es gibt Suchsel zu Ostern und zu Frühling.',
-                'Tipp: Lass die gefundenen Wörter in Sätzen verwenden. So wird aus dem Rätsel eine Schreibaufgabe.']),
-            ('Gespräch über Bräuche', [
-                'Nicht alle Kinder feiern Ostern. Frag deshalb offen: „Was machst du in den freien Tagen?“ Sammelt Bräuche an der Tafel, zum Beispiel Eier färben, Osterfeuer oder Nestersuche, und lasst auch andere Frühlingsfeste zu.']),
-            ('Nach den Osterferien: sanfter Wiedereinstieg', [
-                'Nach den Ferien helfen Erzählrunden und ein Spiel, wieder in der Klasse anzukommen. Der Steckbrief mit Spiel für die Grundschule ist dafür gemacht. Tipp: erst erzählen lassen, dann mit dem Stoff beginnen.']),
+            ('Frühling beobachten', ['Geht mit der Klasse zehn Minuten raus. Jedes Kind sucht drei Zeichen für Frühling: eine Knospe, ein Geräusch, einen Geruch.', 'Wiederholt das nach zwei Wochen am selben Ort und vergleicht. So wird aus dem Spaziergang eine Forscheraufgabe.']),
+            ('Offen über Bräuche sprechen', ['Nicht alle Kinder feiern Ostern. Frag deshalb: „Was machst du in den freien Tagen?“', 'Sammelt an der Tafel, was genannt wird, und lasst andere Frühlingsfeste ebenso stehen.']),
+            ('Kresse säen', ['Kresse keimt in wenigen Tagen auf feuchter Watte. Die Kinder notieren täglich, was sie sehen.', 'Stellt eine zweite Schale ohne Licht daneben. Dann haben sie einen echten Vergleich.']),
+            ('Schreiben mit Osterwörtern', ['Zehn Frühlings- oder Osterwörter an die Tafel, daraus entstehen Sätze oder eine kurze Geschichte. Wer schnell ist, verwendet alle zehn.']),
+            ('Sanfter Start nach den Ferien', ['Beginnt mit einer Erzählrunde in Zweiergruppen und einem Bewegungsspiel, dann erst mit neuem Stoff.', 'Wiederholt zuerst etwas Bekanntes. Das gibt Sicherheit.']),
         ],
         ids=['1926532', '1940860', '1954502'],
         mehr=('/thema/ostern.html', 'Alle Materialien zu Frühling & Ostern')),
     'vertretungsstunde': dict(
-        titel='Vertretungsstunde ohne Vorbereitung: Material für Klasse 1 bis 10',
-        desc='Vertretungsstunde ohne Vorbereitung: fertige Notfallmappen für Klasse 4 bis 9, Rätselpakete für die Grundschule und Tipps für den Ablauf. Sofort als PDF.',
-        intro='Kurzfristig Vertretung, und niemand hat Zeit für Vorbereitung. Mit etwas Material im Notfallordner läuft die Stunde trotzdem ruhig und sinnvoll. Hier steht, worauf es ankommt und welche fertigen Hefte dafür gemacht sind.',
+        titel='Vertretungsstunde ohne Vorbereitung: So bleibt sie ruhig',
+        desc='Vertretungsstunde ohne Vorbereitung: erste fünf Minuten, klare Aufgaben, ruhiger Schluss und ein Ordner, der wirklich hilft.',
+        intro='Fünf Minuten vor Stundenbeginn erfährst du von der Vertretung, die Klasse kennst du kaum. Mit ein paar festen Schritten läuft die Stunde trotzdem ruhig, auch fachfremd.',
         abschnitte=[
-            ('Was eine gute Vertretungsstunde braucht', [
-                'Klare Aufgaben auf einem Blatt, ein kurzer Ablauf für die Vertretungskraft und eine Lösungsseite zum Nachsehen. Ohne Technik und ohne Fachwissen, denn oft unterrichtet jemand fachfremd. Bewährt hat sich: erst eine ruhige Einzelaufgabe, dann ein Rätsel oder Partnerspiel als Abschluss.']),
-            ('Klasse 4 bis 9: Notfallmappen', [
-                'Für die Klassen 4, 5, 6, 7, 8 und 9 gibt es je eine Notfallmappe mit Arbeitsblättern für Deutsch, Mathe, Englisch und fächerübergreifende Aufgaben, mit Lösungen und einer Übersicht zum Abhaken. In der Mappe für Klasse 7 gibt es zusätzlich freiwillige QR-Filme.',
-                'Die Mappen für Klasse 4 bis 6 und 7 bis 9 gibt es auch als Paket, das ist günstiger als einzeln.']),
-            ('Grundschule: Rätsel für eine ruhige Stunde', [
-                'In der Grundschule funktionieren Rätsel besonders gut, weil Kinder sie selbstständig lösen und sich dabei konzentrieren. Die Rätselpakete für Klasse 2 bis 4 enthalten viele Rätselarten in zwei Niveaus mit Lösungen, so kann die ganze Klasse am gleichen Thema arbeiten. Zum Ausprobieren gibt es einen kostenlosen Rätselmix mit zehn Rätselarten.']),
-            ('Tipp für den Ordner', [
-                'Leg die Mappen für deine Klassenstufe in den Vertretungsordner im Lehrerzimmer und gib Kolleginnen und Kollegen Bescheid, wo er liegt. Dann ist bei Ausfall in zwei Minuten alles kopiert.']),
+            ('Die ersten fünf Minuten', ['Stell dich kurz vor, schreib deinen Namen an die Tafel und sag, was heute passiert: eine Aufgabe, eine Pause, ein Abschluss.', 'Nenne eine einzige Regel, die dir wichtig ist. Lange Regellisten laden zur Diskussion ein.']),
+            ('Namen nutzen', ['Lass Namensschilder falten oder nimm den Sitzplan. Wer angesprochen wird, hört anders zu.']),
+            ('Ein Ablauf in drei Teilen', ['Ruhige Einzelarbeit mit Lösungsblatt, dann Vergleich zu zweit, zum Schluss ein kurzes Spiel oder Rätsel.', 'Gib für jede Phase eine sichtbare Zeit an, zum Beispiel als Uhrzeit an der Tafel.']),
+            ('Wenn es unruhig wird', ['Sprich leise und einzeln statt laut vor allen. Geh zum Platz und gib eine Wahl: „Du kannst hier oder dort weiterarbeiten.“', 'Notiere Vorfälle knapp für die Klassenleitung und lobe am Ende konkret, was gut lief.']),
+            ('Der Vertretungsordner', ['Lege pro Klassenstufe ein paar Aufgaben mit Lösungen ab, dazu Sitzplan, Regeln und wichtige Hinweise zur Klasse.', 'Sag dem Kollegium, wo der Ordner steht, und füll ihn nach jeder Nutzung wieder auf.']),
         ],
         ids=['2443125', '2443144', '2443151', '2443160', '2443163', '2680198', '2681700', '2438004', '2433934'],
         mehr=('/thema/vertretung.html', 'Alle Materialien für Vertretungsstunden')),
     'winter': dict(
         titel='Winter im Unterricht: Ideen für Januar und Februar',
-        desc='Winter im Unterricht: Tiere im Winter, Schnee und Eis, Basteln und Rätsel für Klasse 1 bis 10. Mit vielen kostenlosen Arbeitsblättern zum Ausdrucken.',
-        intro='Nach den Weihnachtsferien beginnt die lange Winterzeit. Januar und Februar eignen sich gut für Sachunterricht und Biologie, für Basteln und für Rätsel, wenn die Konzentration schwankt. Hier sind Ideen für verschiedene Klassenstufen.',
+        desc='Winter im Unterricht: Eis und Schnee erforschen, Tiere beobachten, Bewegung trotz grauer Tage. Ideen für Klasse 1 bis 10.',
+        intro='Nach den Weihnachtsferien ist der Winter lang und die Konzentration schwankt. Gut sind dann kurze Versuche, Beobachtungen und viel Bewegung. Die Ideen lassen sich nach Alter anpassen.',
         abschnitte=[
-            ('Klasse 1 und 2: Tiere im Winter, Basteln und Malen', [
-                'Die Jüngsten lernen am besten mit den Händen. Wintertiere lassen sich basteln, ausmalen und mit Mustern gestalten. Dazu gibt es ein Sachunterrichtsblatt, das kindgerecht erklärt, wie Tiere durch den Winter kommen, und ein Rätselheft mit 30 Winterrätseln.']),
-            ('Klasse 3 und 4: Schnee, Eis und Pflanzen erforschen', [
-                'Warum knirscht Schnee? Wie überleben Pflanzen und Vögel im Winter? Mit kleinen Forscheraufgaben und Versuchen, etwa mit Salzkristallen und Papierflocken, wird aus dem Winter ein Sachthema. Zum Abschluss passt ein Basteltag mit Schneeflocken und Laternen.']),
-            ('Klasse 5 bis 7: Biologie, Sport und Projekte', [
-                'In der Orientierungsstufe passen Wintertiere und Wintervögel zum Biologieunterricht, dazu ein Sport-Arbeitsheft und ein Winterprojekt aus drei Fachheften. Auch Lichterfeste weltweit lassen sich im Januar noch gut mit Weltkunde und Religion verbinden.']),
-            ('Klasse 7 bis 10: Knobeln statt Langeweile', [
-                'Für ältere Klassen gibt es Winter-Suchsel und Logicals in drei Niveaus. Sie eignen sich für Vertretungsstunden, Freiarbeit oder als Belohnung nach einer Klassenarbeit.']),
-            ('Alles auf einen Blick: das Winter-Rätselpaket', [
-                'Wer ein Paket für beide Monate sucht: Das Winter-Rätselpaket für Klasse 1 bis 10 enthält 14 Materialien für Januar und Februar.']),
+            ('Eis-Versuche für die Kleinen', ['Zwei Gläser mit Eiswürfeln, eines mit Salz bestreut: Welches schmilzt schneller? Erst vermuten, dann beobachten, dann malen.', 'Ein Versuch pro Stunde reicht. Das Vermuten ist der wichtigste Teil.']),
+            ('Tiere im Winter', ['Winterschlaf, Winterruhe, Winterstarre: Die Kinder ordnen Tiere zu und erklären den Unterschied in eigenen Worten.', 'Richtet, wenn es erlaubt ist, eine Futterstelle am Fenster ein und führt eine Strichliste der Vogelarten.']),
+            ('Schnee und Temperatur messen', ['Ab Klasse 3 messt ihr eine Woche lang zur selben Uhrzeit die Temperatur und zeichnet ein Diagramm.', 'Ältere Klassen vergleichen mit Daten aus einer anderen Stadt und fragen, warum es Unterschiede gibt.']),
+            ('Bewegung gegen das Grau', ['Zwei Minuten aktive Pause nach 20 Minuten Arbeit, Fenster auf, Stoßlüften. Das hilft mehr als noch eine Ermahnung.']),
+            ('Ruhige Stunden zum Knobeln', ['Logicals, Suchsel oder ein Gruppenrätsel eignen sich nach Klassenarbeiten und in der letzten Stunde.', 'Lasst Gruppen selbst ein Rätsel erfinden und tauschen. Das fordert mehr als Ausfüllen.']),
         ],
         ids=['2554938', '2572046', '2531500', '2548861', '2572034', '2485961', '2492976', '2492991', '2602991', '2531495', '2559806', '2559807', '2560038', '2610477', '2437987', '2438000', '2546537'],
         mehr=('/thema/winter.html', 'Alle Materialien zum Winter')),
     'muttertag': dict(
-        titel='Muttertag in der Grundschule: Basteln, Schreiben, Geschenke',
-        desc='Muttertag in der Grundschule: Bastelvorlagen, Steckbriefe und Ausmalbilder als Geschenk. Mit Tipps, wie du den Tag offen für alle Familien gestaltest.',
-        intro='Muttertag ist 2027 am 9. Mai. Viele Klassen basteln dazu kleine Geschenke. Hier sind Ideen, die in einer oder zwei Stunden fertig werden, und ein Hinweis, wie der Tag für alle Kinder passt.',
+        titel='Muttertag in der Grundschule: Basteln, Schreiben, offen für alle',
+        desc='Muttertag in der Grundschule: persönliche Geschenke ohne Stress und so gestaltet, dass jedes Kind mitmachen kann.',
+        intro='Muttertag ist 2027 am 9. Mai. Ein Geschenk wirkt, wenn es persönlich ist, nicht wenn es perfekt aussieht. Und jedes Kind soll jemanden haben, dem es etwas schenken kann.',
         abschnitte=[
-            ('Basteln und Schreiben in einer Stunde', [
-                'Beliebt sind ein Steckbrief, in dem das Kind seine Mama beschreibt, ein kleiner Blumenstrauß zum Ausfüllen oder eine Box zum Befüllen. Die Vorlagen sind druckfertig, die Kinder schneiden, kleben und schreiben. Das übt nebenbei Feinmotorik und Schreiben.']),
-            ('Offen für alle Familien', [
-                'Nicht jedes Kind wohnt mit einer Mama zusammen. Biete deshalb an, das Geschenk für eine andere wichtige Person zu gestalten, zum Beispiel Oma, Papa oder eine Tante. Die Vorlagen lassen sich dafür gut abwandeln. Zum Vatertag gibt es ebenfalls Ausmalbilder.']),
-            ('Projekttag mit mehreren Stationen', [
-                'Für einen längeren Vormittag eignet sich das XXL-Paket mit Buddy Book, Ausmalbildern, Steckbrief, Box und Blumen im Topf. Die Kinder wechseln zwischen Schreib- und Bastelstationen.']),
+            ('Offen ankündigen', ['Sag von Anfang an: Wir basteln für eine Person, die uns wichtig ist. Das kann eine Mama sein, ein Papa, eine Oma, eine Pflegemutter oder jemand anderes.', 'So muss sich kein Kind erklären. Sprich vorher mit Familien, bei denen der Tag schwer sein könnte.']),
+            ('Persönlich statt perfekt', ['Lass die Kinder drei Sätze beenden: „Du kannst gut …“, „Ich mag, wenn du …“, „Mit dir will ich …“.', 'Diese Sätze sind oft das Schönste am Geschenk. Korrigiere nur behutsam.']),
+            ('Zeit und Material planen', ['Zwei kurze Stunden sind besser als eine lange. In der ersten schreiben und entwerfen, in der zweiten schneiden und kleben.', 'Bereite pro Tisch eine Materialkiste vor und eine Beispielarbeit zum Anschauen, nicht zum Kopieren.']),
+            ('Stationen für einen Projektvormittag', ['Schreibstation, Faltstation, Malstation und eine Ruheecke. Die Kinder wechseln im Takt von 15 Minuten.', 'Schreibt die Reihenfolge an die Tafel, dann fragt niemand zehnmal nach.']),
         ],
         ids=['1978821', '1979920', '1971059', '1974790', '1991509'],
         mehr=('/thema/muttertag.html', 'Alle Materialien zu Muttertag und Vatertag')),
     'klassendienste': dict(
-        titel='Klassendienste einführen: Ämter verteilen, die wirklich laufen',
-        desc='Klassendienste und Klassenämter einführen: Welche Dienste sinnvoll sind, wie du sie fair verteilst und sichtbar machst. Mit Material für Klasse 5/6.',
-        intro='Tafel wischen, lüften, Material holen: Klassendienste nehmen dir Kleinigkeiten ab und geben Kindern Verantwortung. Damit das nicht nach zwei Wochen einschläft, braucht es wenige klare Dienste, einen sichtbaren Plan und einen festen Moment zum Wechseln.',
+        titel='Klassendienste einführen: Ämter, die wirklich laufen',
+        desc='Klassendienste einführen: wenige klare Ämter, fairer Wechsel, sichtbarer Plan und eine kurze Rückmeldung am Freitag.',
+        intro='Tafel, Lüften, Material: Klassendienste nehmen dir Kleinigkeiten ab und geben Kindern Verantwortung. Damit sie nicht nach zwei Wochen einschlafen, braucht es wenige Dienste und einen festen Rhythmus.',
         abschnitte=[
-            ('Lieber wenige Dienste, die gebraucht werden', [
-                'Sammle mit der Klasse, was im Alltag wirklich anfällt. Typisch sind Tafel, Lüften, Ordnung und Müll, Material austeilen, Blumen, Licht und Geräte. Jeder Dienst bekommt einen Satz, der sagt, was genau zu tun ist und wann.',
-                'Ein Dienst, den niemand braucht, wird schnell vergessen. Streich ihn dann lieber.']),
-            ('Fair verteilen', [
-                'Zwei Kinder pro Dienst helfen, wenn jemand fehlt. Wechselt an einem festen Tag, zum Beispiel montags, und rückt im Plan eine Stelle weiter. So kommt jedes Kind an jede Aufgabe.',
-                'In höheren Klassen kann man sich auf ein Amt auch bewerben. Dann begründen die Kinder kurz, warum es zu ihnen passt.']),
-            ('Sichtbar machen', [
-                'Häng den Plan auf Augenhöhe auf, mit Namenskarten zum Umstecken. Wer nachsehen kann, muss nicht fragen. Plane am Ende der Woche zwei Minuten ein: Was hat geklappt, was fehlt?']),
-            ('Fertiges Material für Klasse 5/6', [
-                'Das Starterpaket Klassenregeln und Rituale enthält 12 Ämterkarten, einen Ämterplan und eine Bewerbung für ein Klassenamt, dazu Regelplakate, Klassenvertrag und Ruhesignal-Karten.']),
+            ('Wenige Dienste, die gebraucht werden', ['Sammelt, was im Alltag wirklich anfällt. Jeder Dienst bekommt einen Satz: was, wann, wo.', 'Ein Dienst, den niemand braucht, wird vergessen. Streich ihn.']),
+            ('Vormachen und üben', ['Zeig jeden Dienst einmal: So wischt man die Tafel, so lüftet man. Das kostet zehn Minuten und spart Wochen an Nachfragen.']),
+            ('Fair verteilen', ['Zwei Kinder pro Dienst helfen, wenn jemand fehlt. Jede Woche rückt der Plan eine Stelle weiter.', 'Ältere Klassen dürfen sich auf ein Amt bewerben und kurz begründen, warum.']),
+            ('Sichtbar machen', ['Plan auf Augenhöhe, Namensklammern zum Umstecken. Wer nachsehen kann, muss nicht fragen.']),
+            ('Rückmeldung am Freitag', ['Zwei Minuten: Was hat geklappt, wo hakt es? Danke sagen nicht vergessen.', 'Wenn etwas nicht klappt, frag nach dem Grund, statt nur zu ermahnen. Oft ist die Aufgabe unklar.']),
         ],
         ids=['2446006'],
         mehr=('/fuer-klassenlehrkraefte.html', 'Alle Materialien für Klassenlehrkräfte')),
     'routinen': dict(
         titel='Routinen im Unterricht: Weniger ansagen, mehr lernen',
-        desc='Routinen im Unterricht einführen: Stundenbeginn, Ruhesignal, Lautstärke und Stundenende. Konkrete Tipps und passendes Material zum Ausdrucken.',
-        intro='Wenn die Klasse weiß, wie eine Stunde beginnt, wie es leise wird und wie sie endet, musst du weniger erklären. Routinen brauchen am Anfang Zeit und zahlen sie später zurück. Fang mit einer an und nimm die nächste erst dazu, wenn die erste sitzt.',
+        desc='Routinen einführen: Stundenbeginn, Ruhesignal, Lautstärke und Stundenende. Konkrete Schritte, wie sie wirklich sitzen.',
+        intro='Wenn die Klasse weiß, wie eine Stunde beginnt, wie es leise wird und wie sie endet, erklärst du weniger. Führe eine Routine nach der anderen ein, die nächste erst, wenn die vorige sitzt.',
         abschnitte=[
-            ('Ankommen und anfangen', [
-                'Eine feste Startaufgabe an der Tafel oder auf dem Platz gibt allen sofort etwas zu tun. Sie darf klein sein: drei Aufgaben zur Wiederholung, ein Rätsel oder eine Frage zum Thema.']),
-            ('Ein Ruhesignal für alle', [
-                'Wähle ein Signal und bleib dabei, zum Beispiel die erhobene Hand. Übt es wie eine kleine Aufgabe und vereinbart, was dann jedes Kind tut: still sein, Stift weg, nach vorn schauen.']),
-            ('Lautstärke sichtbar machen', [
-                'Eine Skala von 0 bis 4 zeigt vor jeder Arbeitsphase, wie laut es sein darf, von Stillarbeit bis Gruppengespräch. Das Starterpaket für Klasse 5/6 enthält dazu ein Plakat und 8 Ruhesignal-Karten.']),
-            ('Ein klares Stundenende', [
-                'Zwei Minuten reichen: aufräumen, ein Satz dazu, was heute hängen geblieben ist, dann verabschieden. So endet die Stunde nicht im Zusammenpacken.']),
-            ('Wenn jemand anderes unterrichtet', [
-                'Routinen helfen auch in der Vertretung. Die Notfallmappen haben zu jeder Stunde einen Laufzettel mit Ablauf in drei Schritten.']),
+            ('Ankommen und anfangen', ['Eine Startaufgabe liegt schon bereit: drei Wiederholungsfragen, ein Rätsel oder ein Satz zum Thema.', 'Währenddessen begrüßt du, sammelst Unterschriften ein und klärst Kleinigkeiten.']),
+            ('Ein Ruhesignal', ['Wähle ein einziges Signal, etwa die gehobene Hand, und vereinbart, was dann alle tun: Stift weg, Blick nach vorn.', 'Übt es zu Beginn ein paarmal spielerisch und lobt, wenn es schnell geht.']),
+            ('Lautstärke zeigen', ['Eine Skala von 0 (still) bis 3 (Gruppengespräch) vor jeder Arbeitsphase spart Nachfragen.']),
+            ('Stundenende', ['Zwei Minuten: aufräumen, ein Satz zum Gelernten, verabschieden.', 'Plane das fest ein, sonst geht es im Zusammenpacken unter.']),
+            ('Dranbleiben', ['Nach den Ferien oder bei neuen Kindern übt ihr die Routinen kurz neu. Wenn eine nicht klappt, vereinfache sie.']),
         ],
         ids=['2446006', '2443125', '2443144'],
         mehr=('/fuer-klassenlehrkraefte.html', 'Alle Materialien für Klassenlehrkräfte')),
     'geburtstagskiste': dict(
         titel='Geburtstagskiste in der Grundschule: Feiern ohne Stress',
-        desc='Geburtstagskiste für die Grundschule: Was hineinkommt, wie ein kurzes Ritual abläuft und wie jedes Kind drankommt. Mit Geburtstagskalender zum Basteln.',
-        intro='Jedes Kind möchte an seinem Geburtstag gesehen werden. Eine Kiste, in der alles bereitliegt, sorgt dafür, dass das auch an vollen Tagen klappt. Einmal packen, das ganze Schuljahr nutzen.',
+        desc='Geburtstagskiste für die Grundschule: Inhalt, kurzes Ritual, Feiern in den Ferien und was tun, wenn jemand nicht feiert.',
+        intro='Jedes Kind möchte an seinem Geburtstag gesehen werden. Eine Kiste, in der alles bereitliegt, sorgt dafür, dass das auch an vollen Tagen klappt. Einmal packen, das ganze Jahr nutzen.',
         abschnitte=[
-            ('Was in die Kiste kommt', [
-                'Zum Beispiel eine Krone oder ein Anhänger, eine Kerze mit Batterie, eine vorbereitete Karte, die Liste mit allen Geburtstagen und eine kleine Wahlkarte: Spiel, Lied oder Geschichte.']),
-            ('Ein kurzes Ritual', [
-                'Stuhlkreis, Glückwunsch, das Geburtstagskind wählt von der Wahlkarte. Wer mag, bekommt von drei Kindern je einen netten Satz. Zehn Minuten genügen.']),
-            ('Niemanden vergessen', [
-                'Feiert Geburtstage aus den Ferien an einem festen Tag nach. Manche Familien feiern keinen Geburtstag: Frag vorher und biete an, stattdessen einen eigenen Ehrentag zu wählen.']),
-            ('Der Kalender an der Wand', [
-                'Mit einem Geburtstagskalender sehen alle, wer wann dran ist. Es gibt eine Wimpelkette und 12 Monatstorten mit Kerzen zum Beschriften, einzeln oder zusammen im Paket. Im Kennenlern-Paket sind beide mit Steckbrief und Selbstporträt dabei.']),
+            ('Was in die Kiste kommt', ['Krone oder Anhänger, LED-Kerze, vorbereitete Karten, die Liste aller Geburtstage und eine Wahlkarte: Spiel, Lied oder Geschichte.']),
+            ('Ein Ritual, das gleich bleibt', ['Stuhlkreis, Glückwunsch, das Geburtstagskind wählt. Zehn Minuten reichen.', 'Die Gleichheit ist wichtig: Niemand bekommt mehr Aufwand als andere.']),
+            ('Nette Sätze', ['Drei Kinder sagen je einen Satz: „Ich finde gut, dass du …“. Die Lehrkraft schreibt mit, das Kind nimmt den Zettel mit.', 'Übt vorher, was ein nettes, ehrliches Kompliment ist.']),
+            ('Ferien, Allergien, keine Feier', ['Feriengeburtstage holt ihr an einem festen Tag nach. Manche Familien feiern nicht: Frag vorher und biete einen eigenen Ehrentag an.', 'Klärt mit den Eltern, ob Essen mitgebracht werden darf, und denkt an Unverträglichkeiten.']),
+            ('Kalender an der Wand', ['Ein gut sichtbarer Kalender zeigt, wer wann dran ist. Die Kinder dürfen mitgestalten und vorausschauen.']),
         ],
         ids=['2440153', '2018260', '2037029', '2440159', '2026438'],
         mehr=('/fach/klassenleben.html', 'Alle Materialien zum Klassenleben')),
 }
-RATGEBER_BILDER = {
-    'klassendienste': [[], [], [], ['2446006']],
-    'routinen': [[], [], ['2446006'], [], ['2443125', '2443144']],
-    'geburtstagskiste': [[], [], [], ['2018260', '2037029', '2440159']],
-    'silvester': [['2563316', '2602987', '2603052'], ['2442083', '2603964', '2604136'], ['2489934', '2490669'], ['2599371']],
-    'fruehlingsfest': [['2437573'], ['2604178'], ['2604199'], ['2442036']],
-    'ostern': [['1926532', '1940860'], [], ['1954502']],
-    'vertretungsstunde': [[], ['2443125', '2443151', '2680198'], ['2433934', '2438004'], []],
-    'winter': [['2572046', '2531500', '2548861'], ['2572034', '2485961', '2492991'], ['2531495', '2559807', '2560038'], ['2437987', '2438000', '2546537'], ['2554938']],
-    'muttertag': [['1979920', '1971059'], ['1991509'], ['1978821']],
-}
+
+RATGEBER_BILDER = {}  # Material nur dezent am Seitenende
 RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rg-inhalt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}.rg-inhalt a{display:inline-block;font-weight:700;font-size:14px;padding:6px 13px;border:2px solid #232733;border-radius:999px;background:#fff;color:#232733;text-decoration:none}.rg-inhalt a:hover{background:#FFE9C7}'
     '.rg-sec{display:flex;gap:30px;align-items:center;margin:0 0 24px;padding:26px 28px;border:2px solid #232733;border-radius:22px;box-shadow:5px 5px 0 #232733;scroll-margin-top:90px}'
@@ -1097,7 +1055,7 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rg-foto{display:block;width:100%;max-width:520px;height:auto;margin:14px 0 4px;border:2px solid #232733;border-radius:14px;box-shadow:3px 3px 0 rgba(35,39,51,.25)}'
     '.rg-foto-lampi{display:block;width:150px;height:auto;margin:10px 0 0}'
     '.rg-lampi{flex:0 0 auto;width:110px;height:auto}@media(max-width:860px){.rg-lampi{display:none}}'
-    '@media(max-width:860px){.rg-sec{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;box-shadow:4px 4px 0 #232733}.rg-txt h2{font-size:23px}'
+    '@media(max-width:860px){.rg-sec{flex-direction:column;align-items:stretch;gap:16px;padding:20px 18px;box-shadow:4px 4px 0 #232733}.rg-txt{flex:0 0 auto}.rg-txt h2{font-size:23px}'
     '.rg-bilder{gap:10px;justify-content:center}.rg-bilder a{flex:1 1 0;min-width:0;max-width:none;width:auto;font-size:12px}.rg-bilder a:only-child{flex:0 1 72%;font-size:14px}.rg-bilder a:first-child:nth-last-child(2),.rg-bilder a:last-child:nth-child(2){flex:0 1 46%}.rg-bilder img{width:100%}}@media(min-width:861px){.rg-bilder a:only-child,.rg-bilder a:only-child img{width:210px}}'
     '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}'
     '.rg-karte{display:flex;flex-direction:column;background:#fff;border:2px solid #232733;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:5px 5px 0 #232733;transition:transform .15s}.rg-karte:hover{transform:translateY(-4px)}'
@@ -1123,7 +1081,8 @@ for _slug, _r in RATGEBER.items():
     def _bilder(n):
         ids = _sb[n] if n < len(_sb) else []
         if not ids:
-            _po = ['daumen', 'zeigt', 'winkt', 'liest'][n % 4]
+            if n % 2 or (_slug, n) in RATGEBER_FOTO: return ''
+            _po = ['daumen', 'zeigt', 'winkt', 'liest'][n // 2 % 4]
             return f'<img class="rg-lampi" src="/assets/img/{_po}.webp" alt="" width="110" loading="lazy">'
         return '<div class="rg-bilder">' + ''.join(f'<a href="/material/{BY[i]["id"]}.html"><img src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="150" loading="lazy"><span>{E(BY[i]["titel"])}</span></a>' for i in ids) + '</div>'
     def _foto(n):
@@ -1131,13 +1090,13 @@ for _slug, _r in RATGEBER.items():
         return f'<img class="{f[2]}" src="/assets/img/{f[0]}" alt="{E(f[1])}" loading="lazy">' if f else ''
     _inh = '<nav class="rg-inhalt" aria-label="Inhalt">' + ''.join(f'<a href="#abschnitt-{n+1}">{E(h)}</a>' for n, (h, ts) in enumerate(_r['abschnitte'])) + '</nav>' if len(_r['abschnitte']) > 2 else ''
     _abs = RATGEBER_CSS + _inh + ''.join(f'<div class="rg-sec c{n % 4}{" ohne" if n >= len(_sb) or not _sb[n] else ""}" id="abschnitt-{n+1}"><div class="rg-txt"><span class="rg-nr">{n+1}</span><h2>{E(h)}</h2>' + ''.join(f'<p>{E(t)}</p>' for t in ts) + _foto(n) + f'</div>{_bilder(n)}</div>' for n, (h, ts) in enumerate(_r['abschnitte']))
-    _karten = ''.join(card(BY[i]) for i in _r['ids'][:8])
+    _karten = ''.join(card(BY[i]) for i in _r['ids'][:4])
     _body = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
 <img src="/assets/img/{RATGEBER_LAMPI.get(_slug, 'zeigt.webp')}" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap rg-wrap">{('<img class="rg-hero" src="' + _rg_hero(_slug) + '" alt="' + E(_r['titel']) + '" width="1280" height="720">') if _rg_hero(_slug) else ''}{_abs}</div></section>
-<section class="sec"><div class="wrap"><h2>Passende Materialien</h2>
+<section class="sec"><div class="wrap"><h2>Falls du etwas Fertiges suchst</h2>
 <div class="cards">{_karten}</div>
 <p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
 <section class="sec"><div class="wrap">{nl_box()}</div></section>
