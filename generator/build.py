@@ -316,7 +316,7 @@ NL_HINWEIS = 'Mit der Anmeldung willigst du ein, den Newsletter per E-Mail zu be
 def nl_form(btn='Anmelden'):
     return f'''<form class="nl-form" data-nl><input type="email" name="email" placeholder="deine@e-mail.de" autocomplete="email" required aria-label="E-Mail-Adresse"><input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><select name="stufe" aria-label="Ich unterrichte (freiwillig)"><option value="">Ich unterrichte … (freiwillig)</option><option value="gs">Grundschule</option><option value="sek">Sekundarstufe I</option><option value="beides">Beides</option></select><button class="btn green" type="submit">{btn}</button></form>
 <p class="nl-hinweis" style="font-size:13px;margin-top:8px">{NL_HINWEIS}</p><p data-nl-ok role="status" style="display:none;font-weight:700"></p>'''
-def nl_box(titel='Lust auf mehr Gratis-Material?', text='Melde dich an und bekomme einmalig 20 % Rabatt. Danach: neue Freebies und Saisonmaterial – etwa einmal im Monat.'):
+def nl_box(titel='20 % Rabatt zur Anmeldung', text='Melde dich zum Newsletter an und bekomme einmalig 20 % Rabatt auf deine nächste Bestellung.'):
     return f'''<div class="box banner dots" style="background-color:var(--tuerkis);margin-top:28px;text-align:left"><img src="/assets/img/daumen.webp" alt="" width="120" style="flex:0 0 auto"><div class="txt"><h2 style="font-size:26px">{titel}</h2><p class="lead">{text}</p>{nl_form()}</div></div>'''
 
 
@@ -494,8 +494,8 @@ body = f'''<section class="hero dots"><div class="wrap">
 <section class="sec" id="newsletter"><div class="wrap">
 <div class="box banner dots" style="background-color:var(--tuerkis)">
 <img src="/assets/img/daumen.webp" alt="" width="170" style="flex:0 0 auto">
-<div class="txt"><h2>Gratis-Material direkt ins Postfach</h2>
-<p class="lead">Zur Anmeldung einmalig 20 % Rabatt. Dazu neue Freebies und Saisonmaterial, etwa einmal im Monat, jederzeit abbestellbar.</p>
+<div class="txt"><h2>20 % Rabatt zur Anmeldung</h2>
+<p class="lead">Melde dich zum Newsletter an und bekomme einmalig 20 % Rabatt auf deine nächste Bestellung.</p>
 {nl_form()}
 </div></div></div></section>
 
@@ -689,7 +689,7 @@ for m in P:
     teilen = f'<button type="button" class="btn small light" data-teilen data-titel="{E(m["titel"])}">Teilen</button>'
     probe = f'<div class="vorschau-hinweis"><span class="muted">{hinweis}</span><span class="knoepfe">{knopf}{teilen}</span></div>'
     if m['gratis']:
-        kauf = f'<div class="info-box"><b>Kostenlos</b>Einfach herunterladen und loslegen – ohne Anmeldung.</div><p><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/{m["eduki"]}" rel="nofollow">Gratis herunterladen</a></p><div class="info-box" style="margin-top:14px"><b>Mehr davon?</b>Hol dir neue Freebies direkt ins Postfach.{nl_form()}</div>'
+        kauf = f'<div class="info-box"><b>Kostenlos</b>Einfach herunterladen und loslegen – ohne Anmeldung.</div><p><a class="btn green" href="https://bm-downloads.lukas-jaskolka.workers.dev/gratis/{m["eduki"]}" rel="nofollow">Gratis herunterladen</a></p><div class="info-box" style="margin-top:14px"><b>20 % Rabatt</b>Einmalig zur Newsletter-Anmeldung.{nl_form()}</div>'
     else:
         kauf = f'''<fieldset class="lic"><legend>Lizenz wählen</legend>
 <label><input type="radio" name="lizenz" value="Einzellizenz" checked><span><span class="n">Einzellizenz</span><span class="d">Für dich und deine eigenen Klassen</span></span><span class="p">{euro(m["preis"])}</span></label>
@@ -1205,7 +1205,7 @@ body = f'''<section class="page-head dots" style="background-color:var(--gruen)"
 <nav class="crumbs"><a href="/">Start</a> › <span>Gratis</span></nav><h1>Gratis-Material zum Ausprobieren</h1>
 <p class="lead">Suchsel, Ausmalbilder und kleine Spiele – kostenlos. So lernst du die Bildungsmanufaktur kennen.</p></div>
 <img src="/assets/img/winkt.webp" alt="" width="130"></div></section>
-<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box('Mehr Gratis-Material?', 'Melde dich an: Du bekommst einmalig 20 % Rabatt und danach neue Freebies zuerst – etwa einmal im Monat.')}</div></section>
+<section class="sec"><div class="wrap"><div class="cards">{''.join(card(m) for m in P if m['gratis'])}</div>{nl_box()}</div></section>
 '''
 page('gratis.html', 'Kostenloses Unterrichtsmaterial – gratis als PDF',
      'Kostenloses Unterrichtsmaterial zum Ausdrucken: Suchsel, Ausmalbilder, Rätsel und kleine Spiele für die Grundschule und Klasse 5 bis 10 – ohne Anmeldung als PDF.', body, 'Gratis')
@@ -1296,7 +1296,7 @@ body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/im
 <p><a class="btn green" data-dl href="#" style="font-size:20px">Zu deinen Downloads</a></p>
 <p class="small muted">Der Link bleibt gültig – und unter <a href="/meine-materialien.html">Meine Materialien</a> kannst du alle deine Käufe jederzeit wieder herunterladen. Die Rechnung kommt per E-Mail.</p>
 <p class="small muted">Keine Mail da? Schau bitte im Spam-Ordner nach oder schreib an <a href="mailto:kontakt@bildungsmanufaktur.shop">kontakt@bildungsmanufaktur.shop</a>.</p>
-<p style="margin-top:20px"><a class="btn" href="/materialien.html">Weiter stöbern</a></p>''' + nl_box('Neues Material zuerst erfahren?', 'Melde dich zum Newsletter an: einmalig 20 % Rabatt, dazu neue Freebies und Saisonmaterial – etwa einmal im Monat.') + '''</div>
+<p style="margin-top:20px"><a class="btn" href="/materialien.html">Weiter stöbern</a></p>''' + nl_box() + '''</div>
 <script>try{localStorage.removeItem('bm-warenkorb')}catch(e){}
 var sid=new URLSearchParams(location.search).get('session_id');var a=document.querySelector('[data-dl]');
 if(sid&&/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){a.href='https://bm-downloads.lukas-jaskolka.workers.dev/d/'+sid;}else{a.parentNode.style.display='none';}</script>'''
@@ -1330,31 +1330,23 @@ NL_CSS = ('<style>.nl-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30p
     '@media(max-width:820px){.nl-hero{grid-template-columns:1fr}.nl-geschenk{max-width:300px;margin:0 auto}}</style>')
 body = f"""<section class="page-head dots" style="background-color:var(--tuerkis)"><div class="wrap nl-hero" style="align-items:center"><div class="txt">
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <span>Newsletter</span></nav>
-<h1>Gratis-Material, bevor es alle haben</h1>
-<p class="lead">Zur Anmeldung schenke ich dir einmalig 20 % Rabatt, sobald du deine Adresse bestätigt hast. Danach bekommst du etwa einmal im Monat ein Freebie und Saisonmaterial.</p>
+<h1>20 % Rabatt zur Anmeldung</h1>
+<p class="lead">Zur Anmeldung schenke ich dir einmalig 20 % Rabatt, sobald du deine Adresse bestätigt hast.</p>
 <div style="max-width:560px">{nl_form('Geschenk sichern')}</div></div>
 <div class="nl-geschenk"><span class="nl-fahne">Willkommensgeschenk</span><span class="nl-prozent">20 %</span><b>Rabatt auf deine nächste Bestellung</b><span class="small">Einmalig, 30 Tage gültig</span></div></div></section>
-<section class="sec"><div class="wrap">{NL_CSS}<h2>Das bekommst du</h2>
-<div class="nl-vorteile">
-<div class="nl-v" style="background:var(--gruen)"><span class="nl-zahl">1</span><h3>Neue Freebies zuerst</h3><p>Etwa einmal im Monat ein kostenloses Material für deinen Unterricht. Du bekommst es vor allen anderen.</p></div>
-<div class="nl-v" style="background:var(--gelb)"><span class="nl-zahl">2</span><h3>Saison rechtzeitig</h3><p>Ich schicke dir Material zu Silvester, Ostern, Muttertag und Co. früh genug, damit du es in Ruhe vorbereiten kannst.</p></div>
-<div class="nl-v" style="background:var(--koralle)"><span class="nl-zahl">3</span><h3>Einmalig 20 % Rabatt</h3><p>Dein persönlicher Code gilt einmal für deine nächste Bestellung, 30 Tage lang.</p></div>
-</div></div></section>
-<section class="sec"><div class="wrap"><h2>So einfach geht es</h2>
+<section class="sec"><div class="wrap">{NL_CSS}<h2>So einfach geht es</h2>
 <div class="nl-schritte"><div><b>E-Mail eintragen</b><br>Optional sagst du, ob du Grundschule oder Sekundarstufe I unterrichtest.</div><div><b>Adresse bestätigen</b><br>Du bekommst eine Mail mit einem Bestätigungslink.</div><div><b>Gutschein holen</b><br>Danach erscheint dein Code, der auch per Mail kommt.</div></div></div></section>
 <section class="sec"><div class="wrap" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img src="/assets/img/lampi/winter.webp" alt="" width="150" style="flex:0 0 auto"><div style="flex:1 1 320px"><h2 style="margin-top:0">Von einem Lehrer, für Lehrkräfte</h2>
-<p>Ich bin Lukas, selbst Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte, und schicke dir nur, was im Unterricht wirklich hilft. Keine Werbeflut, höchstens etwa eine Mail im Monat.</p></div></div></section>
+<p>Ich bin Lukas, selbst Lehrer in Schleswig-Holstein. Ich baue das Material, das ich mir selbst gewünscht hätte.</p></div></div></section>
 <section class="sec"><div class="wrap nl-faq"><h2>Häufige Fragen</h2>
 <details><summary>Was kostet der Newsletter?</summary><p>Nichts. Er ist kostenlos und du kannst ihn jederzeit mit einem Klick abbestellen.</p></details>
-<details><summary>Wie oft bekomme ich Mails?</summary><p>Etwa einmal im Monat, in der Saison manchmal etwas öfter.</p></details>
 <details><summary>Was passiert mit meiner Adresse?</summary><p>Sie wird nur für den Newsletter genutzt. Der Versand läuft über Brevo, einen Anbieter aus Berlin. Details stehen in der <a href="/datenschutz.html">Datenschutzerklärung</a>.</p></details>
-<details><summary>Warum fragt ihr nach der Schulform?</summary><p>Damit ich dir passendes Material schicke. Die Angabe ist freiwillig.</p></details>
 </div></section>"""
-page('newsletter.html', 'Newsletter: Gratis-Material für Lehrkräfte', 'Gratis-Material für Lehrkräfte per E-Mail: einmalig 20 % Rabatt zur Anmeldung, dazu neue Freebies und Saisonmaterial. Etwa einmal im Monat.', body, 'Newsletter')
+page('newsletter.html', 'Newsletter: 20 % Rabatt zur Anmeldung', 'Newsletter der Bildungsmanufaktur: einmalig 20 % Rabatt auf deine nächste Bestellung, sobald du deine Adresse bestätigt hast.', body, 'Newsletter')
 
 body = '''<div class="wrap legal" style="text-align:center"><img src="/assets/img/daumen.webp" alt="" width="150">
 <h1 style="margin:14px 0">Anmeldung bestätigt!</h1>
-<p class="lead">Danke! Ab jetzt bekommst du neue Freebies und Saisonmaterial ins Postfach.</p>
+<p class="lead">Danke! Deine Adresse ist bestätigt.</p>
 <div data-gutschein hidden style="max-width:460px;margin:26px auto 0;background:var(--gelb);border:2px dashed var(--ink);border-radius:16px;padding:18px"><b style="font-family:Fredoka,sans-serif;font-size:20px">Dein Willkommensgutschein: 20 % Rabatt</b><p style="font-family:Titan One,sans-serif;font-size:28px;letter-spacing:2px;margin:10px 0" data-gutschein-code></p><p class="small" style="margin:0">Einmal einlösbar, 30 Tage gültig. Gib den Code im Bezahlfenster bei „Gutscheincode hinzufügen“ ein. Ich habe ihn dir auch per E-Mail geschickt.</p></div>
 <p style="margin-top:20px"><a class="btn" href="/materialien.html">Alle Materialien</a></p></div>
 <script>(function(){var q=new URLSearchParams(location.search),e=q.get('e'),g=q.get('g');if(!e||!g)return;fetch('/api/gutschein',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({e:e,g:g})}).then(function(r){return r.json();}).then(function(d){if(!d.code)return;var b=document.querySelector('[data-gutschein]');b.querySelector('[data-gutschein-code]').textContent=d.code;b.hidden=false;history.replaceState(null,'',location.pathname);}).catch(function(){});})();</script>'''
