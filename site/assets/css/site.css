@@ -446,3 +446,13 @@ body.bg-f-saison-feste{background-image:url(/assets/img/bg/f-saison-feste.svg)}
 .autor-box.entstehen h2{font-size:20px;margin:0 0 6px}
 .autor-box.entstehen ul{margin:0 0 6px;padding-left:18px;font-size:15px;line-height:1.5}
 .autor-box.entstehen a{font-size:15px}
+
+/* Lesbarere Knöpfe, Sterne-Schildchen mittig */
+.btn{background:#C85F12;font-size:19px;letter-spacing:.2px;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.light,.btn.green,.btn.petrol{text-shadow:none}
+.btn.green{background:#2F8556}.btn.petrol{background:#237784}
+.btn.small{font-size:16px}
+.hero-btns .btn{font-size:22px;padding:15px 28px}
+.stickers .lvl{align-items:center}
+.stickers .lvl i{display:block;line-height:1}
+@media (max-width:720px){.hero-btns .btn{font-size:19px;padding:13px 22px}}
