@@ -274,6 +274,7 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 {nav}
 </nav>
 <div class="head-tools">
+{SOCIAL_HTML}
 <form action="/materialien.html" role="search"><label class="visually-hidden" for="q">Material suchen</label><input id="q" class="search" type="search" name="q" placeholder="Thema, Fach, Klasse …"></form>
 <button type="button" class="search-btn" data-suche aria-label="Suche öffnen" aria-expanded="false"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
 <a class="konto-btn" href="/meine-materialien.html" aria-label="Meine Materialien" title="Meine Materialien"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
@@ -284,6 +285,11 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 <main>
 '''
 
+
+# Soziale Netzwerke oben im Kopf. Pinterest erst eintragen, wenn die Adresse feststeht.
+SOCIAL = [('Instagram', 'https://www.instagram.com/diebildungsmanufaktur', '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>'),
+          ('Pinterest', '', '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 20.5 12.6 11M9.4 13.2c-1-3 .8-5.2 3.1-5.2 2 0 3.1 1.4 3.1 3 0 2.2-1.3 3.8-2.9 3.8-1 0-1.6-.7-1.3-1.7"/></svg>')]
+SOCIAL_HTML = ''.join(f'<a class="soc-btn" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{i}</a>' for n, u, i in SOCIAL if u)
 
 # Zahlungsarten: nur was das Stripe-Bezahlfenster wirklich anbietet (abgelesen 23.12.2026). Kein PayPal.
 ZAHLARTEN = ['Visa', 'Mastercard', 'American Express', 'Klarna', 'Apple Pay', 'Amazon Pay']

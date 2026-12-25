@@ -35,6 +35,8 @@ h3{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;line-height:1
 .nav a:hover,.nav a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:3px;text-underline-offset:6px}
 .nav .gratis{color:var(--green)}
 .head-tools{display:flex;align-items:center;gap:10px}
+.soc-btn{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.soc-btn:hover{background:var(--cream)}
 .search{font:inherit;font-size:15px;padding:10px 16px;border:2px solid var(--ink);border-radius:999px;width:180px;background:var(--cream);color:var(--ink)}
 .cart-btn{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--orange);box-shadow:var(--sh-s);display:flex;align-items:center;justify-content:center}
 .cart-count{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
@@ -271,6 +273,9 @@ h1,h2{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
   .logo img{height:44px}
   .head-tools{width:auto;margin-left:auto}
   .head-tools form{display:none}
+  .head-tools{gap:6px}
+  .soc-btn{width:32px;height:32px}
+  .site-head.suche-offen .soc-btn{display:none}
   .nav{order:3;flex:1 1 100%;flex-wrap:wrap;gap:2px 16px;font-size:15px;padding-bottom:2px}
   .nav a{white-space:nowrap}
   .hero .wrap{flex-direction:column-reverse;align-items:stretch;padding-top:18px;padding-bottom:36px;gap:6px}
