@@ -1098,11 +1098,17 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rk-bild{position:relative;container-type:inline-size;aspect-ratio:100/58;display:flex;justify-content:center;align-items:flex-end;padding:0 8px;border-bottom:2px solid #232733;overflow:hidden}'
     '.rk-bild>img{width:32cqw;height:auto;border:2px solid #232733;border-radius:10px;background:#fff;margin:0 -6px -34px;box-shadow:3px 3px 0 rgba(35,39,51,.25)}'
     '.rk-bild .rk-c0{transform:rotate(-6deg) translateY(-6px)}.rk-bild .rk-c1{transform:translateY(-22px);z-index:2;width:38cqw}.rk-bild .rk-c2{transform:rotate(6deg) translateY(-6px)}'
+    '.rk-bild.rk-hero{padding:0;display:block}.rk-bild.rk-hero>img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0;box-shadow:none;margin:0;transform:none}'
+    '.rg-hero{display:block;width:100%;height:auto;aspect-ratio:100/58;object-fit:cover;border:2px solid #232733;border-radius:22px;box-shadow:5px 5px 0 #232733;margin:0 0 28px}'
     '.rk-bild>.rk-lampi{position:absolute;right:8px;top:8px;width:78px;border:0;border-radius:0;background:none;box-shadow:none;margin:0;transform:none}'
     '.rk-txt{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}.rk-txt h2{font-size:21px;line-height:1.2;margin:0}.rk-txt p{margin:0;font-size:15.5px;line-height:1.55}.rk-txt .btn{align-self:flex-start;margin-top:auto}</style>')
 RATGEBER_FOTO = {('winter', 1): ('ratgeber-schneeflocke.jpg', 'Gefaltete Papierschneeflocke am Fenster', 'rg-foto'),
                  ('muttertag', 0): ('lampi/bastelt.webp', 'Lampi schneidet einen Stern aus Papier', 'rg-foto-lampi')}
 RATGEBER_LAMPI = {'klassendienste': 'daumen.webp', 'routinen': 'zeigt.webp', 'geburtstagskiste': 'winkt.webp', 'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
+def _rg_hero(k):
+    for _e in ('jpg', 'webp', 'png'):
+        if os.path.exists(os.path.join(OUT, 'assets', 'img', 'ratgeber', f'{k}.{_e}')): return f'/assets/img/ratgeber/{k}.{_e}'
+    return None
 RATGEBER_DATUM = '2026-12-16'
 RATGEBER_NEU = {'klassendienste', 'routinen', 'geburtstagskiste'}  # erschienen am 23.12.
 for _slug, _r in RATGEBER.items():
@@ -1124,7 +1130,7 @@ for _slug, _r in RATGEBER.items():
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
 <img src="/assets/img/{RATGEBER_LAMPI.get(_slug, 'zeigt.webp')}" alt="" width="120"></div></section>
-<section class="sec"><div class="wrap rg-wrap">{_abs}</div></section>
+<section class="sec"><div class="wrap rg-wrap">{('<img class="rg-hero" src="' + _rg_hero(_slug) + '" alt="' + E(_r['titel']) + '" width="1600" height="928">') if _rg_hero(_slug) else ''}{_abs}</div></section>
 <section class="sec"><div class="wrap"><h2>Passende Materialien</h2>
 <div class="cards">{_karten}</div>
 <p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
@@ -1145,6 +1151,10 @@ _reihe = ['winter', 'klassendienste', 'routinen', 'geburtstagskiste', 'vertretun
 _FARBEN = ['#FFF0D2', '#DDF1EC', '#FADDE8', '#E3E8FB']
 def _rg_karte(n, k):
     _r = RATGEBER[k]
+    _h = _rg_hero(k)
+    if _h:
+        return (f'<a class="rg-karte" href="/ratgeber/{k}.html"><div class="rk-bild rk-hero"><img src="{_h}" alt="{E(_r["titel"])}" width="1600" height="928" loading="lazy"></div>'
+                f'<div class="rk-txt"><h2>{E(_r["titel"])}</h2><p>{E(_r["desc"])}</p><span class="btn small">Ratgeber lesen</span></div></a>')
     _ids = [i for g in RATGEBER_BILDER.get(k, []) for i in g][:3] or _r['ids'][:3]
     _cov = ''.join(f'<img class="rk-c{j}" src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="120" loading="lazy">' for j, i in enumerate(_ids))
     return (f'<a class="rg-karte" href="/ratgeber/{k}.html"><div class="rk-bild" style="background:{_FARBEN[n % 4]}">{_cov}'
