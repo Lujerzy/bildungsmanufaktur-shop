@@ -1136,7 +1136,7 @@ for _slug, _r in RATGEBER.items():
 <nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › <a href="/ratgeber.html">Ratgeber</a> › <span>{E(_r['titel'])}</span></nav>
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
 <img src="/assets/img/{RATGEBER_LAMPI.get(_slug, 'zeigt.webp')}" alt="" width="120"></div></section>
-<section class="sec"><div class="wrap rg-wrap">{('<img class="rg-hero" src="' + _rg_hero(_slug) + '" alt="' + E(_r['titel']) + '" width="1600" height="928">') if _rg_hero(_slug) else ''}{_abs}</div></section>
+<section class="sec"><div class="wrap rg-wrap">{('<img class="rg-hero" src="' + _rg_hero(_slug) + '" alt="' + E(_r['titel']) + '" width="1280" height="720">') if _rg_hero(_slug) else ''}{_abs}</div></section>
 <section class="sec"><div class="wrap"><h2>Passende Materialien</h2>
 <div class="cards">{_karten}</div>
 <p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
@@ -1159,7 +1159,7 @@ def _rg_karte(n, k):
     _r = RATGEBER[k]
     _h = _rg_hero(k)
     if _h:
-        return (f'<a class="rg-karte" href="/ratgeber/{k}.html"><div class="rk-bild rk-hero"><img src="{_h}" alt="{E(_r["titel"])}" width="1600" height="928" loading="lazy"></div>'
+        return (f'<a class="rg-karte" href="/ratgeber/{k}.html"><div class="rk-bild rk-hero"><img src="{_h}" alt="{E(_r["titel"])}" width="1280" height="720" loading="lazy"></div>'
                 f'<div class="rk-txt"><h2>{E(_r["titel"])}</h2><p>{E(_r["desc"])}</p><span class="btn small">Ratgeber lesen</span></div></a>')
     _ids = [i for g in RATGEBER_BILDER.get(k, []) for i in g][:3] or _r['ids'][:3]
     _cov = ''.join(f'<img class="rk-c{j}" src="{BY[i]["thumb"]}" alt="Deckblatt {E(BY[i]["titel"])}" width="120" loading="lazy">' for j, i in enumerate(_ids))
