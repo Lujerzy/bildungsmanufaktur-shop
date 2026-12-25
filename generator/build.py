@@ -101,7 +101,8 @@ FAECHER = [('Deutsch', 'feder_tinte.webp', '#FBE1DF'), ('Mathematik', 'geodreiec
            ('Französisch', 'sprechblase.webp', '#DFE8F8'), ('Medien & Informatik', 'tablet.webp', '#DAF0F2'),
            ('Saison & Feste', 'buecherstapel.webp', '#FBE1DF')]
 from katalog import slugify as _slug
-FAECHER = [(n, f'ico/{_slug(n)}.svg', bg) for n, _, bg in FAECHER]  # gezeichnete Icons: generator/icons_bauen.py
+FAECHER = [(n, 'ico/saison-feste.svg' if n == 'Saison & Feste' else f'ico/{_slug(n)}.webp', bg)
+           for n, _, bg in FAECHER]  # Fach-Icons als WebP (Codex), Rest gezeichnet: generator/icons_bauen.py
 FANZ = {}
 for _m in P: FANZ[_m['fach']] = FANZ.get(_m['fach'], 0) + 1
 
