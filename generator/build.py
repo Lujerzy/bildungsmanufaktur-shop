@@ -272,7 +272,7 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 <div class="wrap">
 <a class="logo" href="/"><img src="/assets/img/logo_quer.webp" alt="Bildungsmanufaktur – zur Startseite" width="900" height="339"></a>
 <nav class="nav" aria-label="Hauptmenü">
-{nav}
+{nav}{SOCIAL_NAV}
 </nav>
 <div class="head-tools">
 {SOCIAL_HTML}
@@ -290,7 +290,9 @@ def head(title, desc, active='', path='', bild=None, og_typ='website', daten='')
 # Soziale Netzwerke oben im Kopf. Pinterest erst eintragen, wenn die Adresse feststeht.
 SOCIAL = [('Instagram', 'https://www.instagram.com/diebildungsmanufaktur', '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>'),
           ('Pinterest', 'https://de.pinterest.com/diebildungsmanufaktur/', '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10.5 20.5 12.6 11M9.4 13.2c-1-3 .8-5.2 3.1-5.2 2 0 3.1 1.4 3.1 3 0 2.2-1.3 3.8-2.9 3.8-1 0-1.6-.7-1.3-1.7"/></svg>')]
-SOCIAL_HTML = ''.join(f'<a class="soc-btn" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{i}</a>' for n, u, i in SOCIAL if u)
+SOCIAL_LINKS = ''.join(f'<a class="soc-btn" href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{i}</a>' for n, u, i in SOCIAL if u)
+SOCIAL_HTML = f'<span class="soc soc-kopf">{SOCIAL_LINKS}</span>'
+SOCIAL_NAV = f'<span class="soc soc-menue">{SOCIAL_LINKS}</span>'
 
 # Zahlungsarten: nur was das Stripe-Bezahlfenster wirklich anbietet (abgelesen 25.12.2026).
 ZAHLARTEN = ['Visa', 'Mastercard', 'American Express', 'PayPal', 'Klarna', 'Apple Pay', 'Amazon Pay']
