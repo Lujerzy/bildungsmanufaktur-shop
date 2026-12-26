@@ -466,3 +466,6 @@ body.bg-f-saison-feste{background-image:url(/assets/img/bg/f-saison-feste.svg)}
 .stickers .lvl{align-items:center}
 .stickers .lvl i{display:block;line-height:1}
 @media (max-width:720px){.hero-btns .btn{font-size:19px;padding:13px 22px}}
+
+/* Themen als quadratische Kacheln wie die Fächer */
+.themen-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
