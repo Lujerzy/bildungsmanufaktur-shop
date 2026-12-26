@@ -950,6 +950,7 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rg-art .rg-txt .rg-sag{position:relative;background:#fff;border:2px solid #232733;border-radius:18px 18px 18px 4px;padding:14px 18px;margin:18px 0 8px;font-style:italic;box-shadow:3px 3px 0 #232733}.rg-sag b{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#B4530F;margin-bottom:4px}'
     '.rg-tipp{display:flex;gap:14px;align-items:center;margin:16px 0 0;background:#FFE08A;border:2px solid #232733;border-radius:18px;padding:12px 16px}.rg-tipp img{flex:0 0 auto;width:64px;height:auto}.rg-art .rg-txt .rg-tipp p{margin:0;font-size:16.5px;line-height:1.5}.rg-tipp b{display:block}'
     '.rg-check{border:3px dashed #232733;border-radius:22px;padding:22px 24px;background:#fff}.rg-check h2{font-size:23px;margin:0 0 12px}.rg-check label{display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.4;padding:9px 0;cursor:pointer}.rg-check input{flex:0 0 auto;width:24px;height:24px;accent-color:#1F8A7A}.rg-check input:checked+span{text-decoration:line-through;opacity:.55}'
+    '.rg-shop{background:#FFE9C7;border-top:2px solid #232733;border-bottom:2px solid #232733}.rg-shop h2{margin:0 0 6px}.rg-shop-lead{font-size:18px;margin:0 0 22px}'
     '.rg-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}'
     '.rg-karte{display:flex;flex-direction:column;background:#fff;border:2px solid #232733;border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:5px 5px 0 #232733;transition:transform .15s}.rg-karte:hover{transform:translateY(-4px)}'
     '.rk-bild{position:relative;container-type:inline-size;aspect-ratio:100/58;display:flex;justify-content:center;align-items:flex-end;padding:0 8px;border-bottom:2px solid #232733;overflow:hidden}'
@@ -997,9 +998,10 @@ for _slug, _r in RATGEBER.items():
 <h1>{E(_r['titel'])}</h1><p class="lead">{E(_r['intro'])}</p></div>
 <img src="/assets/img/{RATGEBER_LAMPI.get(_slug, 'zeigt.webp')}" alt="" width="120"></div></section>
 <section class="sec"><div class="wrap rg-wrap rg-art">{RATGEBER_CSS}{('<img class="rg-hero" src="' + _rg_hero(_slug) + '" alt="' + E(_r['titel']) + '" width="1280" height="720">') if _rg_hero(_slug) else ''}{_abs}</div></section>
-<section class="sec"><div class="wrap"><h2>Falls du etwas Fertiges suchst</h2>
+<section class="sec rg-shop" id="material"><div class="wrap"><h2>Passend zum Thema: fertig zum Ausdrucken</h2>
+<p class="rg-shop-lead">Spar dir den Abend am Schreibtisch. Kaufen, herunterladen, kopieren.</p>
 <div class="cards">{_karten}</div>
-<p style="margin-top:22px"><a class="btn light" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
+<p style="margin-top:22px"><a class="btn" href="{_r['mehr'][0]}">{E(_r['mehr'][1])}</a></p></div></section>
 <section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern()}"""
     _ld = {'@context': 'https://schema.org', '@graph': [
