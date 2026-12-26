@@ -408,7 +408,7 @@ faecher_html = '\n'.join(
     for n, i, bg in FAECHER if n != 'Saison & Feste')
 _th = sorted(THEMEN_AKTIV, key=lambda t: (THEMEN_JETZT.index(t[0]) if t[0] in THEMEN_JETZT else 99))
 themen_html = ''.join(
-    f'<a class="thema" href="{thema_url(k)}" style="background:{THEMA_FARBE[i % len(THEMA_FARBE)]}"><img class="ti" src="/assets/img/ico/{k}.svg" alt="" width="30" height="30">{E(n)}<small>{TANZ[k]}</small></a>'
+    f'<a class="fach" href="{thema_url(k)}"><span class="i" style="background:{THEMA_FARBE[i % len(THEMA_FARBE)]}"><img src="/assets/img/ico/{k}.svg" alt="" width="64" height="64"></span><span>{E(n)}<small>{TANZ[k]} {"Material" if TANZ[k] == 1 else "Materialien"}</small></span></a>'
     for i, (k, n) in enumerate(_th))
 body = f'''<section class="hero dots"><div class="wrap">
 <div class="hero-text">
@@ -445,7 +445,7 @@ body = f'''<section class="hero dots"><div class="wrap">
 
 <section class="sec" id="themen"><div class="wrap themen-box">
 <div><h2>Themen</h2><p class="lead" style="margin-bottom:22px">Von Weihnachten bis Tiere – passend zur Jahreszeit und zum Unterricht.</p>
-<div class="themen">{themen_html}</div>
+<div class="faecher themen-grid">{themen_html}</div>
 <p style="margin:18px 0 0"><b><a href="/ratgeber.html">Ratgeber</a>:</b> <a href="/ratgeber/silvester.html">Silvester</a> · <a href="/ratgeber/fruehlingsfest.html">Chinesisches Neujahr</a> · <a href="/ratgeber/ostern.html">Ostern</a> · <a href="/ratgeber/winter.html">Winter</a> · <a href="/ratgeber/muttertag.html">Muttertag</a> · <a href="/ratgeber/vertretungsstunde.html">Vertretungsstunde</a> · <a href="/ratgeber/klassendienste.html">Klassendienste</a> · <a href="/ratgeber/routinen.html">Routinen</a> · <a href="/ratgeber/geburtstagskiste.html">Geburtstagskiste</a></p></div>
 <img class="themen-lampi" src="/assets/img/{THEMA_LAMPI.get(_th[0][0], 'zeigt.webp')}" alt="" width="170" loading="lazy">
 </div></section>
