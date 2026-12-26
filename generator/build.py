@@ -922,6 +922,32 @@ landing('sparpakete.html', 'Sparpakete', 'Sparpakete: ganze Reihen günstiger',
 
 # ---------------- Ratgeberseiten (saisonale Ideen mit Links auf passende Materialien) ----------------
 RATGEBER = {
+    'nach-den-ferien': dict(
+        titel='Nach den Ferien wieder ankommen: Den Wiedereinstieg gestalten',
+        desc='Sanfter Start nach den Ferien: Ankommensrunde, Regeln neu üben und kleine Ziele. Konkrete Abläufe für Klasse 1 bis 10.',
+        intro='Nach den Ferien ist vieles wieder neu: früh aufstehen, lange sitzen, sich in der Gruppe zurechtfinden. Wer den ersten Tagen etwas Zeit gibt, muss später weniger nachholen. Diese Abläufe funktionieren mit kleinen Anpassungen in jedem Alter.',
+        abschnitte=[
+            ('Die erste Stunde: ankommen statt aufholen', ['Schreibt den Ablauf des Tages an die Tafel, bevor die Klasse hereinkommt. Wer weiß, was passiert, wird schneller ruhig.', 'Plant zehn Minuten freies Ankommen mit einer leisen Aufgabe ein, etwa ein Rätsel oder drei Sätze über einen Moment aus den Ferien.']),
+            ('Erzählen ohne Vergleichen', ['Nicht alle waren verreist oder hatten schöne Tage. Fragt deshalb nicht nach dem Urlaub, sondern zum Beispiel: Was hast du gern gemacht? Worauf freust du dich jetzt?', 'Jedes Kind darf passen. Ein Satz wie „Du kannst auch nur zuhören“ nimmt den Druck raus. Ältere Klassen schreiben ihre Antwort lieber auf eine Karte.']),
+            ('Regeln wieder üben, nicht nur ansagen', ['Sucht euch zwei oder drei Abläufe aus, die zuerst sitzen sollen, zum Beispiel Stundenbeginn, Material holen und Leisezeichen.', 'Macht jeden Ablauf einmal gemeinsam vor und wiederholt ihn in der ersten Woche täglich. Lobt konkret: „Der Stuhlkreis stand in einer Minute.“']),
+            ('Kleine Ziele für die nächsten Wochen', ['Jeder notiert ein Ziel, das man beobachten kann: „Ich packe meine Tasche am Abend“ ist besser als „Ich strenge mich mehr an“.', 'Legt fest, wann ihr wieder darauf schaut, etwa nach drei Wochen. Ohne diesen Termin ist das Ziel schnell vergessen.']),
+            ('Auf die Stillen achten', ['Beobachtet in den ersten Tagen, wer allein bleibt, sehr müde wirkt oder anders reagiert als sonst. Ein kurzes Gespräch nebenbei reicht oft als Anfang.', 'Wenn euch etwas länger Sorgen macht, holt euch Unterstützung, zum Beispiel bei der Schulsozialarbeit.']),
+        ],
+        ids=['2437447', '2603011'],
+        mehr=('/gratis.html', 'Alle Gratis-Materialien')),
+    'winter-stimmung': dict(
+        titel='Der Schulalltag im Winter: Stimmung und Konzentration',
+        desc='Müde Klasse im Winter? Licht, Luft, Bewegungspausen und ruhige Rituale, die Stimmung und Konzentration im Unterricht stützen.',
+        intro='Dunkle Morgen, Heizungsluft und Pausen im Gebäude: Im Winter lässt die Aufmerksamkeit oft früher nach. Daran ist niemand schuld, und mit ein paar festen Gewohnheiten wird der Tag deutlich leichter.',
+        abschnitte=[
+            ('Licht und Luft zuerst', ['Vorhänge auf, Plakate von den oberen Fensterscheiben nehmen und in der ersten Stunde alle Lampen einschalten.', 'Stoßlüften nach festem Plan: alle 20 Minuten einige Minuten die Fenster ganz öffnen. Ein Lüftungsdienst erinnert daran.']),
+            ('Bewegung einplanen, bevor es unruhig wird', ['Setzt die Pause fest in die Stunde, zum Beispiel nach der ersten Arbeitsphase. Zwei Minuten genügen.', 'Ideen: Fensterplätze tauschen mit Türplätzen, Rechenaufgabe an der gegenüberliegenden Wand lösen oder Antworten durch Aufstehen und Hinsetzen geben. Ältere Klassen machen ein Laufdiktat oder ein Stationengespräch.']),
+            ('Ein ruhiger Anfang und ein klarer Schluss', ['Beginnt jeden Tag gleich: ein leises Signal, ein Blick auf den Plan, eine kurze Aufgabe zum Reinkommen.', 'Beendet die letzte Stunde mit einer Frage, die man in einem Satz beantworten kann: Was ist heute gut gelungen?']),
+            ('Schwierige Aufgaben in die wachen Stunden', ['Beobachtet eine Woche lang, wann eure Klasse am aufmerksamsten ist, und legt Neues möglichst dorthin.', 'In müden Stunden passen Üben, Partnerarbeit, Vorlesen oder ein Rätsel besser als eine lange Erklärung.']),
+            ('Für euch selbst', ['Kürzt an zähen Tagen ohne schlechtes Gewissen: Eine Aufgabe weniger, dafür in Ruhe besprochen.', 'Geht in einer Pause pro Tag kurz ans Tageslicht, wenn die Aufsicht es zulässt, und trinkt etwas, bevor ihr weitermacht.']),
+        ],
+        ids=['2554938', '2438000'],
+        mehr=('/materialien.html', 'Alle Materialien')),
     'silvester': dict(
         titel='Silvester im Unterricht: Ideen für die letzten Schultage',
         desc='Silvester im Unterricht: Jahresrückblick, Bräuche der Welt, Wünsche und Vorsätze. Konkrete Abläufe für die letzten Schultage und den Start im Januar.',
@@ -1069,12 +1095,13 @@ RATGEBER_CSS = ('<style>.rg-wrap{max-width:1040px}'
     '.rk-txt{display:flex;flex-direction:column;gap:10px;padding:18px 20px 22px;flex:1}.rk-txt h2{font-size:21px;line-height:1.2;margin:0}.rk-txt p{margin:0;font-size:15.5px;line-height:1.55}.rk-txt .btn{align-self:flex-start;margin-top:auto}</style>')
 RATGEBER_FOTO = {('winter', 1): ('ratgeber-schneeflocke.jpg', 'Gefaltete Papierschneeflocke am Fenster', 'rg-foto'),
                  ('muttertag', 0): ('lampi/bastelt.webp', 'Lampi schneidet einen Stern aus Papier', 'rg-foto-lampi')}
-RATGEBER_LAMPI = {'klassendienste': 'daumen.webp', 'routinen': 'zeigt.webp', 'geburtstagskiste': 'winkt.webp', 'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
+RATGEBER_LAMPI = {'nach-den-ferien': 'winkt.webp', 'winter-stimmung': 'lampi/winter.webp', 'klassendienste': 'daumen.webp', 'routinen': 'zeigt.webp', 'geburtstagskiste': 'winkt.webp', 'winter': 'lampi/winter.webp', 'silvester': 'lampi/silvester.webp', 'vertretungsstunde': 'liest.webp', 'muttertag': 'daumen.webp', 'ostern': 'winkt.webp', 'fruehlingsfest': 'winkt.webp'}
 def _rg_hero(k):
     for _e in ('jpg', 'webp', 'png'):
         if os.path.exists(os.path.join(OUT, 'assets', 'img', 'ratgeber', f'{k}.{_e}')): return f'/assets/img/ratgeber/{k}.{_e}'
     return None
 RATGEBER_DATUM = '2026-12-16'
+RATGEBER_AM = {'nach-den-ferien': '2026-12-26', 'winter-stimmung': '2026-12-26'}
 RATGEBER_NEU = {'klassendienste', 'routinen', 'geburtstagskiste'}  # erschienen am 23.12.
 for _slug, _r in RATGEBER.items():
     _pfad = f'ratgeber/{_slug}.html'
@@ -1103,7 +1130,7 @@ for _slug, _r in RATGEBER.items():
 <section class="sec"><div class="wrap">{nl_box()}</div></section>
 {stoebern()}"""
     _ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Article', 'headline': _r['titel'], 'description': _r['desc'], 'inLanguage': 'de', 'datePublished': '2026-12-23' if _slug in RATGEBER_NEU else RATGEBER_DATUM,
+        {'@type': 'Article', 'headline': _r['titel'], 'description': _r['desc'], 'inLanguage': 'de', 'datePublished': RATGEBER_AM.get(_slug, '2026-12-23' if _slug in RATGEBER_NEU else RATGEBER_DATUM),
          'url': adresse(_pfad), 'author': {'@type': 'Person', 'name': 'Lukas Jaskolka'}, 'publisher': {'@id': BASE + '/#org'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Start', 'item': BASE + '/'},
@@ -1113,7 +1140,7 @@ for _slug, _r in RATGEBER.items():
     page(_pfad, _r['titel'], _r['desc'], _body, 'Ratgeber', daten=jsonld(_ld))
 
 # Ratgeber-Übersicht (Reiter im Hauptmenü)
-_reihe = ['winter', 'klassendienste', 'routinen', 'geburtstagskiste', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
+_reihe = ['nach-den-ferien', 'winter-stimmung', 'winter', 'klassendienste', 'routinen', 'geburtstagskiste', 'vertretungsstunde', 'fruehlingsfest', 'ostern', 'muttertag', 'silvester']
 _FARBEN = ['#FFF0D2', '#DDF1EC', '#FADDE8', '#E3E8FB']
 def _rg_karte(n, k):
     _r = RATGEBER[k]
