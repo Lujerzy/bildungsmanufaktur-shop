@@ -289,6 +289,9 @@
     function euro(x) { return x.toFixed(2).replace('.', ',') + ' €'; }
     function zeichnen() {
       var items = lesen(), summe = 0;
+      // Nicht (mehr) erhältliche Materialien aus dem Warenkorb nehmen
+      var gueltig = items.filter(function (x) { return katalog[x.id]; });
+      if (gueltig.length !== items.length) { items = gueltig; schreiben(items); }
       list.innerHTML = '';
       document.querySelector('[data-cart-empty]').hidden = items.length > 0;
       items.forEach(function (it) {

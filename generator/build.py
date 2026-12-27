@@ -35,6 +35,8 @@ else:
 def mit_praesi(m):
     return bool(re.search(r'(?i)power ?point|pptx?|präsentation', m['format']))
 BY = {m['eduki']: m for m in P}
+# Vorübergehend nicht erhältlich (Kaufdatei fehlt): cloudflare/gesperrt.json. ID dort streichen = wieder im Verkauf.
+GESPERRT = set(json.load(open(os.path.join(os.path.dirname(OUT), 'cloudflare', 'gesperrt.json'), encoding='utf-8')))
 
 import re as _re
 DESC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beschreibungen.json')))
@@ -363,7 +365,7 @@ def pakete_mit(m):
     """Sichtbare Sparpakete, in denen dieses Material steckt, mit Einzelpreis-Summe."""
     out = []
     for pk, kinder in PAKETE.items():
-        if m['eduki'] in kinder and pk in BY and pk != m['eduki']:
+        if m['eduki'] in kinder and pk in BY and pk != m['eduki'] and pk not in GESPERRT:
             p = BY[pk]
             summe = round(sum(BY[k]['preis'] for k in kinder if k in BY), 2)
             out.append((p, len(kinder), summe))
@@ -380,6 +382,8 @@ def card(m):
     else:
         price = f'<span class="price">{euro(m["preis"])}</span>'
         act = f'<button type="button" class="btn small" data-add="{m["id"]}">In den Warenkorb</button>'
+    if m['eduki'] in GESPERRT:
+        act = f'<a class="btn small light" href="{url}">Bald wieder da</a>'
     return f'''<article class="card" data-tags="{' '.join(tags)}" data-stufe="{m['st']}" data-klassen="{' '.join(str(k) for k in klassen_von(m))}" data-fach="{E(m['fach'])}" data-art="{m['art']}" data-preis="{'gratis' if m['gratis'] else 'bezahlt'}" data-saison="{'1' if m['saison'] else '0'}" data-thema="{' '.join(m['themen'])}" data-p="{m['preis']}" data-n="{m['eduki']}">
 {b}<a class="pic" href="{url}" style="background:{m['tint']}"><span class="ctrack"><img src="{m['thumb']}" alt="Deckblatt {E(m['titel'])}" loading="lazy" decoding="async">{''.join(f'<img src="{v}" alt="Vorschau Seite {k+2}: {E(m['titel'])}" loading="lazy" decoding="async">' for k, v in enumerate(vorschau(m, True)))}</span><span class="seiten">{E(umfang_kurz(m))}{' + Präsentation' if mit_praesi(m) else ''}</span>{'<span class="cdots"></span>' if vorschau(m) else ''}</a>
 <div class="body"><div><span class="chip">{m['stufe']}</span> <span class="chip t">{E(m['fach'])}</span></div>
@@ -701,6 +705,8 @@ for m in P:
 <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button type="button" class="btn" data-add="{m['id']}">In den Warenkorb</button><span class="small muted">Sofort-Download {'als PDF und Präsentation' if mit_praesi(m) else 'als PDF'} nach dem Kauf</span></div>
 <p class="small muted" style="margin:0">Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>
 {ZAHL_HTML}'''
+    if m['eduki'] in GESPERRT:
+        kauf = '<div class="info-box"><b>Gerade nicht erhältlich</b>Dieses Material ist bald wieder da.</div>'
     ticks = ''.join(f'<li>{E(t)}</li>' for t in x['ticks']) if x else ''
     bausteine = ''
     if x:
@@ -758,7 +764,7 @@ for m in P:
     beschr = _re.sub(_EMO, '', x['text'] if x else (m['lead'] or m['info'])).strip()
     # Bild zum Teilen: Deckblatt als JPG/PNG (WhatsApp & Co. zeigen kein WebP zuverlässig)
     angebot = {'@type': 'Offer', 'url': adresse(pfad), 'priceCurrency': 'EUR', 'price': f"{m['preis']:.2f}",
-               'availability': 'https://schema.org/InStock', 'seller': {'@id': BASE + '/#org'},
+               'availability': 'https://schema.org/' + ('OutOfStock' if m['eduki'] in GESPERRT else 'InStock'), 'seller': {'@id': BASE + '/#org'},
                # Digitaler Download: kein Versand, sofort per Link; Rückgabe nicht möglich, Widerruf siehe Widerrufsbelehrung
                'shippingDetails': {'@type': 'OfferShippingDetails',
                                    'shippingRate': {'@type': 'MonetaryAmount', 'value': '0', 'currency': 'EUR'},
@@ -1038,7 +1044,7 @@ _rb = f"""<section class="page-head dots"><div class="wrap"><div class="txt">
 page('ratgeber.html', 'Ratgeber: Ideen für den Unterricht', 'Ratgeber für Lehrkräfte: Ideen für Winter, Ostern, Muttertag und Silvester, Tipps für Vertretungsstunden und passendes Unterrichtsmaterial als PDF.', _rb, 'Ratgeber')
 
 # ---------------- Warenkorb ----------------
-katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis']}
+katalog = {m['id']: {'titel': m['titel'], 'stufe': m['stufe'], 'img': m['thumb'], 'preis': m['preis'], 'schul': m['schul']} for m in P if not m['gratis'] and m['eduki'] not in GESPERRT}
 body = '''<div class="wrap" style="padding-top:28px"><nav class="crumbs"><a href="/">Start</a> › <span>Warenkorb</span></nav><h1 style="margin-top:12px">Dein Warenkorb</h1></div>
 <div class="wrap cart">
 <div class="cart-items">

@@ -58,10 +58,11 @@ def rechtstext(datei):
 
 
 P = laden(alle=True)
+gesperrt = set(json.load(open(os.path.join(HIER, '..', 'cloudflare', 'gesperrt.json'), encoding='utf-8')))  # nicht kaufbar
 man = {'recht': {'agb': rechtstext('agb.html'), 'widerruf': rechtstext('widerrufsbelehrung.html')}, 'dateien': revisionen_laden(P), 'pakete': json.load(open(os.path.join(HIER, '..', 'cloudflare', 'pakete.json'), encoding='utf-8')),
        'titel': {m['eduki']: m['titel'] for m in P}, 'slug': {m['id']: m['eduki'] for m in P},
-       'gratis': [m['eduki'] for m in P if m['gratis']],
-       'preise': {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in laden() if not m['gratis']}}
+       'gratis': [m['eduki'] for m in P if m['gratis'] and m['eduki'] not in gesperrt],
+       'preise': {m['id']: {'titel': m['titel'], 'preis': m['preis'], 'schul': m['schul'], 'eduki': m['eduki']} for m in laden() if not m['gratis'] and m['eduki'] not in gesperrt}}
 t = open(os.path.join(HIER, '..', 'cloudflare', 'worker.template.js'), encoding='utf-8').read() + open(os.path.join(HIER, '..', 'cloudflare', 'api.template.js'), encoding='utf-8').read()
 open(os.path.join(HIER, '..', 'cloudflare', 'worker.js'), 'w', encoding='utf-8').write(
     t.replace('__MANIFEST__', json.dumps(man, ensure_ascii=False, separators=(',', ':'))))
